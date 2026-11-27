@@ -132,11 +132,11 @@ class ApplicationController extends Controller
 
         $mailable = $notificationService->sendStageNotification($application, $request->validated());
 
-        $message = "Stage lamaran berhasil diperbarui ke {$stage->name}.";
+        $message = "Tahap lamaran berhasil diperbarui ke {$stage->name}.";
         if ($mailable instanceof UserConfirmationMail) {
             $message .= ' Email konfirmasi telah dikirim ke user.';
         } elseif ($mailable) {
-            $message .= ' Email notifikasi telah dikirim ke applicant.';
+            $message .= ' Email notifikasi telah dikirim ke pelamar.';
         }
 
         return redirect()->back()->with('info', $message);
@@ -172,7 +172,7 @@ class ApplicationController extends Controller
             $message .= ' Data pelamar berhasil disinkronkan ke tabel HRIS.';
         }
         if ($mailable) {
-            $message .= ' Email notifikasi telah dikirim ke applicant.';
+            $message .= ' Email notifikasi telah dikirim ke pelamar.';
         }
 
         return redirect()->back()->with('info', $message);

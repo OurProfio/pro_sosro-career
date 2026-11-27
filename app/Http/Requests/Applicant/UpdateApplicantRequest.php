@@ -270,6 +270,9 @@ class UpdateApplicantRequest extends FormRequest
             'emergency_contact_relationship.exists' => 'Hubungan kontak darurat yang dipilih tidak valid.',
             'emergency_contact_phone.required' => 'Nomor telepon kontak darurat wajib diisi.',
             'emergency_contact_phone.between' => 'Nomor telepon kontak darurat harus antara 10 sampai 15 digit.',
+            'emergency_contact_address.required' => 'Alamat kontak darurat wajib diisi.',
+            'emergency_contact_state.required' => 'Provinsi kontak darurat wajib diisi.',
+            'emergency_contact_city.required' => 'Kota/kabupaten kontak darurat wajib diisi.',
         ];
     }
 

@@ -107,8 +107,8 @@
                     @endif
                 </div>
                 <div class="flex-1 min-w-0">
-                    <p class="text-sm font-bold text-slate-900">{{ $toast['title'] }}</p>
-                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">{{ $toast['message'] }}</p>
+                    <p class="text-sm font-bold text-slate-900" data-toast-title="{{ $toast['title'] }}">{{ $toast['title'] }}</p>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-toast-message="{{ $toast['message'] }}">{{ $toast['message'] }}</p>
                 </div>
                 <button type="button" aria-label="Tutup notifikasi"
                     class="hci-close-btn shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
@@ -182,6 +182,96 @@
             return dismiss;
         }
 
+        const toastTranslationsEn = {
+            // Titles
+            'Berhasil': 'Success',
+            'Terjadi Kesalahan': 'Error',
+            'Perhatian': 'Warning',
+            'Informasi': 'Information',
+            'Validasi Gagal': 'Validation Failed',
+            'Lengkapi Biodata': 'Complete Your Profile',
+            'Batas Maksimum Tercapai': 'Maximum Limit Reached',
+            'Tutup notifikasi': 'Close notification',
+
+            // Auth & Verification messages
+            'Email atau password yang Anda masukkan salah.': 'The email or password you entered is incorrect.',
+            'Alamat email wajib diisi.': 'Email address is required.',
+            'Format alamat email tidak valid.': 'Invalid email address format.',
+            'Password wajib diisi.': 'Password is required.',
+            'Akun ini terdaftar sebagai Admin. Silakan masuk melalui halaman login Admin.': 'This account is registered as an Admin. Please sign in via the Admin login page.',
+            'Akun ini bukan akun Admin. Silakan masuk melalui halaman login Pelamar.': 'This is not an Admin account. Please sign in via the Applicant login page.',
+            'Akun Anda telah dinonaktifkan. Silakan hubungi pihak administrator.': 'Your account has been deactivated. Please contact the administrator.',
+            'Akun Anda telah dinonaktifkan.': 'Your account has been deactivated.',
+            'Akun Admin Anda telah dinonaktifkan. Silakan hubungi Superadmin.': 'Your Admin account has been deactivated. Please contact the Superadmin.',
+            'Akun Admin Anda telah dinonaktifkan.': 'Your Admin account has been deactivated.',
+            'Link verifikasi telah dikirim ke email Anda. Silakan verifikasi email Anda terlebih dahulu.': 'A verification link has been sent to your email. Please verify your email first.',
+            'Link verifikasi baru telah dikirim ke email Anda.': 'A new verification link has been sent to your email.',
+            'Pendaftaran berhasil. Silakan cek email Anda untuk verifikasi akun.': 'Registration successful. Please check your email to verify your account.',
+            'Email berhasil diverifikasi.': 'Email verified successfully.',
+            'Email berhasil diverifikasi! Silakan masuk untuk melanjutkan.': 'Email verified successfully! Please sign in to continue.',
+
+            // Contact, Feedback, Confirmation
+            'Pesan Anda berhasil dikirim! Tim rekrutmen kami akan segera menindaklanjutinya.': 'Your message has been sent! Our recruitment team will follow up shortly.',
+            'Terima kasih! Kritik dan saran berhasil dikirim.': 'Thank you! Your feedback has been submitted.',
+            'Keputusan Anda telah disimpan.': 'Your decision has been saved.',
+            'Proses seleksi kandidat ini sudah dilanjutkan oleh tim rekrutmen.': 'The selection process for this candidate has already been continued by the recruitment team.',
+            'Nama lengkap wajib diisi.': 'Full name is required.',
+            'Tujuan wilayah wajib dipilih.': 'Target region must be selected.',
+            'Tujuan wilayah yang dipilih tidak valid.': 'The selected target region is invalid.',
+            'Pesan wajib diisi.': 'Message is required.',
+
+            // Application & Biodata
+            'Silakan lengkapi biodata Anda terlebih dahulu sebelum melamar pekerjaan.': 'Please complete your profile first before applying for a job.',
+            'Silakan lengkapi seluruh tahapan biodata Anda terlebih dahulu sebelum melamar pekerjaan.': 'Please complete all profile steps first before applying for a job.',
+            'Lowongan pekerjaan ini sudah ditutup (melewati batas tanggal).': 'This job vacancy has closed (past the closing date).',
+            'Lowongan pekerjaan ini sudah tidak aktif.': 'This job vacancy is no longer active.',
+            'Anda sebelumnya telah melamar posisi ini dan tidak terpilih.': 'You have previously applied for this position and were not selected.',
+            'Anda sebelumnya telah membatalkan lamaran untuk posisi ini.': 'You have previously cancelled your application for this position.',
+            'Anda sudah melamar posisi pekerjaan ini.': 'You have already applied for this job position.',
+            'Anda sudah mencapai batas maksimal 3 lamaran aktif yang sedang berjalan.': 'You have reached the maximum limit of 3 active ongoing applications.',
+            'Berhasil melamar pekerjaan.': 'Successfully applied for the job.',
+            'Lamaran ini sudah tidak dapat dibatalkan.': 'This application can no longer be cancelled.',
+            'Lamaran pekerjaan berhasil dibatalkan.': 'Job application cancelled successfully.',
+            'NIK harus terdiri dari tepat 16 digit angka.': 'National ID (NIK) must consist of exactly 16 digits.',
+            'Nomor telepon harus antara 10 sampai 15 digit angka.': 'Phone number must be between 10 and 15 digits.',
+        };
+
+        function getActiveLang() {
+            const docLang = document.documentElement.lang;
+            if (docLang === 'en' || docLang === 'id') {
+                return docLang;
+            }
+            return localStorage.getItem('preferred_lang') === 'en' ? 'en' : 'id';
+        }
+
+        function translateToastText(text, lang) {
+            if (!text || lang !== 'en') return text ?? '';
+            const trimmed = String(text).trim();
+            if (toastTranslationsEn[trimmed]) {
+                return toastTranslationsEn[trimmed];
+            }
+            const verifiedMatch = trimmed.match(/^Email untuk akun (.+) berhasil diverifikasi\.$/);
+            if (verifiedMatch) {
+                return `Email for account ${verifiedMatch[1]} has been verified.`;
+            }
+            return text;
+        }
+
+        function applyToastLanguage(lang) {
+            const container = document.getElementById('global-toast-container');
+            if (!container) return;
+
+            container.querySelectorAll('[data-toast-title]').forEach((el) => {
+                el.textContent = translateToastText(el.dataset.toastTitle, lang);
+            });
+            container.querySelectorAll('[data-toast-message]').forEach((el) => {
+                el.textContent = translateToastText(el.dataset.toastMessage, lang);
+            });
+            container.querySelectorAll('.hci-close-btn').forEach((btn) => {
+                btn.setAttribute('aria-label', translateToastText('Tutup notifikasi', lang));
+            });
+        }
+
         function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text ?? '';
@@ -191,6 +281,13 @@
         window.showToast = function (type, title, message, options = {}) {
             const container = document.getElementById('global-toast-container');
             if (!container) return;
+
+            const activeLang = getActiveLang();
+            const rawTitle = String(title ?? '');
+            const rawMessage = String(message ?? '');
+            const renderedTitle = translateToastText(rawTitle, activeLang);
+            const renderedMessage = translateToastText(rawMessage, activeLang);
+            const closeLabel = translateToastText('Tutup notifikasi', activeLang);
 
             const themes = {
                 success: {
@@ -252,11 +349,11 @@
                         ${theme.icon}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-sm font-bold text-slate-900">${escapeHtml(title)}</p>
-                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(message)}</p>
+                        <p class="text-sm font-bold text-slate-900" data-toast-title="${escapeHtml(rawTitle)}">${escapeHtml(renderedTitle)}</p>
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-toast-message="${escapeHtml(rawMessage)}">${escapeHtml(renderedMessage)}</p>
                         ${actionHtml}
                     </div>
-                    <button type="button" aria-label="Tutup notifikasi" class="hci-close-btn shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
+                    <button type="button" aria-label="${escapeHtml(closeLabel)}" class="hci-close-btn shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
                 </div>
@@ -280,11 +377,17 @@
             }
         };
 
+        window.addEventListener('sosro:language-changed', (event) => {
+            const nextLang = event?.detail?.lang === 'en' ? 'en' : 'id';
+            applyToastLanguage(nextLang);
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('#global-toast-container [data-hci-toast]').forEach((toast) => {
                 const duration = parseInt(toast.dataset.duration || '0', 10);
                 bindToastBehavior(toast, Number.isNaN(duration) ? 0 : duration);
             });
+            applyToastLanguage(localStorage.getItem('preferred_lang') === 'en' ? 'en' : 'id');
         });
     })();
 </script>

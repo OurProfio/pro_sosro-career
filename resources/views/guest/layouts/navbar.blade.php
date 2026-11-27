@@ -761,6 +761,10 @@
         document.querySelectorAll('header, main, footer').forEach((sectionEl) => {
             applyTextNodeTranslation(sectionEl, normalizedLang);
         });
+
+        window.dispatchEvent(new CustomEvent('sosro:language-changed', {
+            detail: { lang: normalizedLang },
+        }));
     }
 
     document.addEventListener('DOMContentLoaded', function () {
