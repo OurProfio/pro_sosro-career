@@ -41,9 +41,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                         <label for="password" class="block font-semibold text-gray-700 text-sm mb-1">Password</label>
-                        <input id="password" type="password" name="password"
-                            class="block w-full bg-gray-50 border @error('password') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-red-50 focus:border-red-500 focus:bg-white transition-all outline-none pr-11"
-                            required placeholder="••••••••" @error('password') aria-invalid="true" @enderror aria-describedby="msg_password" />
+                        <div class="relative">
+                            <input id="password" type="password" name="password"
+                                class="block w-full bg-gray-50 border @error('password') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-red-50 focus:border-red-500 focus:bg-white transition-all outline-none pr-11"
+                                required placeholder="••••••••" @error('password') aria-invalid="true" @enderror aria-describedby="msg_password" />
+                            <x-password-toggle target="password" />
+                        </div>
                         @error('password')
                             <x-input-error id="msg_password" :message="$message" />
                         @else
@@ -54,9 +57,12 @@
                     <div>
                         <label for="password_confirmation" class="block font-semibold text-gray-700 text-sm mb-1">Konfirmasi
                             Password</label>
-                        <input id="password_confirmation" type="password" name="password_confirmation"
-                            class="block w-full bg-gray-50 border @error('password_confirmation') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-red-50 focus:border-red-500 focus:bg-white transition-all outline-none pr-11"
-                            required placeholder="••••••••" @error('password_confirmation') aria-invalid="true" @enderror aria-describedby="msg_password_confirmation" />
+                        <div class="relative">
+                            <input id="password_confirmation" type="password" name="password_confirmation"
+                                class="block w-full bg-gray-50 border @error('password_confirmation') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-red-50 focus:border-red-500 focus:bg-white transition-all outline-none pr-11"
+                                required placeholder="••••••••" @error('password_confirmation') aria-invalid="true" @enderror aria-describedby="msg_password_confirmation" />
+                            <x-password-toggle target="password_confirmation" />
+                        </div>
                         @error('password_confirmation')
                             <x-input-error id="msg_password_confirmation" :message="$message" />
                         @else

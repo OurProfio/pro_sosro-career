@@ -8,57 +8,7 @@
             <span class="text-xs font-medium text-gray-400">Langkah 3 dari 4</span>
         </div>
 
-        <div class="mb-10">
-            <ol class="flex items-center w-full text-xs font-semibold">
-                <li>
-                    <a href="{{ route('biodata.edit', auth()->user()->applicant->id) }}" title="Kembali ke Data Personal"
-                        class="flex items-center transition-colors text-[#B11116] cursor-pointer group focus:outline-none">
-                        <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </span>
-                        <span class="hidden sm:inline font-bold">Data Personal</span>
-                    </a>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-[#B11116]"></li>
-
-                <li>
-                    <a href="{{ route('biodata.family.create') }}" title="Kembali ke Data Keluarga"
-                        class="flex items-center transition-colors text-[#B11116] cursor-pointer group focus:outline-none">
-                        <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </span>
-                        <span class="hidden sm:inline font-bold">Keluarga</span>
-                    </a>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-[#B11116]"></li>
-
-                <li class="flex items-center text-[#B11116]">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 border-[#B11116] bg-red-50 text-[#B11116] font-bold mr-2 shadow-sm text-xs ring-4 ring-red-100">
-                        3
-                    </span>
-                    <span class="font-bold">Pendidikan</span>
-                </li>
-
-                <li class="flex-1 border-t-2 border-gray-200 mx-2 sm:mx-4"></li>
-
-                <li class="flex items-center text-gray-400">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 border-gray-200 bg-white font-bold mr-2 text-xs">
-                        4
-                    </span>
-                    <span class="hidden sm:inline font-semibold">Pengalaman</span>
-                </li>
-            </ol>
-        </div>
+        <x-biodata-stepper :current="3" />
 
         <form id="educationForm" action="{{ route('biodata.education.store') }}" method="POST" class="space-y-8">
             @csrf
@@ -91,6 +41,7 @@
 
                     <div id="educationContainer" class="space-y-6">
                         @php
+                            $provinces = config('indonesia_provinces', []);
                             $oldEducations = old('educations');
                             if (empty($oldEducations)) {
                                 if (isset($educations) && $educations->isNotEmpty()) {
@@ -103,6 +54,7 @@
                                             'degree_level' => $edu->degree_level,
                                             'institution_name' => $edu->institution_name,
                                             'faculty' => $edu->faculty ?? '',
+                                            'city' => $edu->city ?? '',
                                             'state' => $edu->state ?? '',
                                             'major' => $edu->major,
                                             'gpa' => $edu->gpa,
@@ -120,6 +72,7 @@
                                             'degree_level' => '',
                                             'institution_name' => '',
                                             'faculty' => '',
+                                            'city' => '',
                                             'state' => '',
                                             'major' => '',
                                             'gpa' => '',
@@ -253,12 +206,40 @@
 
                                     <div class="space-y-1.5">
                                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
-                                            Kota / Provinsi Sekolah <span class="text-[#B11116]">*</span>
+                                            Kota / Kabupaten Sekolah <span class="text-[#B11116]">*</span>
                                         </label>
-                                        <input type="text" name="educations[{{ $index }}][state]" required
-                                            value="{{ $edu['state'] ?? '' }}"
-                                            placeholder="Contoh: Jakarta Selatan, Depok, Jawa Barat"
-                                            class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error("educations.{$index}.state") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        <x-city-select
+                                            name="educations[{{ $index }}][city]"
+                                            :value="$edu['city'] ?? ''"
+                                            placeholder="Ketik untuk mencari kota / kabupaten..."
+                                            :required="true"
+                                            :has-error="$errors->has('educations.' . $index . '.city')"
+                                        />
+                                        @error("educations.{$index}.city")
+                                            <x-input-error :message="$message" />
+                                        @enderror
+                                    </div>
+
+                                    <div class="space-y-1.5">
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
+                                            Provinsi Sekolah <span class="text-[#B11116]">*</span>
+                                        </label>
+                                        @php
+                                            $selectedState = strtoupper(trim((string) ($edu['state'] ?? '')));
+                                            $provinceValuesUpper = array_map('strtoupper', $provinces);
+                                        @endphp
+                                        <select name="educations[{{ $index }}][state]" required
+                                            class="w-full px-4 py-2.5 bg-white rounded-xl border @error("educations.{$index}.state") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            <option value="" disabled {{ $selectedState === '' ? 'selected' : '' }}>Pilih Provinsi</option>
+                                            @if ($selectedState !== '' && ! in_array($selectedState, $provinceValuesUpper, true))
+                                                <option value="{{ $selectedState }}" selected>{{ $selectedState }}</option>
+                                            @endif
+                                            @foreach ($provinces as $province)
+                                                <option value="{{ strtoupper($province) }}" {{ $selectedState === strtoupper($province) ? 'selected' : '' }}>
+                                                    {{ $province }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                         @error("educations.{$index}.state")
                                             <x-input-error :message="$message" />
                                         @enderror
@@ -663,11 +644,38 @@
 
                 <div class="space-y-1.5">
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
-                        Kota / Provinsi Sekolah <span class="text-[#B11116]">*</span>
+                        Kota / Kabupaten Sekolah <span class="text-[#B11116]">*</span>
                     </label>
-                    <input type="text" name="educations[{INDEX}][state]" required
-                        placeholder="Contoh: Jakarta Selatan, Depok, Jawa Barat"
-                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                    <div class="relative" data-city-select>
+                        <input type="text" name="educations[{INDEX}][city]" required autocomplete="off"
+                            role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input
+                            placeholder="Ketik untuk mencari kota / kabupaten..."
+                            class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                        <button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota"
+                            class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer">
+                            <svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </button>
+                        <div data-city-select-menu
+                            class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1">
+                            <ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
+                        Provinsi Sekolah <span class="text-[#B11116]">*</span>
+                    </label>
+                    <select name="educations[{INDEX}][state]" required
+                        class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                        <option value="" disabled selected>Pilih Provinsi</option>
+                        @foreach ($provinces as $province)
+                            <option value="{{ strtoupper($province) }}">{{ $province }}</option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div class="space-y-1.5 faculty-field-wrapper faculty-combobox-wrapper" data-field="faculty">
@@ -900,10 +908,13 @@
 
             if (isHighSchoolDegree(selectEl.value)) {
                 facultyWrapper.classList.add('hidden');
+                if (typeof exitComboboxManualMode === 'function') {
+                    exitComboboxManualMode(facultyWrapper);
+                }
                 if (searchInput) {
                     searchInput.value = '';
                     searchInput.required = false;
-                    searchInput.classList.remove('bg-gray-100', 'text-gray-500');
+                    searchInput.setCustomValidity('');
                 }
                 if (valueInput) {
                     valueInput.value = '';
@@ -918,13 +929,13 @@
                 }
                 if (manualWrapper) manualWrapper.classList.add('hidden');
                 if (dropdown) dropdown.classList.add('hidden');
+                if (typeof syncComboboxActionButton === 'function') {
+                    syncComboboxActionButton(facultyWrapper);
+                }
             } else {
                 facultyWrapper.classList.remove('hidden');
                 if (searchInput) searchInput.required = true;
                 if (valueInput) valueInput.required = true;
-                if (manualInput && manualWrapper && !manualWrapper.classList.contains('hidden')) {
-                    manualInput.required = true;
-                }
             }
         }
 
@@ -1066,7 +1077,7 @@
             });
         }
 
-        /* --- COMBOBOX AUTOCOMPLETE & OTHER LOGIC --- */
+        /* --- COMBOBOX AUTOCOMPLETE & OTHER LOGIC (SELARAS DENGAN CITY-SELECT IMK) --- */
         function normalizeSearchText(str) {
             return (str || '')
                 .toLowerCase()
@@ -1076,33 +1087,254 @@
                 .trim();
         }
 
-        function openCombobox(input) {
-            closeAllComboboxes();
-            const wrapper = input.closest('[data-field]');
-            const dropdown = wrapper.querySelector('.combobox-dropdown');
-            const fieldType = wrapper.dataset.field;
-
-            if (input.value === 'Lainnya / Input Manual') {
-                input.value = '';
-                input.classList.remove('bg-gray-100', 'text-gray-500');
-            }
-
-            if (fieldType === 'school' || fieldType === 'faculty') {
-                return;
-            }
-
-            filterCombobox(input, fieldType);
-            dropdown.classList.remove('hidden');
+        function escapeComboboxHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
-        function closeAllComboboxes() {
-            document.querySelectorAll('.combobox-dropdown').forEach(dd => dd.classList.add('hidden'));
+        function getComboboxMeta(type) {
+            if (type === 'school') {
+                return { items: masterSchools, nameProp: 'EDU_NAME', idProp: 'EDU_ID', label: 'Sekolah / Universitas' };
+            }
+            if (type === 'faculty') {
+                return { items: masterFaculties, nameProp: 'FACULTY_NAME', idProp: 'FACULTY_ID', label: 'Fakultas' };
+            }
+            return { items: masterMajors, nameProp: 'MAJOR_NAME', idProp: 'MAJOR_ID', label: 'Jurusan' };
+        }
+
+        function ensureComboboxFeedbackSlot(wrapper) {
+            const rel = wrapper.querySelector('.relative');
+            if (!rel) return null;
+            let slot = rel.nextElementSibling;
+            if (!slot || !slot.hasAttribute('data-combobox-feedback')) {
+                slot = document.createElement('div');
+                slot.setAttribute('data-combobox-feedback', '1');
+                slot.className = 'mt-1.5 hidden';
+                rel.insertAdjacentElement('afterend', slot);
+            }
+            return slot;
+        }
+
+        function syncComboboxActionButton(wrapper) {
+            const rel = wrapper.querySelector('.relative');
+            const input = wrapper.querySelector('.combobox-search-input');
+            if (!rel || !input) return;
+
+            input.classList.add('pr-10');
+            let btn = rel.querySelector('[data-combobox-action]');
+            if (!btn) {
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.tabIndex = -1;
+                btn.setAttribute('data-combobox-action', '1');
+                btn.className = 'absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer';
+                btn.innerHTML = `
+                    <svg class="w-4 h-4" data-cb-icon-search fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m1.35-5.4a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
+                    </svg>
+                    <svg class="w-4 h-4 hidden" data-cb-icon-clear fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                `;
+                rel.appendChild(btn);
+            }
+
+            const hasValue = input.value.trim().length > 0;
+            btn.querySelector('[data-cb-icon-search]')?.classList.toggle('hidden', hasValue);
+            btn.querySelector('[data-cb-icon-clear]')?.classList.toggle('hidden', !hasValue);
+            btn.setAttribute('aria-label', hasValue ? 'Hapus isian' : 'Ketik untuk mencari');
+            btn.setAttribute('title', hasValue ? 'Hapus isian' : 'Ketik untuk mencari');
+        }
+
+        function clearComboboxInvalidState(wrapper) {
+            const input = wrapper.querySelector('.combobox-search-input');
+            if (!input) return;
+            input.setCustomValidity('');
+            input.removeAttribute('aria-invalid');
+            input.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+            if (wrapper.dataset.comboboxMode !== 'manual') {
+                input.classList.add('border-gray-300');
+                const slot = wrapper.querySelector('[data-combobox-feedback]');
+                if (slot) {
+                    slot.classList.add('hidden');
+                    slot.innerHTML = '';
+                }
+            }
+        }
+
+        function setComboboxInvalidState(wrapper, message) {
+            const input = wrapper.querySelector('.combobox-search-input');
+            if (!input) return;
+            input.setCustomValidity(message);
+            input.setAttribute('aria-invalid', 'true');
+            input.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+            input.classList.remove('border-gray-300', 'border-amber-400', 'bg-amber-50/30');
+
+            const slot = ensureComboboxFeedbackSlot(wrapper);
+            if (slot) {
+                slot.classList.remove('hidden');
+                slot.innerHTML = `
+                    <p role="alert" class="text-xs font-medium text-red-600 flex items-start gap-1.5 leading-snug">
+                        <svg class="w-3.5 h-3.5 shrink-0 mt-0.5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+                        </svg>
+                        <span>${escapeComboboxHtml(message)}</span>
+                    </p>
+                `;
+            }
+        }
+
+        function enterComboboxManualMode(wrapper, type, valueText) {
+            const searchInput = wrapper.querySelector('.combobox-search-input');
+            const valInput = wrapper.querySelector('.combobox-value-input');
+            const idInput = wrapper.querySelector('.combobox-id-input');
+            const dropdown = wrapper.querySelector('.combobox-dropdown');
+            const cleanVal = (valueText ?? searchInput?.value ?? '').trim().toUpperCase();
+
+            wrapper.dataset.comboboxMode = 'manual';
+            if (searchInput) {
+                searchInput.value = cleanVal;
+                searchInput.setCustomValidity('');
+                searchInput.removeAttribute('aria-invalid');
+                searchInput.classList.remove('border-red-500', 'ring-1', 'ring-red-500', 'border-gray-300', 'bg-gray-100', 'text-gray-500');
+                searchInput.classList.add('border-amber-400', 'bg-amber-50/30');
+            }
+            if (valInput) valInput.value = cleanVal;
+            if (idInput) idInput.value = OTHER_MASTER_IDS[type] ?? '';
+            if (dropdown) dropdown.classList.add('hidden');
+
+            const slot = ensureComboboxFeedbackSlot(wrapper);
+            if (slot) {
+                slot.classList.remove('hidden');
+                slot.innerHTML = `
+                    <span class="inline-flex items-center gap-1 rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-xs font-medium text-amber-800">
+                        Input Manual (Tidak Terdaftar di Master)
+                    </span>
+                `;
+            }
+            syncComboboxActionButton(wrapper);
+        }
+
+        function exitComboboxManualMode(wrapper) {
+            const searchInput = wrapper.querySelector('.combobox-search-input');
+            wrapper.dataset.comboboxMode = 'list';
+            if (searchInput) {
+                searchInput.classList.remove('border-amber-400', 'bg-amber-50/30', 'bg-gray-100', 'text-gray-500');
+                searchInput.classList.add('border-gray-300');
+            }
+            clearComboboxInvalidState(wrapper);
+        }
+
+        function validateComboboxWrapper(wrapper) {
+            if (!wrapper || wrapper.classList.contains('hidden')) return true;
+            const type = wrapper.dataset.field;
+            if (!type) return true;
+
+            const searchInput = wrapper.querySelector('.combobox-search-input');
+            const valInput = wrapper.querySelector('.combobox-value-input');
+            const idInput = wrapper.querySelector('.combobox-id-input');
+            if (!searchInput) return true;
+
+            const raw = searchInput.value.trim();
+            if (raw === '') {
+                clearComboboxInvalidState(wrapper);
+                if (valInput) valInput.value = '';
+                if (idInput) idInput.value = '';
+                return true;
+            }
+
+            if (wrapper.dataset.comboboxMode === 'manual') {
+                const upper = raw.toUpperCase();
+                searchInput.value = upper;
+                if (valInput) valInput.value = upper;
+                if (idInput) idInput.value = OTHER_MASTER_IDS[type] ?? '';
+                searchInput.setCustomValidity('');
+                return true;
+            }
+
+            const { items, nameProp, idProp, label } = getComboboxMeta(type);
+            const normRaw = normalizeSearchText(raw);
+            const matched = items.find(i => normalizeSearchText(i[nameProp]) === normRaw);
+            if (matched) {
+                const matchedName = matched[nameProp] || '';
+                searchInput.value = matchedName;
+                if (valInput) valInput.value = matchedName;
+                if (idInput) idInput.value = matched[idProp] ?? '';
+                clearComboboxInvalidState(wrapper);
+                return true;
+            }
+
+            setComboboxInvalidState(wrapper, `Pilih ${label} dari daftar, atau klik opsi "Gunakan ... (Input Manual)".`);
+            return false;
+        }
+
+        function openCombobox(input) {
+            closeAllComboboxes(input.closest('[data-field]'));
+            const wrapper = input.closest('[data-field]');
+            if (wrapper) {
+                syncComboboxActionButton(wrapper);
+            }
+        }
+
+        function closeAllComboboxes(exceptWrapper = null) {
+            document.querySelectorAll('[data-field]').forEach(w => {
+                if (w === exceptWrapper) return;
+                const dd = w.querySelector('.combobox-dropdown');
+                const wasOpen = dd && !dd.classList.contains('hidden');
+                if (dd) dd.classList.add('hidden');
+                if (wasOpen) {
+                    validateComboboxWrapper(w);
+                }
+            });
         }
 
         document.addEventListener('click', function(e) {
+            const actionBtn = e.target.closest('[data-combobox-action]');
+            if (actionBtn) {
+                const wrapper = actionBtn.closest('[data-field]');
+                if (!wrapper) return;
+                const searchInput = wrapper.querySelector('.combobox-search-input');
+                const valInput = wrapper.querySelector('.combobox-value-input');
+                const idInput = wrapper.querySelector('.combobox-id-input');
+                const dropdown = wrapper.querySelector('.combobox-dropdown');
+                if (!searchInput) return;
+
+                if (searchInput.value.trim().length > 0) {
+                    searchInput.value = '';
+                    if (valInput) valInput.value = '';
+                    if (idInput) idInput.value = '';
+                    if (wrapper.dataset.comboboxMode === 'manual') {
+                        exitComboboxManualMode(wrapper);
+                    } else {
+                        clearComboboxInvalidState(wrapper);
+                    }
+                    if (dropdown) dropdown.classList.add('hidden');
+                    syncComboboxActionButton(wrapper);
+                }
+                searchInput.focus();
+                return;
+            }
+
             if (!e.target.closest('[data-field]')) {
                 closeAllComboboxes();
             }
+        });
+
+        document.addEventListener('focusout', function(e) {
+            const input = e.target.closest('.combobox-search-input');
+            if (!input) return;
+            const wrapper = input.closest('[data-field]');
+            if (!wrapper) return;
+            setTimeout(function() {
+                if (!wrapper.contains(document.activeElement)) {
+                    const dd = wrapper.querySelector('.combobox-dropdown');
+                    if (dd) dd.classList.add('hidden');
+                    validateComboboxWrapper(wrapper);
+                }
+            }, 150);
         });
 
         function filterCombobox(input, type) {
@@ -1112,74 +1344,52 @@
             const listEl = wrapper.querySelector('.combobox-list');
             const valInput = wrapper.querySelector('.combobox-value-input');
             const idInput = wrapper.querySelector('.combobox-id-input');
+
+            if (wrapper.dataset.comboboxMode === 'manual') {
+                exitComboboxManualMode(wrapper);
+            } else {
+                clearComboboxInvalidState(wrapper);
+            }
+            syncComboboxActionButton(wrapper);
+
             const queryRaw = input.value.trim();
             const queryNorm = normalizeSearchText(queryRaw);
             const queryWords = queryNorm.split(/\s+/).filter(Boolean);
-            const items = type === 'school'
-                ? masterSchools
-                : (type === 'faculty' ? masterFaculties : masterMajors);
-            const nameProp = type === 'school'
-                ? 'EDU_NAME'
-                : (type === 'faculty' ? 'FACULTY_NAME' : 'MAJOR_NAME');
-            const idProp = type === 'school'
-                ? 'EDU_ID'
-                : (type === 'faculty' ? 'FACULTY_ID' : 'MAJOR_ID');
+            const { items, nameProp, idProp, label } = getComboboxMeta(type);
 
-            if (input.classList.contains('bg-gray-100')) {
-                input.classList.remove('bg-gray-100', 'text-gray-500');
-            }
-
-            // By default sync search input with value input and reset master ID until selected
             valInput.value = input.value;
-            if (idInput) {
-                idInput.value = '';
-            }
+            if (idInput) idInput.value = '';
+            if (otherOption) otherOption.classList.add('hidden');
 
-            if (type === 'school' || type === 'faculty') {
-                if (!queryNorm) {
-                    listEl.innerHTML = '';
-                    if (otherOption) otherOption.classList.add('hidden');
-                    dropdown.classList.add('hidden');
-                    return;
-                }
-
-                dropdown.classList.remove('hidden');
+            if (!queryNorm) {
+                listEl.innerHTML = '';
+                dropdown.classList.add('hidden');
+                return;
             }
 
             const filtered = items.filter(item => {
-                const rawName = item[nameProp] || '';
-                if (!queryNorm) return true;
-                const normName = normalizeSearchText(rawName);
-
+                const normName = normalizeSearchText(item[nameProp] || '');
                 if (type === 'school' || type === 'faculty') {
                     return normName.includes(queryNorm);
                 }
-
                 return queryWords.every(word => normName.includes(word));
             }).slice(0, 50);
-
-            if (otherOption) {
-                if (queryNorm && filtered.length === 0) {
-                    otherOption.classList.remove('hidden');
-                } else {
-                    otherOption.classList.add('hidden');
-                }
-            }
 
             listEl.innerHTML = '';
 
             if (filtered.length === 0) {
                 const emptyLi = document.createElement('li');
-                emptyLi.className = 'p-3 text-xs text-gray-400 text-center italic';
-                emptyLi.textContent = `Tidak ditemukan "${queryRaw}". Silakan klik pilihan Lainnya di atas untuk mengisi manual.`;
+                emptyLi.className = 'px-3.5 py-2.5 text-xs text-slate-500';
+                emptyLi.textContent = `${label} tidak ditemukan di daftar master.`;
                 listEl.appendChild(emptyLi);
             } else {
                 filtered.forEach(item => {
                     const name = item[nameProp] || '';
                     const itemId = item[idProp] ?? '';
+                    const isSelected = normalizeSearchText(name) === queryNorm;
                     const li = document.createElement('li');
-                    li.className = 'p-2.5 px-3 hover:bg-red-50 hover:text-[#B11116] cursor-pointer transition-colors text-xs font-medium';
-                    li.textContent = name;
+                    li.className = `px-3.5 py-2 hover:bg-red-50 hover:text-[#B11116] cursor-pointer transition-colors text-xs sm:text-sm flex items-center justify-between ${isSelected ? 'bg-red-50 text-[#B11116] font-semibold' : 'text-slate-700'}`;
+                    li.innerHTML = `<span>${escapeComboboxHtml(name)}</span>${isSelected ? '<svg class="w-4 h-4 text-[#B11116] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>' : ''}`;
                     li.addEventListener('click', function(e) {
                         e.stopPropagation();
                         selectItemCombobox(this, name, type, itemId);
@@ -1187,6 +1397,24 @@
                     listEl.appendChild(li);
                 });
             }
+
+            const manualLi = document.createElement('li');
+            manualLi.className = 'border-t border-slate-100 sticky bottom-0 bg-white';
+            manualLi.innerHTML = `
+                <button type="button" class="w-full text-left px-3.5 py-2.5 text-xs font-semibold text-[#B11116] bg-red-50/60 hover:bg-red-50 flex items-center gap-2 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Gunakan "${escapeComboboxHtml(queryRaw.toUpperCase())}" (Input Manual)</span>
+                </button>
+            `;
+            manualLi.addEventListener('click', function(e) {
+                e.stopPropagation();
+                enterComboboxManualMode(wrapper, type, queryRaw);
+            });
+            listEl.appendChild(manualLi);
+
+            dropdown.classList.remove('hidden');
         }
 
         function selectItemCombobox(el, name, type, itemId = '') {
@@ -1195,51 +1423,19 @@
             const valInput = wrapper.querySelector('.combobox-value-input');
             const idInput = wrapper.querySelector('.combobox-id-input');
             const dropdown = wrapper.querySelector('.combobox-dropdown');
-            const manualWrapper = wrapper.querySelector(`.manual-${type}-input-wrapper`);
 
+            exitComboboxManualMode(wrapper);
             searchInput.value = name;
-            searchInput.classList.remove('bg-gray-100', 'text-gray-500');
             valInput.value = name;
-            if (idInput) {
-                idInput.value = itemId;
-            }
-            dropdown.classList.add('hidden');
-
-            if (manualWrapper) {
-                manualWrapper.classList.add('hidden');
-                const manualInput = manualWrapper.querySelector('input');
-                if (manualInput) {
-                    manualInput.value = '';
-                    manualInput.required = false;
-                }
-            }
+            if (idInput) idInput.value = itemId;
+            if (dropdown) dropdown.classList.add('hidden');
+            syncComboboxActionButton(wrapper);
         }
 
         function selectOtherCombobox(el, type) {
             const wrapper = el.closest('[data-field]');
             const searchInput = wrapper.querySelector('.combobox-search-input');
-            const valInput = wrapper.querySelector('.combobox-value-input');
-            const idInput = wrapper.querySelector('.combobox-id-input');
-            const dropdown = wrapper.querySelector('.combobox-dropdown');
-            const manualWrapper = wrapper.querySelector(`.manual-${type}-input-wrapper`);
-            const manualInput = manualWrapper.querySelector('input');
-
-            searchInput.value = 'Lainnya / Input Manual';
-            searchInput.classList.add('bg-gray-100', 'text-gray-500');
-            valInput.value = '';
-            if (idInput) {
-                idInput.value = OTHER_MASTER_IDS[type] ?? '';
-            }
-            dropdown.classList.add('hidden');
-
-            if (manualWrapper) {
-                manualWrapper.classList.remove('hidden');
-                if (manualInput) {
-                    manualInput.value = '';
-                    manualInput.required = true;
-                    manualInput.focus();
-                }
-            }
+            enterComboboxManualMode(wrapper, type, searchInput ? searchInput.value : '');
         }
 
         function syncManualValue(input, type) {
@@ -1255,18 +1451,33 @@
             const btnLoadingText = document.getElementById('btnLoadingText');
             const btnArrow = document.getElementById('btnArrow');
 
-            if (educationForm && btnSubmit) {
-                educationForm.addEventListener('submit', function() {
-                    btnSubmit.disabled = true;
-                    if (btnText) btnText.classList.add('hidden');
-                    if (btnArrow) btnArrow.classList.add('hidden');
-                    if (btnLoadingText) btnLoadingText.classList.remove('hidden');
+            if (educationForm) {
+                educationForm.addEventListener('submit', function(e) {
+                    let firstInvalid = null;
+                    educationForm.querySelectorAll('[data-field]').forEach(function(wrapper) {
+                        if (!validateComboboxWrapper(wrapper) && !firstInvalid) {
+                            firstInvalid = wrapper.querySelector('.combobox-search-input');
+                        }
+                    });
+
+                    if (firstInvalid) {
+                        e.preventDefault();
+                        firstInvalid.focus();
+                        firstInvalid.reportValidity();
+                        return false;
+                    }
+
+                    if (btnSubmit) {
+                        btnSubmit.disabled = true;
+                        if (btnText) btnText.classList.add('hidden');
+                        if (btnArrow) btnArrow.classList.add('hidden');
+                        if (btnLoadingText) btnLoadingText.classList.remove('hidden');
+                    }
                 });
             }
 
             syncCurrentStudyCheckboxes();
 
-            // Cek kondisi awal pada tiap combobox (apakah nilai awal ada di list atau custom manual)
             document.querySelectorAll('.education-card').forEach(card => {
                 toggleFacultyField(card.querySelector('.degree-level-select'));
 
@@ -1275,27 +1486,19 @@
                     if (!wrapper) return;
                     const valInput = wrapper.querySelector('.combobox-value-input');
                     const searchInput = wrapper.querySelector('.combobox-search-input');
-                    const manualWrapper = wrapper.querySelector(`.manual-${type}-input-wrapper`);
-                    const manualInput = manualWrapper ? manualWrapper.querySelector('input') : null;
                     const val = (valInput.value || '').trim();
 
                     if (val) {
-                        const items = type === 'school'
-                            ? masterSchools
-                            : (type === 'faculty' ? masterFaculties : masterMajors);
-                        const nameProp = type === 'school'
-                            ? 'EDU_NAME'
-                            : (type === 'faculty' ? 'FACULTY_NAME' : 'MAJOR_NAME');
+                        const { items, nameProp } = getComboboxMeta(type);
                         const found = items.some(i => normalizeSearchText(i[nameProp]) === normalizeSearchText(val));
                         if (!found) {
-                            // Berarti data manual / previously other
-                            searchInput.value = 'Lainnya / Input Manual';
-                            searchInput.classList.add('bg-gray-100', 'text-gray-500');
-                            if (manualWrapper) {
-                                manualWrapper.classList.remove('hidden');
-                                if (manualInput) manualInput.value = val;
-                            }
+                            enterComboboxManualMode(wrapper, type, val);
+                        } else {
+                            if (searchInput) searchInput.value = val;
+                            syncComboboxActionButton(wrapper);
                         }
+                    } else {
+                        syncComboboxActionButton(wrapper);
                     }
                 });
             });

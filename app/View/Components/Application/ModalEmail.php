@@ -12,6 +12,8 @@ class ModalEmail extends Component
 {
     public Collection $positions;
 
+    public Collection $grades;
+
     /**
      * Create a new component instance.
      */
@@ -20,6 +22,10 @@ class ModalEmail extends Component
         $this->positions = DB::table('thrm_position')
             ->orderBy('POSITION_NAME_EN')
             ->get(['POSITION_ID', 'POSITION_NAME_EN']);
+
+        $this->grades = DB::table('thrm_list_grade')
+            ->orderBy('GRADE_ID')
+            ->get(['GRADE_ID', 'GRADE_CODE', 'GRADE_LABEL']);
     }
 
     /**

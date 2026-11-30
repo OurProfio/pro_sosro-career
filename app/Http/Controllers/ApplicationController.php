@@ -21,7 +21,7 @@ class ApplicationController extends Controller
      */
     public function index()
     {
-        $applications = Application::with(['job.office'])
+        $applications = Application::with(['job.office', 'stage'])
             ->where('applicant_id', auth()->user()->applicant->id ?? null)
             ->latest()
             ->get();

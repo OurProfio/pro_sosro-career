@@ -5,11 +5,13 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\ApplicantController as AdminApplicantController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DivisionController;
+use App\Http\Controllers\Admin\GradeController;
 use App\Http\Controllers\Admin\JobController;
 use App\Http\Controllers\Admin\OfficeController;
 use App\Http\Controllers\Admin\PsikotesLinkController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Applicant\ApplicantController;
+use App\Http\Controllers\Applicant\ApplicantDocumentController;
 use App\Http\Controllers\Applicant\ApplicantEducationController;
 use App\Http\Controllers\Applicant\ApplicantFamilyController;
 use App\Http\Controllers\Applicant\ApplicantWorkExprienceController;
@@ -41,15 +43,19 @@ Route::group(['middleware' => 'guest'], function () {
     Route::post('admin/login', [AuthController::class, 'adminLogin'])->name('admin.login.post');
 });
 
+Route::get('email/verify/{id}/{hash}', [VerificationController::class, 'verify'])
+    ->middleware(['signed', 'throttle:6,1'])
+    ->name('verification.verify');
+
 Route::group(['middleware' => ['auth']], function () {
     Route::get('email/verify', [VerificationController::class, 'notice'])->name('verification.notice');
-    Route::get('email/verify/{id}/{hash}', [VerificationController::class, 'verify'])->middleware('signed')->name('verification.verify');
     Route::post('email/verification-notification', [VerificationController::class, 'resend'])->middleware('throttle:6,1')->name('verification.send');
 
     Route::group(['middleware' => ['role:admin']], function () {
         Route::prefix('admin')->group(function () {
             Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
             Route::get('applicant/{applicant}/cetak', [AdminApplicantController::class, 'print'])->name('applicant.print');
+            Route::get('applicant/{applicant}/documents/{document}', [AdminApplicantController::class, 'downloadDocument'])->name('admin.applicant.documents.show');
             Route::resource('applicant', AdminApplicantController::class);
             Route::resource('job', JobController::class);
 
@@ -67,6 +73,7 @@ Route::group(['middleware' => ['auth']], function () {
                 Route::patch('/user/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('user.toggleStatus');
                 Route::resource('office', OfficeController::class);
                 Route::resource('division', DivisionController::class);
+                Route::resource('grade', GradeController::class)->only(['index', 'store', 'update', 'destroy']);
                 Route::resource('admin', AdminController::class);
                 Route::resource('user', UserController::class);
                 Route::delete('/contact-message/{contact_message}', [ContactMessageController::class, 'destroy'])->name('contact-message.destroy');
@@ -87,6 +94,11 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
         Route::post('/apply', [ApplicationController::class, 'store'])->name('applications.store');
         Route::patch('/applications/{application}/cancel', [ApplicationController::class, 'cancel'])->name('applications.cancel');
+
+        Route::get('/dokumen', [ApplicantDocumentController::class, 'index'])->name('documents.index');
+        Route::post('/dokumen', [ApplicantDocumentController::class, 'store'])->name('documents.store');
+        Route::get('/dokumen/{document}', [ApplicantDocumentController::class, 'show'])->name('documents.show');
+        Route::delete('/dokumen/{document}', [ApplicantDocumentController::class, 'destroy'])->name('documents.destroy');
     });
 
     Route::post('logout', [AuthController::class, 'logout'])->name('auth.logout');

@@ -32,7 +32,8 @@ ON GOING
 * status lowongan apus aja yg di create lowongan
 * simpan ip yg login
 * bulking data kode psikotes
-
+  │ Catatan untuk server production (Nginx / Cloudflare / Load Balancer): perlu konfigurasi trustProxies di          
+  │ bootstrap/app.php agar $request->ip() mencatat IP asli pengguna, bukan IP proxy (127.0.0.1).   
 
 graha 
 pabrik

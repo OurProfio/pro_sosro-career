@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Applicant;
+use App\Models\ApplicantDocument;
 use App\Models\Division;
 use App\Models\Stage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ApplicantController extends Controller
 {
@@ -104,6 +107,7 @@ class ApplicantController extends Controller
             'educations',
             'families',
             'trainings',
+            'documents',
             'expectation',
             'interest',
             'applications' => function ($appQuery) use ($isSuperAdmin, $officeId) {
@@ -150,6 +154,36 @@ class ApplicantController extends Controller
         }
 
         return view('auth.applicant.biodata.print', $applicant->biodataPrintData());
+    }
+
+    /**
+     * Menampilkan atau mengunduh berkas kelengkapan kandidat oleh Admin / Super Admin.
+     */
+    public function downloadDocument(Applicant $applicant, ApplicantDocument $document): StreamedResponse
+    {
+        $admin = auth()->user()->admin;
+        $isSuperAdmin = $admin?->role === 'superadmin';
+        $officeId = $admin?->office_id;
+
+        abort_if($document->applicant_id !== $applicant->id, 404);
+        abort_if($applicant->applications()->doesntExist(), 404);
+
+        if (! $isSuperAdmin) {
+            abort_if(! $officeId, 403);
+
+            $hasBranchApplication = $applicant->applications()
+                ->whereHas('job', fn ($q) => $q->where('office_id', $officeId))
+                ->exists();
+            abort_unless($hasBranchApplication, 403);
+        }
+
+        abort_unless(Storage::disk('local')->exists($document->file_path), 404);
+
+        return Storage::disk('local')->response(
+            $document->file_path,
+            $document->original_name,
+            ['Content-Type' => $document->mime_type]
+        );
     }
 
     /**

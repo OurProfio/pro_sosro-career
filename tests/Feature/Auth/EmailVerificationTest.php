@@ -163,33 +163,50 @@ it('resends the verification email', function () {
     Notification::assertSentTo($user, VerifyEmail::class);
 });
 
-it('verifies the email after a guest opens the link and logs in', function () {
+it('verifies the email directly when opened by a guest on another device without requiring login', function () {
+    Event::fake([Verified::class]);
     $user = User::factory()->unverified()->create();
     $url = URL::temporarySignedRoute('verification.verify', now()->addMinutes(15), [
         'id' => $user->id,
         'hash' => sha1($user->email),
     ]);
 
-    $this->get($url)->assertRedirect(route('guest.login'));
+    $this->get($url)
+        ->assertRedirect(route('guest.login'))
+        ->assertSessionHas('success', 'Email berhasil diverifikasi! Silakan masuk untuk melanjutkan.');
 
-    $this->post(route('guest.login.post'), [
-        'email' => $user->email,
-        'password' => 'password',
-    ])->assertRedirect($url);
-
-    $this->get($url)->assertRedirect(route('applicant.dashboard'));
     expect($user->fresh()->hasVerifiedEmail())->toBeTrue();
+    expect(auth()->check())->toBeFalse();
+    Event::assertDispatched(Verified::class);
 });
 
-it('forbids verifying another users email', function () {
+it('verifies the email when opened in a browser logged into a different user without switching sessions', function () {
     $owner = User::factory()->unverified()->create();
-    $intruder = User::factory()->unverified()->create();
+    $otherUser = User::factory()->create();
     $url = URL::temporarySignedRoute('verification.verify', now()->addMinutes(15), [
         'id' => $owner->id,
         'hash' => sha1($owner->email),
     ]);
 
-    $this->actingAs($intruder)->get($url)->assertForbidden();
+    $this->actingAs($otherUser)
+        ->get($url)
+        ->assertRedirect(route('guest.index'))
+        ->assertSessionHas('success', 'Email untuk akun '.$owner->email.' berhasil diverifikasi.');
+
+    expect($owner->fresh()->hasVerifiedEmail())->toBeTrue();
+    expect(auth()->id())->toBe($otherUser->id);
+});
+
+it('rejects a verification link with a mismatched email hash', function () {
+    $owner = User::factory()->unverified()->create();
+    $url = URL::temporarySignedRoute('verification.verify', now()->addMinutes(15), [
+        'id' => $owner->id,
+        'hash' => sha1('wrong@example.com'),
+    ]);
+
+    $this->get($url)
+        ->assertForbidden()
+        ->assertViewIs('guest.verify-email-invalid');
 
     expect($owner->fresh()->hasVerifiedEmail())->toBeFalse();
 });

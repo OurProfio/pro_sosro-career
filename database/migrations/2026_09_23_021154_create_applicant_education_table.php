@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('major_id')->nullable();
             $table->string('institution_name');
             $table->string('faculty', 255)->nullable();
+            $table->string('city')->nullable();
             $table->string('state');
             $table->string('degree_level');
             $table->string('major');

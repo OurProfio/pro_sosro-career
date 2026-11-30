@@ -21,12 +21,14 @@ class StageSeeder extends Seeder
             ['name' => 'interview', 'type' => 'magang', 'step' => 3],
             ['name' => 'simulasi', 'type' => 'magang', 'step' => 4],
             ['name' => 'offering', 'type' => 'magang', 'step' => 5],
+            ['name' => 'lengkapi dokumen', 'type' => 'magang', 'step' => 6],
             ['name' => 'administration', 'type' => 'profesional', 'step' => 1],
             ['name' => 'psikotes', 'type' => 'profesional', 'step' => 2],
             ['name' => 'interview', 'type' => 'profesional', 'step' => 3],
             ['name' => 'konfirmasi user', 'type' => 'profesional', 'step' => 4],
             ['name' => 'offering', 'type' => 'profesional', 'step' => 5],
             ['name' => 'mcu', 'type' => 'profesional', 'step' => 6],
+            ['name' => 'lengkapi dokumen', 'type' => 'profesional', 'step' => 7],
             ['name' => 'administration', 'type' => 'management_trainee', 'step' => 1],
             ['name' => 'psikotes', 'type' => 'management_trainee', 'step' => 2],
             ['name' => 'interview', 'type' => 'management_trainee', 'step' => 3],
@@ -35,9 +37,11 @@ class StageSeeder extends Seeder
             ['name' => 'konfirmasi user', 'type' => 'management_trainee', 'step' => 6],
             ['name' => 'offering', 'type' => 'management_trainee', 'step' => 7],
             ['name' => 'mcu', 'type' => 'management_trainee', 'step' => 8],
+            ['name' => 'lengkapi dokumen', 'type' => 'management_trainee', 'step' => 9],
             ['name' => 'administration', 'type' => 'internship', 'step' => 1],
             ['name' => 'interview 1', 'type' => 'internship', 'step' => 2],
             ['name' => 'interview 2', 'type' => 'internship', 'step' => 3],
+            ['name' => 'lengkapi dokumen', 'type' => 'internship', 'step' => 4],
         ];
 
         foreach ($stages as $stage) {

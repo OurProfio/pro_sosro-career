@@ -124,15 +124,15 @@
                         <div class="hidden sm:block absolute top-3 right-0 -bottom-1 left-9 rounded-3xl border border-white/25 bg-white/5 transform rotate-2 pointer-events-none"></div>
 
                         <div class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/40 border-2 border-white/30 bg-black/30 group z-10">
-                            <img src="{{ asset('assets/images/outbound_sosro.png') }}"
-                                alt="Kebersamaan Insan Sinar Sosro Gunung Slamat"
+                            <img src="{{ asset('assets/images/cukul/cukul-kebun-panorama.jpg') }}"
+                                alt="Perkebunan Teh Sinar Sosro Gunung Slamat"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
                         </div>
 
                         <div class="hidden sm:block relative -mt-20 -ml-2 w-48 md:w-56 aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border-2 border-white/90 bg-slate-900 z-20 transform -rotate-2 transition-transform duration-500 hover:rotate-0">
-                            <img src="{{ asset('assets/images/training sosro.webp') }}"
-                                alt="Pengembangan Talenta Sinar Sosro Gunung Slamat"
+                            <img src="{{ asset('assets/images/cukul/cukul-tim-jas-lab.jpg') }}"
+                                alt="Tim Pengembangan & Kualitas Sinar Sosro Gunung Slamat"
                                 class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                         </div>
@@ -518,12 +518,12 @@
         ];
 
         $companyActivities = [
-            ['image' => 'our_program.png', 'caption' => 'Kolaborasi Tim Insan Sosro', 'i18n' => 'act_1'],
-            ['image' => 'outbound_sosro.png', 'caption' => 'Kebersamaan & Sportivitas Rekso Trofeo', 'i18n' => 'act_2'],
-            ['image' => 'training sosro.webp', 'caption' => 'Factory Xperience & Pengembangan Talenta', 'i18n' => 'act_3'],
-            ['image' => 'hero-slide-team.jpg', 'caption' => 'Aksi Lingkungan Langkah Prima', 'i18n' => 'act_4'],
-            ['image' => 'kegiatan sosial sosro.webp', 'caption' => 'Kemitraan Pendidikan & Sosial', 'i18n' => 'act_5'],
-            ['image' => 'tentang-hero.webp', 'caption' => 'Produk Kebanggaan Sinar Sosro Gunung Slamat', 'i18n' => 'act_6'],
+            ['image' => 'cukul/cukul-kunjungan-kebun.jpg', 'caption' => 'Kolaborasi Tim Insan Sosro', 'i18n' => 'act_1'],
+            ['image' => 'cukul/cukul-diskusi-gazebo.jpg', 'caption' => 'Kebersamaan & Diskusi Lapangan', 'i18n' => 'act_2'],
+            ['image' => 'cukul/cukul-briefing-pabrik.jpg', 'caption' => 'Factory Xperience & Pengembangan Talenta', 'i18n' => 'act_3'],
+            ['image' => 'cukul/cukul-pemetik-teh.jpg', 'caption' => 'Aksi Lingkungan & Panen Pucuk Teh', 'i18n' => 'act_4'],
+            ['image' => 'cukul/cukul-alur-produksi.jpg', 'caption' => 'Proses Produksi & Penjaminan Mutu', 'i18n' => 'act_5'],
+            ['image' => 'cukul/cukul-kebun-landscape.jpg', 'caption' => 'Perkebunan Teh Sinar Sosro Gunung Slamat', 'i18n' => 'act_6'],
         ];
     @endphp
 

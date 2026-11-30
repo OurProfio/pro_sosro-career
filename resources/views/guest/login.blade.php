@@ -30,9 +30,12 @@
                 </div>
                 <div>
                     <label for="password" class="block font-semibold text-gray-700 text-sm mb-1">Password</label>
-                    <input id="password" type="password" name="password"
-                        class="block w-full bg-gray-50 border @error('password') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-red-50 focus:border-red-500 focus:bg-white transition-all outline-none pr-12"
-                        required placeholder="••••••••" @error('password') aria-invalid="true" @enderror />
+                    <div class="relative">
+                        <input id="password" type="password" name="password"
+                            class="block w-full bg-gray-50 border @error('password') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-red-50 focus:border-red-500 focus:bg-white transition-all outline-none pr-12"
+                            required placeholder="••••••••" @error('password') aria-invalid="true" @enderror />
+                        <x-password-toggle target="password" />
+                    </div>
                     @error('password')
                         <x-input-error :message="$message" />
                     @enderror

@@ -201,7 +201,7 @@
                 class="inline-flex items-center px-2 py-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-200/70 transition cursor-pointer text-[11px]"
                 title="Hapus format list baris ini"
             >
-                <span class="material-symbols-outlined text-[15px]">format_clear</span>
+                <x-icon name="format_clear" class="text-[15px]" />
             </button>
         </div>
 

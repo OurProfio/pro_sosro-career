@@ -80,14 +80,14 @@
             <div class="flex items-center gap-3.5">
                 <a class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-slate-200 shadow-2xs text-slate-600 hover:text-[#9b1b1f] hover:bg-slate-100 transition shrink-0"
                     href="{{ route('job.index') }}" title="Kembali ke Manajemen Lowongan">
-                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    <x-icon name="arrow_back" class="text-[20px]" />
                 </a>
                 <div class="space-y-0.5">
                     <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                         <a href="{{ route('admin.dashboard') }}" class="hover:text-[#9b1b1f] transition">Portal Karir</a>
-                        <span class="material-symbols-outlined text-xs">chevron_right</span>
+                        <x-icon name="chevron_right" class="text-xs" />
                         <a href="{{ route('job.index') }}" class="hover:text-[#9b1b1f] transition">Manajemen Lowongan</a>
-                        <span class="material-symbols-outlined text-xs">chevron_right</span>
+                        <x-icon name="chevron_right" class="text-xs" />
                         <span class="text-[#9b1b1f] font-semibold">{{ $job->title }}</span>
                     </nav>
                     <h1 class="text-xl font-semibold text-slate-900 tracking-tight">Detail Lowongan Pekerjaan</h1>
@@ -99,44 +99,44 @@
                     @if (auth()->user()->admin?->role === 'superadmin')
                         <button type="button" @click="approveModalOpen = true"
                             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-2xs transition cursor-pointer">
-                            <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            <x-icon name="check_circle" class="text-[16px]" />
                             Setujui Lowongan (ACC)
                         </button>
                     @else
                         <span
                             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 font-semibold text-xs">
-                            <span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
+                            <x-icon name="hourglass_empty" class="text-[16px]" />
                             Menunggu Persetujuan Superadmin
                         </span>
                     @endif
 
                     <button type="button" @click="openEditModal = true"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold text-xs shadow-2xs hover:bg-slate-100 transition cursor-pointer">
-                        <span class="material-symbols-outlined text-[16px] text-slate-500">edit_square</span>
+                        <x-icon name="edit_square" class="text-[16px] text-slate-500" />
                         Edit Lowongan
                     </button>
 
                     <button type="button" @click="closeModalOpen = true"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-50 text-[#A6192E] border border-red-200 font-semibold text-xs shadow-2xs hover:bg-red-100 transition cursor-pointer">
-                        <span class="material-symbols-outlined text-[16px]">close</span>
+                        <x-icon name="close" class="text-[16px]" />
                         Tutup Lowongan
                     </button>
                 @elseif ($job->status === 'aktif')
                     <button type="button" @click="closeModalOpen = true"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-50 text-[#A6192E] border border-red-200 font-semibold text-xs shadow-2xs hover:bg-red-100 transition cursor-pointer">
-                        <span class="material-symbols-outlined text-[16px]">lock</span>
+                        <x-icon name="lock" class="text-[16px]" />
                         Tutup Lowongan
                     </button>
 
                     <button type="button" @click="openEditModal = true"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold text-xs shadow-2xs hover:bg-slate-100 transition cursor-pointer">
-                        <span class="material-symbols-outlined text-[16px] text-slate-500">edit_square</span>
+                        <x-icon name="edit_square" class="text-[16px] text-slate-500" />
                         Edit Lowongan
                     </button>
                 @else
                     <span
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-500 font-semibold text-xs cursor-not-allowed">
-                        <span class="material-symbols-outlined text-[16px] text-slate-400">lock</span>
+                        <x-icon name="lock" class="text-[16px] text-slate-400" />
                         Lowongan Telah Ditutup
                     </span>
                 @endif
@@ -185,13 +185,13 @@
 
                     <div class="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-slate-500">
                         <span class="flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-base text-slate-400">person_pin</span>
+                            <x-icon name="person_pin" class="text-base text-slate-400" />
                             Diposting oleh <strong
                                 class="text-slate-700 font-semibold">{{ $job->admin?->name ?? ($job->admin?->user?->name ?? 'Admin HR') }}</strong>
                         </span>
                         <span class="inline-block w-1 h-1 rounded-full bg-slate-300"></span>
                         <span class="flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-base text-slate-400">calendar_today</span>
+                            <x-icon name="calendar_today" class="text-base text-slate-400" />
                             Dibuat
                             {{ $job->opening_date ? \Carbon\Carbon::parse($job->opening_date)->translatedFormat('d M Y') : ($job->created_at ? $job->created_at->translatedFormat('d M Y') : '-') }}
                         </span>
@@ -204,25 +204,25 @@
                     @if ($job->status === 'pending')
                         <div
                             class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-50 rounded-lg text-amber-800 text-xs font-semibold border border-amber-200">
-                            <span class="material-symbols-outlined text-amber-600 text-sm">schedule</span>
+                            <x-icon name="schedule" class="text-amber-600 text-sm" />
                             Menunggu ACC (Batas: {{ $closingDate ? $closingDate->translatedFormat('d M Y') : '-' }})
                         </div>
                     @elseif ($job->status !== 'aktif' || ($daysRemaining !== null && $daysRemaining < 0))
                         <div
                             class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-lg text-slate-600 text-xs font-semibold">
-                            <span class="material-symbols-outlined text-slate-500 text-sm">lock_clock</span>
+                            <x-icon name="lock_clock" class="text-slate-500 text-sm" />
                             Sudah Ditutup ({{ $closingDate ? $closingDate->translatedFormat('d M Y') : '-' }})
                         </div>
                     @elseif ($daysRemaining === 0)
                         <div
                             class="inline-flex items-center gap-2 px-3 py-1.5 bg-red-50 rounded-lg text-[#991b1b] text-xs font-semibold border border-red-100">
-                            <span class="material-symbols-outlined text-[#991b1b] text-sm">hourglass_bottom</span>
+                            <x-icon name="hourglass_bottom" class="text-[#991b1b] text-sm" />
                             Hari Terakhir ({{ $closingDate->translatedFormat('d M Y') }})
                         </div>
                     @elseif ($daysRemaining !== null)
                         <div
                             class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-50 rounded-lg text-amber-800 text-xs font-semibold border border-amber-100">
-                            <span class="material-symbols-outlined text-amber-600 text-sm">hourglass_top</span>
+                            <x-icon name="hourglass_top" class="text-amber-600 text-sm" />
                             Sisa {{ $daysRemaining }} Hari Lagi ({{ $closingDate->translatedFormat('d M Y') }})
                         </div>
                     @endif
@@ -274,12 +274,12 @@
                             class="text-xs font-normal text-slate-400">Kandidat</span>
                     </h3>
                     <p class="text-[11px] text-emerald-600 font-semibold mt-1 flex items-center gap-0.5">
-                        <span class="material-symbols-outlined text-xs">trending_up</span>
+                        <x-icon name="trending_up" class="text-xs" />
                         +{{ $recent24hCount }} dalam 24 jam terakhir
                     </p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-red-50 text-[#991b1b] flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-2xl">groups</span>
+                    <x-icon name="groups" class="text-2xl" />
                 </div>
             </div>
 
@@ -293,7 +293,7 @@
                     <p class="text-[11px] text-slate-500 font-medium mt-1">Screening, Tes, Interview</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-2xl">sync</span>
+                    <x-icon name="sync" class="text-2xl" />
                 </div>
             </div>
 
@@ -307,7 +307,7 @@
                     <p class="text-[11px] text-emerald-700 font-medium mt-1">Lolos seleksi akhir</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-2xl">verified</span>
+                    <x-icon name="verified" class="text-2xl" />
                 </div>
             </div>
 
@@ -321,7 +321,7 @@
                     <p class="text-[11px] text-slate-400 font-medium mt-1">Tidak lolos kualifikasi</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-2xl">person_cancel</span>
+                    <x-icon name="person_cancel" class="text-2xl" />
                 </div>
             </div>
         </section>
@@ -330,7 +330,7 @@
             <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs space-y-4">
                 <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                     <div class="w-8 h-8 rounded-lg bg-red-50 text-[#991b1b] flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-lg">engineering</span>
+                        <x-icon name="engineering" class="text-lg" />
                     </div>
                     <div>
                         <h2 class="text-sm font-semibold text-slate-900 uppercase tracking-wide">Deskripsi &amp; Tanggung
@@ -351,7 +351,7 @@
             <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs space-y-4">
                 <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                     <div class="w-8 h-8 rounded-lg bg-red-50 text-[#991b1b] flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-lg">assignment_ind</span>
+                        <x-icon name="assignment_ind" class="text-lg" />
                     </div>
                     <div>
                         <h2 class="text-sm font-semibold text-slate-900 uppercase tracking-wide">Kualifikasi &amp; Kriteria
@@ -387,8 +387,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
                 <div class="relative">
-                    <span
-                        class="material-symbols-outlined text-slate-400 text-lg absolute left-3 top-2 pointer-events-none">search</span>
+                    <x-icon name="search" class="text-slate-400 text-lg absolute left-3 top-2 pointer-events-none" />
                     <input x-model="searchQuery" @input="filterApplicants()"
                         class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-white shadow-2xs placeholder:text-slate-400 focus:ring-2 focus:ring-[#991b1b]/20 focus:border-[#991b1b] text-slate-800"
                         placeholder="Cari Nama, NIK, atau Email..." type="text">
@@ -425,13 +424,13 @@
                     <div class="flex items-center gap-2">
                         <button type="button" @click="uploadPsikotesModalOpen = true"
                             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 font-semibold text-xs transition duration-150 cursor-pointer">
-                            <span class="material-symbols-outlined text-base">upload_file</span>
+                            <x-icon name="upload_file" class="text-base" />
                             Upload Link Psikotes
                         </button>
                         <button type="button" x-show="selectedApplicationIds.length > 0" x-cloak
                             @click="invitePsikotesModalOpen = true"
                             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white font-semibold text-xs shadow-sm transition duration-150 cursor-pointer">
-                            <span class="material-symbols-outlined text-base">send</span>
+                            <x-icon name="send" class="text-base" />
                             Undang Psikotes (<span x-text="selectedApplicationIds.length"></span>)
                         </button>
                     </div>
@@ -440,7 +439,7 @@
 
             @if ($job->applications->isEmpty())
                 <div class="px-6 py-12 text-center bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-                    <span class="material-symbols-outlined text-3xl text-slate-300">group_off</span>
+                    <x-icon name="group_off" class="text-3xl text-slate-300" />
                     <p class="text-sm font-semibold text-slate-600 mt-2">
                         Belum Ada Kandidat yang Melamar
                     </p>
@@ -787,9 +786,8 @@
                                         @change="fileName = $event.target.files[0]?.name ?? ''"
                                         @dragenter="isDragging = true" @dragleave="isDragging = false" @drop="isDragging = false"
                                         class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                                    <span class="material-symbols-outlined shrink-0 text-2xl"
-                                        :class="fileName ? 'text-emerald-600' : 'text-slate-400'"
-                                        x-text="fileName ? 'task' : 'upload_file'">upload_file</span>
+                                    <x-icon name="task" x-show="fileName" x-cloak class="shrink-0 text-2xl text-emerald-600" />
+                                    <x-icon name="upload_file" x-show="!fileName" class="shrink-0 text-2xl text-slate-400" />
                                     <div class="min-w-0 flex-1">
                                         <p class="text-sm font-semibold text-slate-800 truncate"
                                             x-text="fileName || 'Pilih file .xlsx'">Pilih file .xlsx</p>
@@ -1251,7 +1249,7 @@
                     <div class="p-6 text-center">
                         <div
                             class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mx-auto mb-4 shadow-2xs">
-                            <span class="material-symbols-outlined text-2xl">check_circle</span>
+                            <x-icon name="check_circle" class="text-2xl" />
                         </div>
 
                         <h3 class="text-base font-semibold text-slate-900" id="approve-job-modal-title">
@@ -1275,7 +1273,7 @@
                         </button>
                         <button type="submit"
                             class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm transition cursor-pointer">
-                            <span class="material-symbols-outlined text-sm">check</span>
+                            <x-icon name="check" class="text-sm" />
                             Ya, Setujui Lowongan
                         </button>
                     </form>
@@ -1364,6 +1362,10 @@
 
                 case 'offering':
                     showFields('fields-offering');
+                    break;
+
+                case 'lengkapi dokumen':
+                    showFields('fields-document');
                     break;
 
                 default:

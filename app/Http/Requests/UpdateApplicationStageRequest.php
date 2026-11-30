@@ -109,6 +109,12 @@ class UpdateApplicationStageRequest extends FormRequest
             ];
         }
 
+        if ($stageName === 'lengkapi dokumen') {
+            return $rules + [
+                'document_deadline' => ['nullable', 'date', 'after_or_equal:today'],
+            ];
+        }
+
         return $rules;
     }
 

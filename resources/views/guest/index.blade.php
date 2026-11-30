@@ -207,14 +207,17 @@
     </style>
 
     <section id="beranda"
-        class="relative w-full min-h-[560px] sm:min-h-[600px] md:min-h-[640px] lg:min-h-[680px] bg-[#B11116] overflow-hidden flex flex-col justify-between pt-24 pb-8 md:pt-28 md:pb-10">
+        class="relative z-20 w-full min-h-[560px] sm:min-h-[600px] md:min-h-[640px] lg:min-h-[680px] bg-[#B11116] overflow-visible flex flex-col justify-between pt-24 pb-8 md:pt-28 md:pb-10">
 
-        <div class="absolute inset-0 w-full h-full" id="jumbotronSlider">
+        <div class="absolute inset-0 w-full h-full overflow-hidden" id="jumbotronSlider">
 
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10"
                 data-slide="0">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <div class="absolute inset-0 w-full h-full bg-white"></div>
+                    <img src="{{ asset('assets/images/cukul/cukul-kebun-sunrise.jpg') }}"
+                        alt="Perkebunan Teh Sinar Sosro Gunung Slamat"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#73080c]/70 via-[#B11116]/25 to-black/15"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -271,7 +274,10 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                 data-slide="1">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <div class="absolute inset-0 w-full h-full bg-white"></div>
+                    <img src="{{ asset('assets/images/cukul/cukul-kebun-panorama.jpg') }}"
+                        alt="Panorama Perkebunan Teh Sinar Sosro Gunung Slamat"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-l from-[#690609]/70 via-[#B11116]/25 to-black/15"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -317,7 +323,10 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                 data-slide="2">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <div class="absolute inset-0 w-full h-full bg-white"></div>
+                    <img src="{{ asset('assets/images/cukul/cukul-drone-kebun.jpg') }}"
+                        alt="Keluarga Besar PT Sinar Sosro Gunung Slamat"
+                        class="absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#7a060a]/75 via-[#B11116]/30 to-black/25"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -374,13 +383,6 @@
 
                         <div class="lg:col-span-6 flex justify-center lg:justify-end">
                             <div class="relative w-full max-w-md lg:max-w-lg">
-                                <div
-                                    class="absolute -bottom-3 -right-3 w-full h-full rounded-3xl bg-gradient-to-br from-[#B11116]/35 via-red-950/25 to-transparent -z-10 transform rotate-1 hidden sm:block">
-                                </div>
-                                <div
-                                    class="absolute -top-3 -left-3 w-full h-full rounded-3xl border-2 border-white/70 bg-white/20 -z-10 transform -rotate-1 hidden sm:block">
-                                </div>
-
                                 <div
                                     class="relative aspect-video rounded-3xl overflow-hidden shadow-2xl shadow-black/45 border-2 border-white bg-black group transition-all duration-300 hover:shadow-red-950/45 hover:scale-[1.01]">
                                     <iframe id="slideHeroVideoIframe" class="w-full h-full object-cover" loading="lazy"
@@ -447,22 +449,22 @@
                 </div>
 
                 <select id="filterLocation" class="hidden">
-                    <option value="">Semua Lokasi</option>
-                    @foreach ($jobs->pluck('location')->unique()->filter()->values() as $loc)
-                        <option value="{{ $loc }}">{{ $loc }}</option>
+                    <option value="">Semua Wilayah</option>
+                    @foreach ($regions as $region)
+                        <option value="{{ $region }}">{{ $region }}</option>
                     @endforeach
                 </select>
 
                 <select id="filterCategory" class="hidden">
                     <option value="">Semua Kategori</option>
-                    @foreach ($jobs->pluck('category')->unique()->filter()->values() as $cat)
-                        <option value="{{ $cat }}">{{ ucwords(str_replace('_', ' ', $cat)) }}</option>
+                    @foreach ($categories as $catValue => $catLabel)
+                        <option value="{{ $catValue }}">{{ $catLabel }}</option>
                     @endforeach
                 </select>
 
                 <select id="filterBidang" class="hidden">
                     <option value="">Semua Bidang</option>
-                    @foreach ($jobs->pluck('occupation')->unique()->filter()->values() as $occ)
+                    @foreach ($occupations as $occ)
                         <option value="{{ $occ }}">{{ $occ }}</option>
                     @endforeach
                 </select>
@@ -470,34 +472,38 @@
                 <div class="custom-dropdown relative w-full md:w-auto" data-target="filterLocation">
                     <button type="button"
                         class="dropdown-trigger h-11 sm:h-12 w-full md:w-auto cursor-pointer rounded-full bg-white pl-5 pr-4 text-xs sm:text-sm font-semibold text-[#c77a87] shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 flex items-center justify-between gap-3 border border-transparent hover:border-red-100 focus:outline-none focus:ring-2 focus:ring-[#B11116]/30">
-                        <span class="dropdown-label truncate" data-default="Semua Lokasi">Semua Lokasi</span>
+                        <span class="dropdown-label truncate" data-default="Semua Wilayah">Semua Wilayah</span>
                         <svg class="dropdown-chevron w-4 h-4 shrink-0 text-[#a30f28] transition-transform duration-200"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m6 9 6 6 6-6" />
                         </svg>
                     </button>
                     <div
-                        class="dropdown-menu hidden absolute left-0 top-full mt-2 w-full md:w-56 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-red-100/90 py-1.5 z-50 transform origin-top transition-all duration-200">
-                        <div class="dropdown-options max-h-56 overflow-y-auto px-1.5 space-y-0.5">
+                        class="dropdown-menu hidden absolute left-0 top-full mt-2 w-full md:w-60 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-red-100/90 py-1.5 z-50 transform origin-top transition-all duration-200">
+                        <div class="dropdown-options max-h-60 overflow-y-auto px-1.5 space-y-0.5">
                             <button type="button" data-value=""
                                 class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
-                                <span>Semua Lokasi</span>
+                                <span>Semua Wilayah</span>
                                 <svg class="option-check w-4 h-4 text-[#B11116]" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
                                         d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
                                         clip-rule="evenodd" />
                                 </svg>
                             </button>
-                            @foreach ($jobs->pluck('location')->unique()->filter()->values() as $loc)
-                                <button type="button" data-value="{{ $loc }}"
-                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between transition cursor-pointer">
-                                    <span>{{ $loc }}</span>
-                                    <svg class="option-check hidden w-4 h-4 text-[#B11116]" fill="currentColor"
-                                        viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
+                            @foreach ($regions as $region)
+                                @php $count = $regionCounts[$region] ?? 0; @endphp
+                                <button type="button" data-value="{{ $region }}"
+                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
+                                    <span class="truncate">{{ $region }}</span>
+                                    <span class="inline-flex items-center gap-1.5 shrink-0">
+                                        <span class="inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] leading-none {{ $count > 0 ? 'bg-red-50 text-[#B11116] font-semibold' : 'bg-slate-100 text-slate-400 font-medium' }}">{{ $count }}</span>
+                                        <svg class="option-check hidden w-4 h-4 text-[#B11116]" fill="currentColor"
+                                            viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </span>
                                 </button>
                             @endforeach
                         </div>
@@ -525,16 +531,20 @@
                                         clip-rule="evenodd" />
                                 </svg>
                             </button>
-                            @foreach ($jobs->pluck('category')->unique()->filter()->values() as $cat)
-                                <button type="button" data-value="{{ $cat }}"
-                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between transition cursor-pointer">
-                                    <span>{{ ucwords(str_replace('_', ' ', $cat)) }}</span>
-                                    <svg class="option-check hidden w-4 h-4 text-[#B11116]" fill="currentColor"
-                                        viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
+                            @foreach ($categories as $catValue => $catLabel)
+                                @php $count = $categoryCounts[$catValue] ?? 0; @endphp
+                                <button type="button" data-value="{{ $catValue }}"
+                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
+                                    <span class="truncate">{{ $catLabel }}</span>
+                                    <span class="inline-flex items-center gap-1.5 shrink-0">
+                                        <span class="inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] leading-none {{ $count > 0 ? 'bg-red-50 text-[#B11116] font-semibold' : 'bg-slate-100 text-slate-400 font-medium' }}">{{ $count }}</span>
+                                        <svg class="option-check hidden w-4 h-4 text-[#B11116]" fill="currentColor"
+                                            viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </span>
                                 </button>
                             @endforeach
                         </div>
@@ -551,7 +561,7 @@
                         </svg>
                     </button>
                     <div
-                        class="dropdown-menu hidden absolute left-0 top-full mt-2 w-full md:w-56 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-red-100/90 py-1.5 z-50 transform origin-top transition-all duration-200">
+                        class="dropdown-menu hidden absolute left-0 top-full mt-2 w-full md:w-64 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-red-100/90 py-1.5 z-50 transform origin-top transition-all duration-200">
                         <div class="dropdown-options max-h-56 overflow-y-auto px-1.5 space-y-0.5">
                             <button type="button" data-value=""
                                 class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
@@ -562,16 +572,20 @@
                                         clip-rule="evenodd" />
                                 </svg>
                             </button>
-                            @foreach ($jobs->pluck('occupation')->unique()->filter()->values() as $occ)
+                            @foreach ($occupations as $occ)
+                                @php $count = $occupationCounts[$occ] ?? 0; @endphp
                                 <button type="button" data-value="{{ $occ }}"
-                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between transition cursor-pointer">
-                                    <span>{{ $occ }}</span>
-                                    <svg class="option-check hidden w-4 h-4 text-[#B11116]" fill="currentColor"
-                                        viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd" />
-                                    </svg>
+                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
+                                    <span class="truncate">{{ $occ }}</span>
+                                    <span class="inline-flex items-center gap-1.5 shrink-0">
+                                        <span class="inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] leading-none {{ $count > 0 ? 'bg-red-50 text-[#B11116] font-semibold' : 'bg-slate-100 text-slate-400 font-medium' }}">{{ $count }}</span>
+                                        <svg class="option-check hidden w-4 h-4 text-[#B11116]" fill="currentColor"
+                                            viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </span>
                                 </button>
                             @endforeach
                         </div>
@@ -648,7 +662,7 @@
                                 class="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl shadow-red-950/10 border-2 border-white group bg-slate-100">
                                 <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10"
                                     data-photo-idx="0">
-                                    <img src="{{ asset('assets/images/beranda.webp') }}" alt="Griya Rekso Head Office"
+                                    <img src="{{ asset('assets/images/cukul/cukul-kebun-sunrise.jpg') }}" alt="Perkebunan Teh Cukul"
                                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     <div
                                         class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
@@ -657,14 +671,14 @@
                                             <path
                                                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
                                         </svg>
-                                        <span>Griya Rekso, Kantor Pusat</span>
+                                        <span>Perkebunan Teh Cukul</span>
                                     </div>
                                 </div>
 
                                 <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                                     data-photo-idx="1">
-                                    <img src="{{ asset('assets/images/tentang-hero.webp') }}"
-                                        alt="Pabrik dan Fasilitas Produksi"
+                                    <img src="{{ asset('assets/images/cukul/cukul-pabrik-teh.jpg') }}"
+                                        alt="Pabrik dan Fasilitas Produksi Teh"
                                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     <div
                                         class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
@@ -673,14 +687,14 @@
                                             <path
                                                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
                                         </svg>
-                                        <span>Pabrik, Slawi</span>
+                                        <span>Pabrik Pengolahan Teh</span>
                                     </div>
                                 </div>
 
                                 <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                                     data-photo-idx="2">
-                                    <img src="{{ asset('assets/images/header-sosro-rekso.png') }}"
-                                        alt="Graha Rekso Operational Hub"
+                                    <img src="{{ asset('assets/images/cukul/cukul-drone-kebun.jpg') }}"
+                                        alt="Panorama Perkebunan Teh Sinar Sosro Gunung Slamat"
                                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     <div
                                         class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
@@ -689,14 +703,14 @@
                                             <path
                                                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
                                         </svg>
-                                        <span>Griya Rekso & Pusat Operasional</span>
+                                        <span>Panorama Perkebunan Teh</span>
                                     </div>
                                 </div>
 
                                 <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                                     data-photo-idx="3">
-                                    <img src="{{ asset('assets/images/training sosro.webp') }}"
-                                        alt="Pusat Pelatihan dan Pengembangan"
+                                    <img src="{{ asset('assets/images/cukul/cukul-briefing-pabrik.jpg') }}"
+                                        alt="Pusat Pelatihan dan Operasional"
                                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     <div
                                         class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
@@ -705,7 +719,7 @@
                                             <path
                                                 d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
                                         </svg>
-                                        <span>Pusat Pelatihan & Pengembangan</span>
+                                        <span>Pusat Pelatihan & Operasional</span>
                                     </div>
                                 </div>
 
@@ -977,11 +991,10 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                     <div class="lg:col-span-6 flex justify-center lg:justify-start relative z-30 mb-0">
                         <div
-                            class="relative w-full max-w-[380px] sm:max-w-[440px] md:max-w-[490px] transition-transform duration-500 hover:scale-[1.015]">
-                            <div class="absolute inset-6 rounded-3xl bg-red-950/25 blur-2xl -z-10"></div>
-                            <img src="{{ asset('assets/images/Group 418.png') }}?v={{ filemtime(public_path('assets/images/Group 418.png')) }}"
-                                alt="Official Social Media Sosro Career - Instagram & LinkedIn"
-                                class="w-full h-auto object-contain drop-shadow-[0_20px_35px_rgba(80,10,14,0.28)]">
+                            class="relative w-full aspect-[4/3] max-w-[380px] sm:max-w-[440px] md:max-w-[490px] rounded-3xl overflow-hidden border-2 border-white/70 shadow-2xl shadow-red-950/30 transition-transform duration-500 hover:scale-[1.015]">
+                            <img src="{{ asset('assets/images/cukul/cukul-kunjungan-kebun.jpg') }}"
+                                alt="Perjalanan Karier PT Sinar Sosro Gunung Slamat"
+                                class="w-full h-full object-cover">
                         </div>
                     </div>
 
@@ -1086,7 +1099,7 @@
 
                             <div
                                 class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white flex flex-col justify-end [backface-visibility:hidden] select-none">
-                                <img src="{{ asset('assets/images/training sosro.webp') }}"
+                                <img src="{{ asset('assets/images/cukul/cukul-diskusi-peta.jpg') }}"
                                     alt="Management Trainee PT Sinar Sosro Gunung Slamat"
                                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -1196,7 +1209,7 @@
 
                             <div
                                 class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white flex flex-col justify-end [backface-visibility:hidden] select-none">
-                                <img src="{{ asset('assets/images/kegiatan sosial sosro.webp') }}"
+                                <img src="{{ asset('assets/images/cukul/cukul-tim-jas-lab.jpg') }}"
                                     alt="Program Magang PT Sinar Sosro Gunung Slamat"
                                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -1306,7 +1319,7 @@
 
                             <div
                                 class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white flex flex-col justify-end [backface-visibility:hidden] select-none">
-                                <img src="{{ asset('assets/images/our_program.png') }}"
+                                <img src="{{ asset('assets/images/cukul/cukul-operasional-lapangan.jpg') }}"
                                     alt="Program Professional PT Sinar Sosro Gunung Slamat"
                                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -1608,7 +1621,7 @@
             const jobCards = document.querySelectorAll('.job-card');
 
             function updateBidangOptions() {
-                if (!filterBidang) return;
+                if (!filterBidang || jobCards.length === 0) return;
 
                 const searchVal = (jobSearch ? jobSearch.value : '').trim().toLowerCase();
                 const locVal = (filterLocation ? filterLocation.value : '').trim().toLowerCase();
@@ -1734,6 +1747,24 @@
                 }
             }
 
+            function submitSearchToLowongan() {
+                const params = new URLSearchParams();
+                if (jobSearch && jobSearch.value.trim()) {
+                    params.set('search', jobSearch.value.trim());
+                }
+                if (filterLocation && filterLocation.value) {
+                    params.set('location', filterLocation.value);
+                }
+                if (filterCategory && filterCategory.value) {
+                    params.set('category', filterCategory.value);
+                }
+                if (filterBidang && filterBidang.value) {
+                    params.set('bidang', filterBidang.value);
+                }
+                const query = params.toString();
+                window.location.href = "{{ route('guest.lowongan') }}" + (query ? '?' + query + '#lowongan' : '#lowongan');
+            }
+
             // HCI Search Clear Button (Nielsen Heuristic #3: User Control & Freedom)
             const btnClearSearch = document.getElementById('btnClearSearch');
             if (jobSearch) {
@@ -1746,24 +1777,6 @@
                         }
                     }
                 });
-
-                function submitSearchToLowongan() {
-                    const params = new URLSearchParams();
-                    if (jobSearch && jobSearch.value.trim()) {
-                        params.set('search', jobSearch.value.trim());
-                    }
-                    if (filterLocation && filterLocation.value) {
-                        params.set('location', filterLocation.value);
-                    }
-                    if (filterCategory && filterCategory.value) {
-                        params.set('category', filterCategory.value);
-                    }
-                    if (filterBidang && filterBidang.value) {
-                        params.set('bidang', filterBidang.value);
-                    }
-                    const query = params.toString();
-                    window.location.href = "{{ route('guest.lowongan') }}" + (query ? '?' + query : '');
-                }
 
                 jobSearch.addEventListener('keydown', function(e) {
                     if (e.key === 'Enter') {

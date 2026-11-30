@@ -10,7 +10,7 @@
 
             <div class="text-center mb-8">
                 <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#FFC72C]/20 text-[#d97706] mb-3">
-                    <i data-lucide="shield-check" class="w-6 h-6 text-gray-900"></i>
+                    <x-icon name="shield-check" class="w-6 h-6 text-gray-900" />
                 </div>
                 <h2 class="text-3xl font-bold text-gray-800 tracking-tight">
                     Masuk sebagai <span class="text-[#d97706]">Admin</span>
@@ -35,9 +35,12 @@
                 </div>
                 <div>
                     <label for="password" class="block font-semibold text-gray-700 text-sm mb-1">Password</label>
-                    <input id="password" type="password" name="password"
-                        class="block w-full bg-gray-50 border @error('password') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-[#FFC72C]/30 focus:border-[#FFC72C] focus:bg-white transition-all outline-none pr-12"
-                        required placeholder="••••••••" @error('password') aria-invalid="true" @enderror />
+                    <div class="relative">
+                        <input id="password" type="password" name="password"
+                            class="block w-full bg-gray-50 border @error('password') border-red-500 ring-2 ring-red-100 @else border-gray-200 @enderror rounded-lg px-4 py-3 text-sm focus:ring-4 focus:ring-[#FFC72C]/30 focus:border-[#FFC72C] focus:bg-white transition-all outline-none pr-12"
+                            required placeholder="••••••••" @error('password') aria-invalid="true" @enderror />
+                        <x-password-toggle target="password" />
+                    </div>
                     @error('password')
                         <x-input-error :message="$message" />
                     @enderror
@@ -54,7 +57,7 @@
             <div class="flex flex-col items-center space-y-2 pt-6 mt-6 border-t border-gray-100">
                 <a href="{{ route('guest.login') }}"
                     class="text-xs text-gray-500 hover:text-red-700 hover:underline font-semibold flex items-center gap-1.5 transition">
-                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <x-icon name="arrow-left" class="w-3.5 h-3.5" />
                     Bukan administrator? Masuk sebagai Pelamar
                 </a>
             </div>

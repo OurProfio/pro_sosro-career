@@ -18,8 +18,10 @@
             @php
                 $applicant = auth()->user()->applicant;
                 $isBiodataComplete = $applicant && $applicant->isProfileComplete();
-                $inProgressApp = $applicant ? $applicant->applications()->where('status', 'progress')->with(['job', 'stage'])->latest()->first() : null;
+                $documentApp = $applicant ? $applicant->documentCollectionApplication() : null;
+                $inProgressApp = $documentApp ?: ($applicant ? $applicant->applications()->where('status', 'progress')->with(['job', 'stage'])->latest()->first() : null);
                 $hasApplications = $applicant && $applicant->applications()->exists();
+                $isDocsComplete = $applicant && $applicant->hasCompletedRequiredDocuments() && filled($applicant->bank_account);
             @endphp
 
             <div class="inline-flex items-center px-5 py-2.5 bg-white border border-gray-100 rounded-2xl shadow-sm">
@@ -70,7 +72,7 @@
                         <h3 class="text-xl font-bold text-gray-800 mb-5 flex items-center justify-between">
                             <span>Langkah Persiapan</span>
                             <span class="text-xs font-semibold text-gray-400">
-                                {{ $isBiodataComplete ? '1 dari 2 Langkah Selesai' : '0 dari 2 Langkah Selesai' }}
+                                {{ ($isBiodataComplete ? 1 : 0) + ($isDocsComplete ? 1 : 0) }} dari 2 Langkah Selesai
                             </span>
                         </h3>
 
@@ -141,11 +143,42 @@
                                 @endif
                             </div>
 
-                            {{-- LANGKAH 2: UNGGAH DOKUMEN (DINAMIS SESUAI TAHAP ACC / PROSES HRD) --}}
+                            {{-- LANGKAH 2: UNGGAH DOKUMEN (DINAMIS SESUAI TAHAP LENGKAPI DOKUMEN) --}}
                             <div class="flex items-start pt-3 border-t border-gray-100">
-                                @if ($inProgressApp)
+                                @if ($documentApp)
                                     <div
-                                        class="flex-shrink-0 w-8 h-8 bg-[#B11116] text-white rounded-lg flex items-center justify-center font-bold text-sm shadow-xs animate-pulse">
+                                        class="shrink-0 w-8 h-8 {{ $isDocsComplete ? 'bg-emerald-600' : 'bg-[#B11116] animate-pulse' }} text-white rounded-lg flex items-center justify-center font-bold text-sm shadow-xs">
+                                        2
+                                    </div>
+
+                                    <div class="ml-4 flex-1">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <p class="text-gray-900 font-bold">
+                                                Unggah Dokumen Pendukung &amp; Rekening BCA
+                                            </p>
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold {{ $isDocsComplete ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-[#B11116] border-red-200' }} border">
+                                                {{ $isDocsComplete ? 'Berkas Wajib Lengkap' : 'Tahap Lengkapi Dokumen' }}
+                                            </span>
+                                        </div>
+
+                                        <p class="text-gray-600 text-sm mt-0.5">
+                                            Lamaran Anda untuk posisi <strong class="text-gray-900">{{ $documentApp->job?->title }}</strong> telah memasuki tahap pengumpulan berkas.
+                                            Silakan unggah kelengkapan dokumen (KTP, SIM, NPWP, Buku Tabungan BCA, Ijazah, Transkrip Nilai, KK, Akta Kelahiran, Pas Foto Batik, dll.).
+                                        </p>
+
+                                        <div class="mt-2">
+                                            <a href="{{ route('documents.index') }}"
+                                                class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#B11116] hover:bg-red-800 text-white font-bold text-xs rounded-xl shadow-xs transition-all active:scale-95">
+                                                <span>{{ $isDocsComplete ? 'Lihat / Perbarui Dokumen' : 'Lengkapi & Unggah Berkas' }}</span>
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                @elseif ($inProgressApp)
+                                    <div
+                                        class="shrink-0 w-8 h-8 bg-amber-500 text-white rounded-lg flex items-center justify-center font-bold text-sm shadow-xs">
                                         2
                                     </div>
 
@@ -154,26 +187,23 @@
                                             <p class="text-gray-900 font-bold">
                                                 Unggah Dokumen Pendukung
                                             </p>
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-[#B11116] border border-red-200">
-                                                Tahap Seleksi Berkas
+                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                                Menunggu Tahap Lengkapi Dokumen
                                             </span>
                                         </div>
 
                                         <p class="text-gray-600 text-sm mt-0.5">
                                             Lamaran Anda untuk posisi <strong class="text-gray-900">{{ $inProgressApp->job?->title }}</strong> sedang diproses
                                             @if ($inProgressApp->stage)
-                                                (Tahap: <span class="text-[#B11116] font-semibold">{{ ucwords($inProgressApp->stage->name) }}</span>)
+                                                (Tahap Saat Ini: <span class="text-[#B11116] font-semibold">{{ ucwords($inProgressApp->stage->name) }}</span>)
                                             @endif.
-                                            Siapkan berkas scan (KTP, Ijazah, Transkrip, SKCK) dalam format PDF/JPG.
+                                            Halaman unggah berkas akan dibuka setelah Anda lolos ke tahap <strong>Lengkapi Dokumen</strong>.
                                         </p>
 
                                         <div class="mt-2">
                                             <a href="{{ route('applications.index') }}"
-                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#B11116] hover:bg-red-800 text-white font-bold text-xs rounded-xl shadow-xs transition-all active:scale-95">
-                                                <span>Lihat Status &amp; Unggah Berkas</span>
-                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                                </svg>
+                                                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl transition-all">
+                                                <span>Pantau Riwayat Lamaran</span>
                                             </a>
                                         </div>
                                     </div>

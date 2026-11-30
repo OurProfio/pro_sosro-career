@@ -7,7 +7,6 @@
     <title>@yield('title', 'Selamat Datang') - Sosro Career</title>
     <link rel="icon" href="{{ asset('assets/images/logo sosro.webp') }}">
 
-    <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     {{-- Sortable --}}
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
@@ -38,10 +37,6 @@
 
     <x-notification />
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            lucide.createIcons();
-        });
-
         @if (request()->routeIs('biodata.*'))
             document.addEventListener('input', function(e) {
                 const el = e.target;

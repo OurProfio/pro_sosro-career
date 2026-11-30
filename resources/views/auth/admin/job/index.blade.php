@@ -87,7 +87,7 @@
             <div class="space-y-0.5">
                 <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                     <a href="{{ route('admin.dashboard') }}" class="hover:text-[#9b1b1f] transition">Portal Karir</a>
-                    <span class="material-symbols-outlined text-xs">chevron_right</span>
+                    <x-icon name="chevron_right" class="text-xs" />
                     <span class="text-[#9b1b1f] font-semibold">Manajemen Lowongan</span>
                 </nav>
                 <h1 class="text-xl font-semibold tracking-tight text-slate-900">Manajemen Lowongan</h1>
@@ -173,7 +173,7 @@
                     <button x-show="search" @click="search = ''; applyFilters()" type="button"
                         class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 cursor-pointer"
                         title="Hapus pencarian">
-                        <span class="material-symbols-outlined text-[16px]">close</span>
+                        <x-icon name="close" class="text-[16px]" />
                     </button>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 self-end md:self-auto text-xs text-slate-500">
@@ -191,7 +191,7 @@
                     @else
                         <div
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 border border-rose-200/80 rounded-full text-xs font-semibold text-[#b91c1c]">
-                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            <x-icon name="location_on" class="text-[16px]" />
                             <span>{{ auth()->user()->admin?->office?->name ?? 'Kantor Cabang' }}</span>
                         </div>
                     @endif
@@ -471,7 +471,7 @@
                                             </div>
                                             @if (isset($assignableOffices) && $assignableOffices->isEmpty())
                                                 <p class="text-[11px] text-amber-600 mt-1 flex items-center gap-1">
-                                                    <span class="material-symbols-outlined text-[14px]">warning</span>
+                                                    <x-icon name="warning" class="text-[14px]" />
                                                     <span>Harap daftarkan/tugaskan admin pada kantor cabang terlebih dahulu
                                                         di menu Admin.</span>
                                                 </p>
@@ -707,7 +707,7 @@
                     <div class="p-6 text-center">
                         <div
                             class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mx-auto mb-4 shadow-2xs">
-                            <span class="material-symbols-outlined text-2xl">check_circle</span>
+                            <x-icon name="check_circle" class="text-2xl" />
                         </div>
 
                         <h3 class="text-base font-semibold text-slate-900" id="approve-job-modal-title">

@@ -20,6 +20,7 @@ class HrisMasterSeeder extends Seeder
             ThrmFamilyConnectionSeeder::class,
             TLineOfBusinessSeeder::class,
             ThrmPositionSeeder::class,
+            ThrmListGradeSeeder::class,
         ]);
     }
 

@@ -7,11 +7,33 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable('applicant_id', 'relationship', 'relationship_id', 'gender', 'name', 'date_of_birth', 'place_of_birth', 'education', 'edutype_id', 'phone_number', 'work', 'address', 'family_type', 'status')]
+#[Fillable('applicant_id', 'relationship', 'relationship_id', 'gender', 'name', 'date_of_birth', 'place_of_birth', 'education', 'edutype_id', 'phone_number', 'work', 'address', 'family_type', 'status', 'marital_status')]
 class ApplicantFamily extends Model
 {
     /** @use HasFactory<ApplicantFamilyFactory> */
     use HasFactory;
+
+    public const MARITAL_STATUS_LABELS = [
+        'single' => 'Single',
+        'married' => 'Menikah',
+        'divorced' => 'Cerai Hidup',
+        'widowed' => 'Cerai Mati',
+    ];
+
+    public const CONDITION_LABELS = [
+        'alive' => 'Hidup',
+        'deceased' => 'Meninggal',
+    ];
+
+    public function maritalStatusLabel(): ?string
+    {
+        return self::MARITAL_STATUS_LABELS[$this->marital_status] ?? null;
+    }
+
+    public function conditionLabel(): string
+    {
+        return self::CONDITION_LABELS[$this->status] ?? 'Hidup';
+    }
 
     public function applicant()
     {

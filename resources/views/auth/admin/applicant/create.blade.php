@@ -6,7 +6,7 @@
     <div class="bg-white border-b border-slate-300 px-3 py-1.5 flex items-center justify-between shrink-0 select-none">
         <div class="flex items-center gap-2 text-[11px]">
             <a href="{{ route('user.index') }}" class="text-slate-500 hover:text-blue-600 flex items-center gap-1">
-                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                <x-icon name="users" class="w-3.5 h-3.5" />
                 <span>Kelola User</span>
             </a>
             <span class="text-slate-400">/</span>
@@ -15,14 +15,14 @@
 
         <a href="{{ route('user.index') }}"
             class="px-2 py-0.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded text-[10px] font-semibold flex items-center gap-1 transition-colors hover:cursor-pointer">
-            <i data-lucide="arrow-left" class="w-3 h-3"></i> Kembali ke Daftar
+            <x-icon name="arrow-left" class="w-3 h-3" /> Kembali ke Daftar
         </a>
     </div>
 
     <div class="flex-1 p-3 overflow-y-auto">
         <div class="max-w-4xl mx-auto bg-white border border-slate-300 rounded shadow-sm overflow-hidden">
             <div class="bg-slate-800 text-white px-3 py-2 border-b border-slate-700 flex items-center gap-2">
-                <i data-lucide="user-plus" class="w-4 h-4 text-blue-400"></i>
+                <x-icon name="user-plus" class="w-4 h-4 text-blue-400" />
                 <h1 class="font-bold text-xs tracking-wide">FORMULIR REGISTRASI AKUN USER BARU</h1>
             </div>
 
@@ -58,9 +58,12 @@
                                 Password <span class="text-rose-600">*</span>
                             </label>
                             <div class="sm:col-span-3">
-                                <input type="password" id="password" name="password" placeholder="Minimal 8 karakter..."
-                                    class="w-full px-2 py-1 bg-slate-50 border border-slate-300 rounded text-[11px] font-mono text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 @error('password') border-rose-500 @enderror"
-                                    required>
+                                <div class="relative">
+                                    <input type="password" id="password" name="password" placeholder="Minimal 8 karakter..."
+                                        class="w-full px-2 pr-9 py-1 bg-slate-50 border border-slate-300 rounded text-[11px] font-mono text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 @error('password') border-rose-500 @enderror"
+                                        required>
+                                    <x-password-toggle target="password" class="px-2" />
+                                </div>
                                 @error('password')
                                     <x-input-error :message="$message" />
                                 @enderror
@@ -80,7 +83,7 @@
                     </button>
                     <button type="submit"
                         class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[11px] font-semibold flex items-center gap-1 shadow-sm transition-colors hover:cursor-pointer">
-                        <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan Akun User
+                        <x-icon name="save" class="w-3.5 h-3.5" /> Simpan Akun User
                     </button>
                 </div>
             </form>

@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Models\User;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class VerificationController extends Controller
@@ -21,13 +24,32 @@ class VerificationController extends Controller
     }
 
     /**
-     * Mark the user's email address as verified.
+     * Mark the user's email address as verified (mendukung lintas perangkat / browser).
      */
-    public function verify(EmailVerificationRequest $request): RedirectResponse
+    public function verify(Request $request, string $id, string $hash): RedirectResponse|Response
     {
-        $request->fulfill();
+        $user = Auth::check() && (int) Auth::id() === (int) $id
+            ? $request->user()
+            : User::findOrFail($id);
 
-        return redirect()->route('applicant.dashboard')->with('success', 'Email berhasil diverifikasi.');
+        if (! hash_equals(sha1($user->getEmailForVerification()), (string) $hash)) {
+            return response()->view('guest.verify-email-invalid', ['isExpired' => false], 403);
+        }
+
+        if (! $user->hasVerifiedEmail()) {
+            $user->markEmailAsVerified();
+            event(new Verified($user));
+        }
+
+        if (Auth::check() && (int) Auth::id() === (int) $user->id) {
+            return redirect()->route('applicant.dashboard')->with('success', 'Email berhasil diverifikasi.');
+        }
+
+        if (Auth::check()) {
+            return redirect()->route('guest.index')->with('success', 'Email untuk akun '.$user->email.' berhasil diverifikasi.');
+        }
+
+        return redirect()->route('guest.login')->with('success', 'Email berhasil diverifikasi! Silakan masuk untuk melanjutkan.');
     }
 
     /**

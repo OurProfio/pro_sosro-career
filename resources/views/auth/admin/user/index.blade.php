@@ -79,9 +79,9 @@
             <div class="space-y-1">
                 <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                     <a href="{{ route('admin.dashboard') }}" class="hover:text-[#9b1b1f] transition">Portal Karir</a>
-                    <span class="material-symbols-outlined text-xs">chevron_right</span>
+                    <x-icon name="chevron_right" class="text-xs" />
                     <span class="text-slate-500">Operasional &amp; Konfigurasi</span>
-                    <span class="material-symbols-outlined text-xs">chevron_right</span>
+                    <x-icon name="chevron_right" class="text-xs" />
                     <span class="text-[#9b1b1f] font-bold">Akun Pengguna Sistem</span>
                 </nav>
                 <div class="flex items-center gap-2.5">
@@ -446,10 +446,13 @@
                                 <label for="create_user_password" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wider">
                                     Kata Sandi <span class="text-[#A6192E] font-bold">*</span>
                                 </label>
-                                <input type="password" name="password" id="create_user_password"
-                                    placeholder="Minimal 8 karakter kombinasi aman"
-                                    class="w-full px-4 py-2 text-xs rounded-xl border {{ $errors->has('password') ? 'border-red-500 ring-1 ring-red-500' : 'border-slate-200' }} bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-[#A6192E] focus:ring-2 focus:ring-[#A6192E]/20 text-slate-800 placeholder-slate-400 transition"
-                                    required>
+                                <div class="relative">
+                                    <input type="password" name="password" id="create_user_password"
+                                        placeholder="Minimal 8 karakter kombinasi aman"
+                                        class="w-full px-4 pr-11 py-2 text-xs rounded-xl border {{ $errors->has('password') ? 'border-red-500 ring-1 ring-red-500' : 'border-slate-200' }} bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-[#A6192E] focus:ring-2 focus:ring-[#A6192E]/20 text-slate-800 placeholder-slate-400 transition"
+                                        required>
+                                    <x-password-toggle target="create_user_password" />
+                                </div>
                                 @error('password')
                                     <x-input-error :message="$message" />
                                 @enderror
@@ -535,12 +538,16 @@
                                 <label for="edit_user_password" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wider">
                                     Kata Sandi Baru <span class="text-slate-500 font-normal lowercase">(opsional)</span>
                                 </label>
-                                <input type="password" name="password" id="edit_user_password"
-                                    placeholder="Kosongkan jika tidak ingin mengubah kata sandi"
-                                    class="w-full px-4 py-2 text-xs rounded-xl border {{ $errors->has('password') ? 'border-red-500 ring-1 ring-red-500' : 'border-slate-200' }} bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-[#A6192E] focus:ring-2 focus:ring-[#A6192E]/20 text-slate-800 placeholder-slate-400 transition">
-                                <p class="text-[11px] text-slate-400 mt-1 italic">Isi kolom kata sandi hanya jika ingin mengganti password akun ini.</p>
+                                <div class="relative">
+                                    <input type="password" name="password" id="edit_user_password"
+                                        placeholder="Kosongkan jika tidak ingin mengubah kata sandi"
+                                        class="w-full px-4 pr-11 py-2 text-xs rounded-xl border {{ $errors->has('password') ? 'border-red-500 ring-1 ring-red-500' : 'border-slate-200' }} bg-slate-50/50 hover:border-slate-300 focus:bg-white focus:border-[#A6192E] focus:ring-2 focus:ring-[#A6192E]/20 text-slate-800 placeholder-slate-400 transition">
+                                    <x-password-toggle target="edit_user_password" />
+                                </div>
                                 @error('password')
                                     <x-input-error :message="$message" />
+                                @else
+                                    <p class="text-xs text-slate-500 mt-1">Isi kolom kata sandi hanya jika ingin mengganti password akun ini.</p>
                                 @enderror
                             </div>
                         </div>

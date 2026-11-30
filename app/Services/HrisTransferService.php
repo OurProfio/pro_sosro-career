@@ -88,6 +88,13 @@ class HrisTransferService
             ? strtoupper(trim((string) $extraData['request_code']))
             : null;
 
+        $gradeId = isset($extraData['grade_id']) && $extraData['grade_id'] !== ''
+            ? (int) $extraData['grade_id']
+            : null;
+        $gradeCode = $gradeId !== null
+            ? DB::table('thrm_list_grade')->where('GRADE_ID', $gradeId)->value('GRADE_CODE')
+            : null;
+
         $biodataCompletedAt = $applicant->updated_at ?? $applicant->created_at ?? now();
 
         return ThrmAppPersonalData::updateOrCreate(
@@ -111,6 +118,7 @@ class HrisTransferService
                 'NATIONALITY_ID' => 'ID',
                 'COMPANY_ID' => 73,
                 'NRIC' => $applicant->nik,
+                'NPWP' => $applicant->nik,
                 'PHONE' => $applicant->phone_number,
                 'MOBILE_PHONE' => $applicant->phone_number,
                 'EMAIL' => $applicant->user?->email ?? $applicant->email,
@@ -127,6 +135,13 @@ class HrisTransferService
                 'EMERGENCY_CONTACT_COUNTRY' => filled($applicant->emergency_contact_address) ? 'ID' : null,
                 'EXPECTED_SALARY' => $applicant->expectation?->salary_expectation,
                 'CURRENCY_ID' => 'IDR',
+                'APPLIED_GRADE' => $gradeCode,
+                'EXPECTED_GRADE' => $gradeCode,
+                'APPLIED_JOBTITLE' => $gradeId !== null ? (string) $gradeId : null,
+                'EXPECTED_JOBTITLE' => $gradeId !== null ? (string) $gradeId : null,
+                'BANK_CODE' => Applicant::BANK_CODE,
+                'BANK_ACCOUNT' => $applicant->bank_account,
+                'ACCOUNT_NAME' => $applicant->account_name ?: $applicant->name,
                 'REFERRAL_NAME' => $applicant->expectation?->reference_by,
                 'STATUSAPP' => 'A',
                 'MEDIUM_ID' => 63,
@@ -163,11 +178,14 @@ class HrisTransferService
             $edutypeId = $family->edutype_id
                 ?? ApplicantFamily::resolveEdutypeId($family->education);
 
-            $familyMaritalStatus = in_array(
-                strtolower((string) $family->relationship),
-                ['father', 'mother', 'spouse', 'father_in_law', 'mother_in_law'],
-                true
-            ) ? '1' : null;
+            $mappedFamilyMaritalStatus = $this->mapMaritalStatus($family->marital_status);
+            $familyMaritalStatus = $mappedFamilyMaritalStatus !== null
+                ? (string) $mappedFamilyMaritalStatus
+                : (in_array(
+                    strtolower((string) $family->relationship),
+                    ['father', 'mother', 'spouse', 'father_in_law', 'mother_in_law'],
+                    true
+                ) ? '1' : null);
 
             ThrmAppFamily::create([
                 'APPLICANT_ID' => $applicantId,
@@ -325,6 +343,13 @@ class HrisTransferService
             : null;
         $jobTitle = $positionName ?: (string) ($application->job?->title ?? '');
 
+        $gradeId = isset($extraData['grade_id']) && $extraData['grade_id'] !== ''
+            ? (int) $extraData['grade_id']
+            : null;
+        $gradeCode = $gradeId !== null
+            ? DB::table('thrm_list_grade')->where('GRADE_ID', $gradeId)->value('GRADE_CODE')
+            : null;
+
         $currentSalary = $applicant->workExperiences->first()?->salary ?? 0;
 
         ThrmAppHistory::create([
@@ -333,6 +358,7 @@ class HrisTransferService
             'MEDIUM_ID' => 63,
             'MEDIUM_CODE' => 'IWT',
             'APPLIED_POSITION' => $positionId,
+            'APPLIED_GRADE' => $gradeCode,
             'EXPECTED_POSITION' => $positionId,
             'APPLIED_JOBTITLE' => $jobTitle,
             'EXPECTED_JOBTITLE' => $jobTitle,

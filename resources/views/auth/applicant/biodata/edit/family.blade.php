@@ -124,9 +124,9 @@
                                 <div class="space-y-1.5">
                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat
                                         Lahir <span class="text-[#B11116]">*</span></label>
-                                    <input type="text" name="families[father][place_of_birth]" required
+                                    <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[father][place_of_birth]" required
                                         value="{{ old('families.father.place_of_birth') }}" placeholder="Kota Lahir Ayah"
-                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.father.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border @error('families.father.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                     @error('families.father.place_of_birth')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -237,9 +237,9 @@
                                 <div class="space-y-1.5">
                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat
                                         Lahir <span class="text-[#B11116]">*</span></label>
-                                    <input type="text" name="families[mother][place_of_birth]" required
+                                    <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[mother][place_of_birth]" required
                                         value="{{ old('families.mother.place_of_birth') }}" placeholder="Kota Lahir Ibu"
-                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.mother.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border @error('families.mother.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                     @error('families.mother.place_of_birth')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -388,10 +388,10 @@
                                         <label
                                             class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat
                                             Lahir <span class="text-[#B11116]">*</span></label>
-                                        <input type="text" name="families[spouse][place_of_birth]" required
+                                        <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[spouse][place_of_birth]" required
                                             value="{{ old('families.spouse.place_of_birth') }}"
                                             placeholder="Kota Lahir Pasangan"
-                                            class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.spouse.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border @error('families.spouse.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                         @error('families.spouse.place_of_birth')
                                             <x-input-error :message="$message" />
                                         @enderror
@@ -500,10 +500,10 @@
                                         </div>
                                         <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                                            <input type="text" name="families[father_in_law][place_of_birth]"
+                                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[father_in_law][place_of_birth]"
                                                 value="{{ old('families.father_in_law.place_of_birth') }}"
                                                 placeholder="Kota Lahir"
-                                                class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                         </div>
                                         <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>
@@ -559,10 +559,10 @@
                                         </div>
                                         <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                                            <input type="text" name="families[mother_in_law][place_of_birth]"
+                                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[mother_in_law][place_of_birth]"
                                                 value="{{ old('families.mother_in_law.place_of_birth') }}"
                                                 placeholder="Kota Lahir"
-                                                class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                         </div>
                                         <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>
@@ -657,7 +657,8 @@
 
                 </div>
             </div>
-        </form>
+            <x-city-select :scripts-only="true" />
+</form>
     </div>
 
     <script>
@@ -708,7 +709,7 @@
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                            <input type="text" name="families[siblings][${siblingIndex}][place_of_birth]" required placeholder="Kota Lahir" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[siblings][${siblingIndex}][place_of_birth]" required placeholder="Kota Lahir" class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>
@@ -785,7 +786,7 @@
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                            <input type="text" name="families[children][${childIndex}][place_of_birth]" required placeholder="Kota Lahir" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[children][${childIndex}][place_of_birth]" required placeholder="Kota Lahir" class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>

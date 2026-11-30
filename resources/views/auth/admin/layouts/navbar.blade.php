@@ -37,7 +37,7 @@
             <div class="flex items-center">
                 <button data-tooltip-target="tooltip-email-limit" type="button"
                     class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors">
-                    <i data-lucide="mail" class="w-3.5 h-3.5 text-slate-500"></i>
+                    <x-icon name="mail" class="w-3.5 h-3.5 text-slate-500" />
                     <span>Limit Email: 500/500</span>
                 </button>
 

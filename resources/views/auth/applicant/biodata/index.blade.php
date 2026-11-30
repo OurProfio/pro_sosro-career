@@ -352,6 +352,9 @@
                                             <span class="font-bold text-slate-900">{{ $fam->name }}</span>
                                             @if ($fam->status === 'deceased')
                                                 <span class="px-1.5 py-0.5 bg-slate-200 text-slate-700 font-bold text-[9px] rounded">Meninggal (+)</span>
+                                            @endif
+                                            @if ($fam->maritalStatusLabel())
+                                                <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 font-bold text-[9px] rounded">{{ $fam->maritalStatusLabel() }}</span>
                                             @elseif ($fam->status === 'divorced')
                                                 <span class="px-1.5 py-0.5 bg-amber-100 text-amber-700 font-bold text-[9px] rounded">Cerai</span>
                                             @endif
@@ -428,33 +431,36 @@
                         @endif
                     </div>
 
-                    {{-- Lampiran Berkas (STATIS) --}}
+                    {{-- Lampiran Berkas Dinamis --}}
                     <div>
-                        <div class="flex items-center gap-2 mb-3">
-                            <div class="w-1.5 h-3 bg-red-600 rounded-full"></div>
-                            <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Lampiran Berkas</h2>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-3 bg-red-600 rounded-full"></div>
+                                <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Lampiran Berkas</h2>
+                            </div>
+                            @if ($applicant->canAccessDocumentUpload())
+                                <a href="{{ route('documents.index') }}" class="text-[11px] font-bold text-red-600 hover:underline">
+                                    Kelola Berkas &rarr;
+                                </a>
+                            @endif
                         </div>
+                        @php
+                            $uploadedByType = $applicant->documents->keyBy('document_type');
+                        @endphp
                         <div class="grid grid-cols-2 gap-2 text-[10px]">
-                            <div
-                                class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between font-semibold text-slate-700">
-                                <span>KTP</span>
-                                <span class="text-emerald-600 font-bold">✓ Uploaded</span>
-                            </div>
-                            <div
-                                class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between font-semibold text-slate-700">
-                                <span>Ijazah</span>
-                                <span class="text-emerald-600 font-bold">✓ Uploaded</span>
-                            </div>
-                            <div
-                                class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between font-semibold text-slate-700">
-                                <span>Transkrip</span>
-                                <span class="text-emerald-600 font-bold">✓ Uploaded</span>
-                            </div>
-                            <div
-                                class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between font-semibold text-slate-700">
-                                <span>SKCK</span>
-                                <span class="text-emerald-600 font-bold">✓ Uploaded</span>
-                            </div>
+                            @foreach (\App\Models\ApplicantDocument::definitions() as $docType => $docDef)
+                                @php
+                                    $hasDoc = $uploadedByType->has($docType);
+                                @endphp
+                                <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-1 font-semibold text-slate-700">
+                                    <span class="truncate" title="{{ $docDef['label'] }}">{{ $docDef['label'] }}</span>
+                                    @if ($hasDoc)
+                                        <span class="text-emerald-600 font-bold shrink-0">✓ Terunggah</span>
+                                    @else
+                                        <span class="text-slate-400 font-medium shrink-0">{{ $docDef['required'] ? 'Belum' : 'Opsional' }}</span>
+                                    @endif
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>

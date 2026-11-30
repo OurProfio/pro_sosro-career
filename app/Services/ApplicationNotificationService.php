@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Mail\AcceptedHOMail;
 use App\Mail\AcceptedKpwMail;
+use App\Mail\DocumentCollectionMail;
 use App\Mail\InterviewOfflineMail;
 use App\Mail\InterviewOnlineMail;
 use App\Mail\MedicalCheckUpMail;
@@ -66,6 +67,11 @@ class ApplicationNotificationService
             );
         } elseif ($stageName === 'offering') {
             $mailable = new OfferingLetterMail($application);
+        } elseif ($stageName === 'lengkapi dokumen') {
+            $mailable = new DocumentCollectionMail(
+                application: $application,
+                deadline: $data['document_deadline'] ?? null,
+            );
         } elseif ($stage->isUserConfirmation()) {
             return $this->sendUserConfirmation($application, $data['user_email']);
         }

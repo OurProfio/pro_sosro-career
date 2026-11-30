@@ -79,6 +79,7 @@ it('transforms family data inputs to uppercase on store', function () {
             'father' => [
                 'name' => 'budi santoso',
                 'status' => 'alive',
+                'marital_status' => 'married',
                 'place_of_birth' => 'jakarta',
                 'date_of_birth' => '1960-01-01',
                 'education' => 'SMA',
@@ -90,6 +91,7 @@ it('transforms family data inputs to uppercase on store', function () {
             'mother' => [
                 'name' => 'siti aminah',
                 'status' => 'alive',
+                'marital_status' => 'married',
                 'place_of_birth' => 'bandung',
                 'date_of_birth' => '1965-02-02',
                 'education' => 'SMA',

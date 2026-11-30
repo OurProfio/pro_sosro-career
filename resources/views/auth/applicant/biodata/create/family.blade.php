@@ -8,52 +8,7 @@
             <span class="text-xs font-medium text-gray-400">Langkah 2 dari 4</span>
         </div>
 
-        <div class="mb-10">
-            <ol class="flex items-center w-full text-xs font-semibold">
-                <li>
-                    <a href="{{ route('biodata.edit', auth()->user()->applicant->id) }}" title="Kembali ke Data Personal"
-                        class="flex items-center transition-colors text-[#B11116] cursor-pointer group focus:outline-none">
-                        <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </span>
-                        <span class="hidden sm:inline font-bold">Data Personal</span>
-                    </a>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-[#B11116]"></li>
-
-                <li class="flex items-center transition-colors text-[#B11116] font-bold">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white">
-                        <span>2</span>
-                    </span>
-                    <span class="hidden sm:inline">Keluarga</span>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-gray-200"></li>
-
-                <li class="flex items-center transition-colors text-gray-400">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-gray-300 bg-white text-gray-400">
-                        <span>3</span>
-                    </span>
-                    <span class="hidden sm:inline">Pendidikan</span>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-gray-200"></li>
-
-                <li class="flex items-center transition-colors text-gray-400">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-gray-300 bg-white text-gray-400">
-                        <span>4</span>
-                    </span>
-                    <span class="hidden sm:inline">Pengalaman</span>
-                </li>
-            </ol>
-        </div>
+        <x-biodata-stepper :current="2" />
 
         @php
             $father = $families->firstWhere('relationship', 'father');
@@ -71,6 +26,8 @@
                     $oldSiblings[$idx + 1] = [
                         'name' => $sib->name,
                         'gender' => $sib->gender,
+                        'status' => $sib->status === 'deceased' ? 'deceased' : 'alive',
+                        'marital_status' => $sib->marital_status ?? ($sib->status === 'divorced' ? 'divorced' : ''),
                         'place_of_birth' => $sib->place_of_birth,
                         'date_of_birth' => $sib->date_of_birth ? \Carbon\Carbon::parse($sib->date_of_birth)->format('Y-m-d') : '',
                         'education' => $sib->edutype_id ? (string) $sib->edutype_id : $sib->education,
@@ -88,6 +45,8 @@
                     $oldChildren[$cIdx + 1] = [
                         'name' => $c->name,
                         'gender' => $c->gender,
+                        'status' => $c->status === 'deceased' ? 'deceased' : 'alive',
+                        'marital_status' => $c->marital_status ?? ($c->status === 'divorced' ? 'divorced' : ''),
                         'place_of_birth' => $c->place_of_birth,
                         'date_of_birth' => $c->date_of_birth ? \Carbon\Carbon::parse($c->date_of_birth)->format('Y-m-d') : '',
                         'education' => $c->edutype_id ? (string) $c->edutype_id : $c->education,
@@ -161,13 +120,53 @@
                                         @enderror
                                     </div>
                                     <div class="space-y-1.5">
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status
+                                            Pernikahan <span class="text-[#B11116]">*</span></label>
+                                        @php
+                                            $spouseMaritalStatus = old('families.spouse.marital_status', $spouse?->marital_status ?? ($spouse?->status === 'divorced' ? 'divorced' : ''));
+                                        @endphp
+                                        <select name="families[spouse][marital_status]" required
+                                            class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.spouse.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            <option value="" disabled {{ $spouseMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
+                                            <option value="single" {{ $spouseMaritalStatus === 'single' ? 'selected' : '' }}>Single</option>
+                                            <option value="married" {{ $spouseMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
+                                            <option value="divorced" {{ $spouseMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
+                                            <option value="widowed" {{ $spouseMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                        </select>
+                                        @error('families.spouse.marital_status')
+                                            <x-input-error :message="$message" />
+                                        @enderror
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi
+                                            <span class="text-[#B11116]">*</span></span>
+                                        @php
+                                            $spouseStatus = old('families.spouse.status', $spouse?->status === 'deceased' ? 'deceased' : 'alive');
+                                        @endphp
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.spouse.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                <input type="radio" name="families[spouse][status]" value="alive" required {{ $spouseStatus === 'alive' ? 'checked' : '' }}
+                                                    class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                <span>Hidup</span>
+                                            </label>
+                                            <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.spouse.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                <input type="radio" name="families[spouse][status]" value="deceased" required {{ $spouseStatus === 'deceased' ? 'checked' : '' }}
+                                                    class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                <span>Meninggal</span>
+                                            </label>
+                                        </div>
+                                        @error('families.spouse.status')
+                                            <x-input-error :message="$message" />
+                                        @enderror
+                                    </div>
+                                    <div class="space-y-1.5">
                                         <label
                                             class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat
                                             Lahir <span class="text-[#B11116]">*</span></label>
-                                        <input type="text" name="families[spouse][place_of_birth]" required
+                                        <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[spouse][place_of_birth]" required
                                             value="{{ old('families.spouse.place_of_birth', $spouse?->place_of_birth) }}"
                                             placeholder="Kota Lahir Pasangan"
-                                            class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('families.spouse.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border @error('families.spouse.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                         @error('families.spouse.place_of_birth')
                                             <x-input-error :message="$message" />
                                         @enderror
@@ -267,11 +266,48 @@
                                                 class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                         </div>
                                         <div class="space-y-1.5">
+                                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan</label>
+                                            @php
+                                                $filMaritalStatus = old('families.father_in_law.marital_status', $fatherInLaw?->marital_status ?? ($fatherInLaw?->status === 'divorced' ? 'divorced' : ''));
+                                            @endphp
+                                            <select name="families[father_in_law][marital_status]"
+                                                class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.father_in_law.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                <option value="" {{ $filMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
+                                                <option value="married" {{ $filMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
+                                                <option value="divorced" {{ $filMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
+                                                <option value="widowed" {{ $filMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                            </select>
+                                            @error('families.father_in_law.marital_status')
+                                                <x-input-error :message="$message" />
+                                            @enderror
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi</span>
+                                            @php
+                                                $filStatus = old('families.father_in_law.status', $fatherInLaw?->status === 'deceased' ? 'deceased' : 'alive');
+                                            @endphp
+                                            <div class="grid grid-cols-2 gap-3">
+                                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.father_in_law.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                    <input type="radio" name="families[father_in_law][status]" value="alive" {{ $filStatus === 'alive' ? 'checked' : '' }}
+                                                        class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                    <span>Hidup</span>
+                                                </label>
+                                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.father_in_law.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                    <input type="radio" name="families[father_in_law][status]" value="deceased" {{ $filStatus === 'deceased' ? 'checked' : '' }}
+                                                        class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                    <span>Meninggal</span>
+                                                </label>
+                                            </div>
+                                            @error('families.father_in_law.status')
+                                                <x-input-error :message="$message" />
+                                            @enderror
+                                        </div>
+                                        <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                                            <input type="text" name="families[father_in_law][place_of_birth]"
+                                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[father_in_law][place_of_birth]"
                                                 value="{{ old('families.father_in_law.place_of_birth', $fatherInLaw?->place_of_birth) }}"
                                                 placeholder="Kota Lahir"
-                                                class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                         </div>
                                         <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>
@@ -338,11 +374,48 @@
                                                 class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                         </div>
                                         <div class="space-y-1.5">
+                                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan</label>
+                                            @php
+                                                $milMaritalStatus = old('families.mother_in_law.marital_status', $motherInLaw?->marital_status ?? ($motherInLaw?->status === 'divorced' ? 'divorced' : ''));
+                                            @endphp
+                                            <select name="families[mother_in_law][marital_status]"
+                                                class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.mother_in_law.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                <option value="" {{ $milMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
+                                                <option value="married" {{ $milMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
+                                                <option value="divorced" {{ $milMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
+                                                <option value="widowed" {{ $milMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                            </select>
+                                            @error('families.mother_in_law.marital_status')
+                                                <x-input-error :message="$message" />
+                                            @enderror
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi</span>
+                                            @php
+                                                $milStatus = old('families.mother_in_law.status', $motherInLaw?->status === 'deceased' ? 'deceased' : 'alive');
+                                            @endphp
+                                            <div class="grid grid-cols-2 gap-3">
+                                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.mother_in_law.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                    <input type="radio" name="families[mother_in_law][status]" value="alive" {{ $milStatus === 'alive' ? 'checked' : '' }}
+                                                        class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                    <span>Hidup</span>
+                                                </label>
+                                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.mother_in_law.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                    <input type="radio" name="families[mother_in_law][status]" value="deceased" {{ $milStatus === 'deceased' ? 'checked' : '' }}
+                                                        class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                    <span>Meninggal</span>
+                                                </label>
+                                            </div>
+                                            @error('families.mother_in_law.status')
+                                                <x-input-error :message="$message" />
+                                            @enderror
+                                        </div>
+                                        <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                                            <input type="text" name="families[mother_in_law][place_of_birth]"
+                                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[mother_in_law][place_of_birth]"
                                                 value="{{ old('families.mother_in_law.place_of_birth', $motherInLaw?->place_of_birth) }}"
                                                 placeholder="Kota Lahir"
-                                                class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                class="w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                         </div>
                                         <div class="space-y-1.5">
                                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>
@@ -444,8 +517,43 @@
                                                         @enderror
                                                     </div>
                                                     <div class="space-y-1.5">
+                                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan <span class="text-[#B11116]">*</span></label>
+                                                        @php
+                                                            $childMaritalStatus = $child['marital_status'] ?? '';
+                                                        @endphp
+                                                        <select name="families[children][{{ $cIndex }}][marital_status]" required class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.children.'.$cIndex.'.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                            <option value="" disabled {{ $childMaritalStatus === '' ? 'selected' : '' }}>Pilih Status Pernikahan</option>
+                                                            <option value="single" {{ $childMaritalStatus === 'single' ? 'selected' : '' }}>Single</option>
+                                                            <option value="married" {{ $childMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
+                                                            <option value="divorced" {{ $childMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
+                                                            <option value="widowed" {{ $childMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                                        </select>
+                                                        @error('families.children.'.$cIndex.'.marital_status')
+                                                            <x-input-error :message="$message" />
+                                                        @enderror
+                                                    </div>
+                                                    <div class="space-y-1.5">
+                                                        <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi <span class="text-[#B11116]">*</span></span>
+                                                        @php
+                                                            $childStatus = ($child['status'] ?? 'alive') === 'deceased' ? 'deceased' : 'alive';
+                                                        @endphp
+                                                        <div class="grid grid-cols-2 gap-3">
+                                                            <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.children.'.$cIndex.'.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                                <input type="radio" name="families[children][{{ $cIndex }}][status]" value="alive" required {{ $childStatus === 'alive' ? 'checked' : '' }} class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                                <span>Hidup</span>
+                                                            </label>
+                                                            <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.children.'.$cIndex.'.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                                <input type="radio" name="families[children][{{ $cIndex }}][status]" value="deceased" required {{ $childStatus === 'deceased' ? 'checked' : '' }} class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                                <span>Meninggal</span>
+                                                            </label>
+                                                        </div>
+                                                        @error('families.children.'.$cIndex.'.status')
+                                                            <x-input-error :message="$message" />
+                                                        @enderror
+                                                    </div>
+                                                    <div class="space-y-1.5">
                                                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                                                        <input type="text" name="families[children][{{ $cIndex }}][place_of_birth]" required value="{{ $child['place_of_birth'] ?? '' }}" placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                        <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[children][{{ $cIndex }}][place_of_birth]" required value="{{ $child['place_of_birth'] ?? '' }}" placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                                         @error('families.children.'.$cIndex.'.place_of_birth')
                                                             <x-input-error :message="$message" />
                                                         @enderror
@@ -484,7 +592,7 @@
                                                     </div>
                                                     <div class="space-y-1.5 md:col-span-2">
                                                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">No. Telepon / WA (Jika ada)</label>
-                                                        <input type="tel" name="families[children][{{ $cIndex }}][phone_number]" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" value="{{ $child['phone_number'] ?? '' }}" placeholder="Contoh: 081234567890 / 0 jika belum punya" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                        <input type="tel" name="families[children][{{ $cIndex }}][phone_number]" maxlength="15" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" value="{{ $child['phone_number'] ?? '' }}" placeholder="Contoh: 081234567890 (kosongkan jika belum punya)" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                                         @error('families.children.'.$cIndex.'.phone_number')
                                                             <x-input-error :message="$message" />
                                                         @enderror
@@ -528,7 +636,7 @@
                             <input type="hidden" name="families[father][relationship]" value="father">
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="space-y-1.5">
+                                <div class="space-y-1.5 md:col-span-2">
                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Nama
                                         Lengkap Ayah <span class="text-[#B11116]">*</span></label>
                                     <input type="text" name="families[father][name]" required
@@ -539,16 +647,38 @@
                                     @enderror
                                 </div>
                                 <div class="space-y-1.5">
-                                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi / Status <span class="text-[#B11116]">*</span></label>
+                                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan <span class="text-[#B11116]">*</span></label>
                                     @php
-                                        $fatherStatus = old('families.father.status', $father?->status ?? 'alive');
+                                        $fatherMaritalStatus = old('families.father.marital_status', $father?->marital_status ?? ($father?->status === 'divorced' ? 'divorced' : ''));
                                     @endphp
-                                    <select name="families[father][status]" required
-                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.father.status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
-                                        <option value="alive" {{ $fatherStatus === 'alive' ? 'selected' : '' }}>Masih Hidup</option>
-                                        <option value="deceased" {{ $fatherStatus === 'deceased' ? 'selected' : '' }}>Sudah Meninggal (+)</option>
-                                        <option value="divorced" {{ $fatherStatus === 'divorced' ? 'selected' : '' }}>Bercerai</option>
+                                    <select name="families[father][marital_status]" required
+                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.father.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        <option value="" disabled {{ $fatherMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
+                                        <option value="married" {{ $fatherMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
+                                        <option value="divorced" {{ $fatherMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
+                                        <option value="widowed" {{ $fatherMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
                                     </select>
+                                    @error('families.father.marital_status')
+                                        <x-input-error :message="$message" />
+                                    @enderror
+                                </div>
+                                <div class="space-y-1.5">
+                                    <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi <span class="text-[#B11116]">*</span></span>
+                                    @php
+                                        $fatherStatus = old('families.father.status', $father?->status === 'deceased' ? 'deceased' : 'alive');
+                                    @endphp
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.father.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                            <input type="radio" name="families[father][status]" value="alive" required {{ $fatherStatus === 'alive' ? 'checked' : '' }}
+                                                class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                            <span>Hidup</span>
+                                        </label>
+                                        <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.father.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                            <input type="radio" name="families[father][status]" value="deceased" required {{ $fatherStatus === 'deceased' ? 'checked' : '' }}
+                                                class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                            <span>Meninggal</span>
+                                        </label>
+                                    </div>
                                     @error('families.father.status')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -556,9 +686,9 @@
                                 <div class="space-y-1.5">
                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat
                                         Lahir <span class="text-[#B11116]">*</span></label>
-                                    <input type="text" name="families[father][place_of_birth]" required
+                                    <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[father][place_of_birth]" required
                                         value="{{ old('families.father.place_of_birth', $father?->place_of_birth) }}" placeholder="Kota Lahir Ayah"
-                                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('families.father.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border @error('families.father.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                     @error('families.father.place_of_birth')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -638,7 +768,7 @@
                             <input type="hidden" name="families[mother][relationship]" value="mother">
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="space-y-1.5">
+                                <div class="space-y-1.5 md:col-span-2">
                                      <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Nama
                                          Lengkap Ibu <span class="text-[#B11116]">*</span></label>
                                      <input type="text" name="families[mother][name]" required
@@ -649,26 +779,48 @@
                                      @enderror
                                  </div>
                                  <div class="space-y-1.5">
-                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi / Status <span class="text-[#B11116]">*</span></label>
+                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan <span class="text-[#B11116]">*</span></label>
                                      @php
-                                         $motherStatus = old('families.mother.status', $mother?->status ?? 'alive');
+                                         $motherMaritalStatus = old('families.mother.marital_status', $mother?->marital_status ?? ($mother?->status === 'divorced' ? 'divorced' : ''));
                                      @endphp
-                                     <select name="families[mother][status]" required
-                                         class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.mother.status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
-                                        <option value="alive" {{ $motherStatus === 'alive' ? 'selected' : '' }}>Masih Hidup</option>
-                                        <option value="deceased" {{ $motherStatus === 'deceased' ? 'selected' : '' }}>Sudah Meninggal (+)</option>
-                                        <option value="divorced" {{ $motherStatus === 'divorced' ? 'selected' : '' }}>Bercerai</option>
-                                    </select>
-                                    @error('families.mother.status')
-                                        <x-input-error :message="$message" />
-                                    @enderror
-                                </div>
+                                     <select name="families[mother][marital_status]" required
+                                         class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.mother.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                         <option value="" disabled {{ $motherMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
+                                         <option value="married" {{ $motherMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
+                                         <option value="divorced" {{ $motherMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
+                                         <option value="widowed" {{ $motherMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                     </select>
+                                     @error('families.mother.marital_status')
+                                         <x-input-error :message="$message" />
+                                     @enderror
+                                 </div>
+                                 <div class="space-y-1.5">
+                                     <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi <span class="text-[#B11116]">*</span></span>
+                                     @php
+                                         $motherStatus = old('families.mother.status', $mother?->status === 'deceased' ? 'deceased' : 'alive');
+                                     @endphp
+                                     <div class="grid grid-cols-2 gap-3">
+                                         <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.mother.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                             <input type="radio" name="families[mother][status]" value="alive" required {{ $motherStatus === 'alive' ? 'checked' : '' }}
+                                                 class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                             <span>Hidup</span>
+                                         </label>
+                                         <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.mother.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                             <input type="radio" name="families[mother][status]" value="deceased" required {{ $motherStatus === 'deceased' ? 'checked' : '' }}
+                                                 class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                             <span>Meninggal</span>
+                                         </label>
+                                     </div>
+                                     @error('families.mother.status')
+                                         <x-input-error :message="$message" />
+                                     @enderror
+                                 </div>
                                 <div class="space-y-1.5">
                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat
                                         Lahir <span class="text-[#B11116]">*</span></label>
-                                    <input type="text" name="families[mother][place_of_birth]" required
+                                    <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[mother][place_of_birth]" required
                                         value="{{ old('families.mother.place_of_birth', $mother?->place_of_birth) }}" placeholder="Kota Lahir Ibu"
-                                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('families.mother.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border @error('families.mother.place_of_birth') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                     @error('families.mother.place_of_birth')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -791,8 +943,43 @@
                                                     @enderror
                                                 </div>
                                                 <div class="space-y-1.5">
+                                                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan <span class="text-[#B11116]">*</span></label>
+                                                    @php
+                                                        $siblingMaritalStatus = $sibling['marital_status'] ?? '';
+                                                    @endphp
+                                                    <select name="families[siblings][{{ $sIndex }}][marital_status]" required class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.siblings.'.$sIndex.'.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                        <option value="" disabled {{ $siblingMaritalStatus === '' ? 'selected' : '' }}>Pilih Status Pernikahan</option>
+                                                        <option value="single" {{ $siblingMaritalStatus === 'single' ? 'selected' : '' }}>Single</option>
+                                                        <option value="married" {{ $siblingMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
+                                                        <option value="divorced" {{ $siblingMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
+                                                        <option value="widowed" {{ $siblingMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                                    </select>
+                                                    @error('families.siblings.'.$sIndex.'.marital_status')
+                                                        <x-input-error :message="$message" />
+                                                    @enderror
+                                                </div>
+                                                <div class="space-y-1.5">
+                                                    <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi <span class="text-[#B11116]">*</span></span>
+                                                    @php
+                                                        $siblingStatus = ($sibling['status'] ?? 'alive') === 'deceased' ? 'deceased' : 'alive';
+                                                    @endphp
+                                                    <div class="grid grid-cols-2 gap-3">
+                                                        <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.siblings.'.$sIndex.'.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                            <input type="radio" name="families[siblings][{{ $sIndex }}][status]" value="alive" required {{ $siblingStatus === 'alive' ? 'checked' : '' }} class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                            <span>Hidup</span>
+                                                        </label>
+                                                        <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border @error('families.siblings.'.$sIndex.'.status') border-red-500 @else border-gray-300 @enderror text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                                            <input type="radio" name="families[siblings][{{ $sIndex }}][status]" value="deceased" required {{ $siblingStatus === 'deceased' ? 'checked' : '' }} class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                                            <span>Meninggal</span>
+                                                        </label>
+                                                    </div>
+                                                    @error('families.siblings.'.$sIndex.'.status')
+                                                        <x-input-error :message="$message" />
+                                                    @enderror
+                                                </div>
+                                                <div class="space-y-1.5">
                                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                                                    <input type="text" name="families[siblings][{{ $sIndex }}][place_of_birth]" required value="{{ $sibling['place_of_birth'] ?? '' }}" placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                    <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[siblings][{{ $sIndex }}][place_of_birth]" required value="{{ $sibling['place_of_birth'] ?? '' }}" placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                                                     @error('families.siblings.'.$sIndex.'.place_of_birth')
                                                         <x-input-error :message="$message" />
                                                     @enderror
@@ -831,7 +1018,7 @@
                                                 </div>
                                                 <div class="space-y-1.5 md:col-span-2">
                                                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">No. Telepon / WA</label>
-                                                    <input type="tel" name="families[siblings][{{ $sIndex }}][phone_number]" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" value="{{ $sibling['phone_number'] ?? '' }}" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                    <input type="tel" name="families[siblings][{{ $sIndex }}][phone_number]" maxlength="15" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" value="{{ $sibling['phone_number'] ?? '' }}" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                                     @error('families.siblings.'.$sIndex.'.phone_number')
                                                         <x-input-error :message="$message" />
                                                     @enderror
@@ -883,7 +1070,8 @@
 
                 </div>
             </div>
-        </form>
+            <x-city-select :scripts-only="true" />
+</form>
     </div>
 
     <script>
@@ -937,8 +1125,31 @@
                             </select>
                         </div>
                         <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan <span class="text-[#B11116]">*</span></label>
+                            <select name="families[siblings][${siblingIndex}][marital_status]" required class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                <option value="" disabled selected>Pilih Status Pernikahan</option>
+                                <option value="single">Single</option>
+                                <option value="married">Menikah</option>
+                                <option value="divorced">Cerai Hidup</option>
+                                <option value="widowed">Cerai Mati</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1.5">
+                            <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi <span class="text-[#B11116]">*</span></span>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                    <input type="radio" name="families[siblings][${siblingIndex}][status]" value="alive" required checked class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                    <span>Hidup</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                    <input type="radio" name="families[siblings][${siblingIndex}][status]" value="deceased" required class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                    <span>Meninggal</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                            <input type="text" name="families[siblings][${siblingIndex}][place_of_birth]" required placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[siblings][${siblingIndex}][place_of_birth]" required placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>
@@ -957,7 +1168,7 @@
                         </div>
                         <div class="space-y-1.5 md:col-span-2">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">No. Telepon / WA</label>
-                            <input type="tel" name="families[siblings][${siblingIndex}][phone_number]" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <input type="tel" name="families[siblings][${siblingIndex}][phone_number]" maxlength="15" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                         </div>
                         <div class="space-y-1.5 md:col-span-2">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Alamat Lengkap</label>
@@ -1006,8 +1217,31 @@
                             </select>
                         </div>
                         <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Status Pernikahan <span class="text-[#B11116]">*</span></label>
+                            <select name="families[children][${childIndex}][marital_status]" required class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                <option value="" disabled selected>Pilih Status Pernikahan</option>
+                                <option value="single">Single</option>
+                                <option value="married">Menikah</option>
+                                <option value="divorced">Cerai Hidup</option>
+                                <option value="widowed">Cerai Mati</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1.5">
+                            <span class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Kondisi <span class="text-[#B11116]">*</span></span>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                    <input type="radio" name="families[children][${childIndex}][status]" value="alive" required checked class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                    <span>Hidup</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-sm font-medium text-gray-800 cursor-pointer transition-all hover:border-[#B11116] has-[:checked]:border-[#B11116] has-[:checked]:bg-red-50/40 has-[:checked]:text-[#B11116] shadow-sm">
+                                    <input type="radio" name="families[children][${childIndex}][status]" value="deceased" required class="w-4 h-4 text-[#B11116] accent-[#B11116] border-gray-300 focus:ring-[#B11116]">
+                                    <span>Meninggal</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tempat Lahir</label>
-                            <input type="text" name="families[children][${childIndex}][place_of_birth]" required placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <div class="relative" data-city-select><input autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" data-city-select-input type="text" name="families[children][${childIndex}][place_of_birth]" required placeholder="Kota Lahir" class="uppercase placeholder:normal-case w-full px-4 pr-10 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm"><button type="button" tabindex="-1" data-city-select-toggle aria-label="Buka daftar kota" class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"><svg class="w-4 h-4 transition-transform duration-150" data-city-select-chevron fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg></button><div data-city-select-menu class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto py-1"><ul data-city-select-list role="listbox" class="divide-y divide-slate-50 text-sm text-slate-800"></ul></div></div>
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Lahir</label>
@@ -1026,7 +1260,7 @@
                         </div>
                         <div class="space-y-1.5 md:col-span-2">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">No. Telepon / WA (Jika ada)</label>
-                            <input type="tel" name="families[children][${childIndex}][phone_number]" required inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="Contoh: 081234567890 / 0 jika belum punya" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <input type="tel" name="families[children][${childIndex}][phone_number]" maxlength="15" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="Contoh: 081234567890 (kosongkan jika belum punya)" class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                         </div>
                         <div class="space-y-1.5 md:col-span-2">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Alamat Lengkap</label>
@@ -1068,12 +1302,113 @@
             const btnLoadingText = document.getElementById('btnLoadingText');
             const btnArrow = document.getElementById('btnArrow');
 
-            if (familyForm && btnSubmit) {
-                familyForm.addEventListener('submit', function() {
-                    btnSubmit.disabled = true;
-                    if (btnText) btnText.classList.add('hidden');
-                    if (btnArrow) btnArrow.classList.add('hidden');
-                    if (btnLoadingText) btnLoadingText.classList.remove('hidden');
+            function getOrCreatePhoneMsg(input) {
+                let next = input.nextElementSibling;
+                if (next && next.hasAttribute('data-family-phone-msg')) {
+                    return next;
+                }
+                const span = document.createElement('span');
+                span.setAttribute('data-family-phone-msg', '1');
+                span.className = 'text-xs text-slate-500 block mt-1 transition-colors';
+                input.insertAdjacentElement('afterend', span);
+                return span;
+            }
+
+            function validateFamilyPhone(input, showError = false) {
+                if (!input) return true;
+                input.setAttribute('maxlength', '15');
+                input.value = input.value.replace(/[^0-9]/g, '').slice(0, 15);
+                const msgEl = getOrCreatePhoneMsg(input);
+                const len = input.value.length;
+                const isRequired = input.hasAttribute('required');
+
+                input.classList.remove('border-emerald-500', 'ring-emerald-100', 'border-red-500', 'ring-red-100', 'ring-1', 'ring-2');
+
+                if (len === 0) {
+                    if (isRequired && showError) {
+                        input.classList.add('border-red-500', 'ring-2', 'ring-red-100');
+                        msgEl.className = 'text-xs font-medium text-red-600 block mt-1 transition-colors';
+                        msgEl.textContent = 'Nomor telepon wajib diisi (10-15 digit).';
+                        return false;
+                    }
+                    input.classList.add('border-gray-300');
+                    msgEl.className = 'text-xs text-slate-500 block mt-1 transition-colors';
+                    msgEl.textContent = isRequired ? 'Nomor aktif WhatsApp (10-15 digit).' : 'Opsional — jika diisi harus 10-15 digit angka.';
+                    return true;
+                }
+
+                if (len >= 10 && len <= 15) {
+                    input.classList.remove('border-gray-300');
+                    input.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-100');
+                    msgEl.className = 'text-xs font-medium text-emerald-700 block mt-1 transition-colors';
+                    msgEl.textContent = `Nomor telepon valid (${len} digit).`;
+                    return true;
+                }
+
+                if (showError) {
+                    input.classList.remove('border-gray-300');
+                    input.classList.add('border-red-500', 'ring-2', 'ring-red-100');
+                    msgEl.className = 'text-xs font-medium text-red-600 block mt-1 transition-colors';
+                    msgEl.textContent = `Masih kurang ${10 - len} digit lagi (minimal 10 digit, saat ini ${len}).`;
+                    return false;
+                }
+
+                input.classList.add('border-gray-300');
+                msgEl.className = 'text-xs text-slate-500 block mt-1 transition-colors';
+                msgEl.textContent = `Sedang mengetik: ${len} digit (minimal 10 digit).`;
+                return false;
+            }
+
+            if (familyForm) {
+                familyForm.querySelectorAll('input[name*="[phone_number]"]').forEach(function(input) {
+                    input.setAttribute('maxlength', '15');
+                    if (input.value.length >= 10) {
+                        validateFamilyPhone(input, false);
+                    }
+                });
+
+                familyForm.addEventListener('input', function(e) {
+                    const input = e.target.closest('input[name*="[phone_number]"]');
+                    if (!input) return;
+                    validateFamilyPhone(input, input.dataset.phoneTouched === '1');
+                });
+
+                familyForm.addEventListener('focusout', function(e) {
+                    const input = e.target.closest('input[name*="[phone_number]"]');
+                    if (!input) return;
+                    if (input.value.length > 0 && input.value.length < 10) {
+                        input.dataset.phoneTouched = '1';
+                        validateFamilyPhone(input, true);
+                    }
+                });
+
+                familyForm.addEventListener('submit', function(e) {
+                    const phoneInputs = familyForm.querySelectorAll('input[name*="[phone_number]"]');
+                    let firstInvalid = null;
+
+                    phoneInputs.forEach(function(input) {
+                        const isValid = validateFamilyPhone(input, true);
+                        if (!isValid && !firstInvalid) {
+                            firstInvalid = input;
+                        }
+                    });
+
+                    if (firstInvalid) {
+                        e.preventDefault();
+                        firstInvalid.focus();
+                        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (typeof showToast === 'function') {
+                            showToast('warning', 'Validasi Gagal', 'Nomor telepon anggota keluarga harus antara 10 sampai 15 digit angka.');
+                        }
+                        return false;
+                    }
+
+                    if (btnSubmit) {
+                        btnSubmit.disabled = true;
+                        if (btnText) btnText.classList.add('hidden');
+                        if (btnArrow) btnArrow.classList.add('hidden');
+                        if (btnLoadingText) btnLoadingText.classList.remove('hidden');
+                    }
                 });
             }
 

@@ -43,6 +43,9 @@ use Illuminate\Support\Facades\DB;
     'has_applied_sosro',
     'previous_applied_position',
     'previous_applied_year',
+    'bank_code',
+    'bank_account',
+    'account_name',
     'photo_url',
     'is_completed',
 ])]
@@ -51,10 +54,23 @@ class Applicant extends Model
     /** @use HasFactory<ApplicantFactory> */
     use HasFactory;
 
+    public const BANK_CODE = 'BCA';
+
     protected $casts = [
         'driver_licenses' => 'array',
         'is_completed' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Applicant $applicant): void {
+            $applicant->bank_code = self::BANK_CODE;
+
+            if (filled($applicant->bank_account) && blank($applicant->account_name)) {
+                $applicant->account_name = $applicant->name;
+            }
+        });
+    }
 
     /**
      * Menentukan route langkah create pertama yang belum dipenuhi.
@@ -128,9 +144,74 @@ class Applicant extends Model
         return $this->hasMany(ApplicantTraining::class);
     }
 
+    public function documents()
+    {
+        return $this->hasMany(ApplicantDocument::class);
+    }
+
     public function applications()
     {
         return $this->hasMany(Application::class);
+    }
+
+    /**
+     * Lamaran terbaru yang sudah memasuki tahap pengumpulan dokumen (atau telah diterima).
+     */
+    public function documentCollectionApplication(): ?Application
+    {
+        $applications = $this->relationLoaded('applications')
+            ? $this->applications
+            : $this->applications()->with(['job.office', 'stage'])->latest()->get();
+
+        return $applications
+            ->sortByDesc('created_at')
+            ->first(function (Application $application): bool {
+                $stageName = strtolower((string) $application->stage?->name);
+
+                return ($application->status === 'progress' && $stageName === 'lengkapi dokumen')
+                    || $application->status === 'accepted';
+            });
+    }
+
+    /**
+     * Menentukan apakah pelamar berhak mengakses halaman unggah dokumen.
+     */
+    public function canAccessDocumentUpload(): bool
+    {
+        return $this->documentCollectionApplication() !== null;
+    }
+
+    /**
+     * Menentukan apakah pelamar masih dapat mengubah/mengunggah dokumen.
+     */
+    public function canModifyDocuments(): bool
+    {
+        $applications = $this->relationLoaded('applications')
+            ? $this->applications
+            : $this->applications()->with('stage')->get();
+
+        return $applications->contains(function (Application $application): bool {
+            return $application->status === 'progress'
+                && strtolower((string) $application->stage?->name) === 'lengkapi dokumen';
+        });
+    }
+
+    /**
+     * Memeriksa apakah seluruh dokumen wajib telah diunggah.
+     */
+    public function hasCompletedRequiredDocuments(): bool
+    {
+        $uploadedTypes = ($this->relationLoaded('documents') ? $this->documents : $this->documents()->get())
+            ->pluck('document_type')
+            ->all();
+
+        foreach (ApplicantDocument::requiredTypes() as $requiredType) {
+            if (! in_array($requiredType, $uploadedTypes, true)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function interest()
@@ -157,6 +238,7 @@ class Applicant extends Model
             'educations',
             'families',
             'trainings',
+            'documents',
             'expectation',
             'interest',
             'applications.job.office',

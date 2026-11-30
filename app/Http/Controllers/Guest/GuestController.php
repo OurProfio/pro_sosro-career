@@ -4,44 +4,137 @@ namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
+use App\Models\Division;
 use App\Models\Job;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class GuestController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         Job::where('status', 'aktif')
             ->whereDate('closing_date', '<', today())
             ->update(['status' => 'nonaktif']);
 
-        // Hanya tampilkan lowongan yang aktif dan belum melewati batas tanggal tutup
         $jobs = Job::where('status', 'aktif')
             ->whereDate('closing_date', '>=', today())
             ->with('office')
             ->latest()
             ->get();
 
-        return view('guest.index', compact('jobs'));
+        $regions = Job::REGIONS;
+        $categories = Job::CATEGORIES;
+        $occupations = Division::query()->orderBy('name')->pluck('name')->values();
+        [$regionCounts, $categoryCounts, $occupationCounts] = $this->buildFilterCounts($jobs, $occupations);
+
+        return view('guest.index', compact(
+            'jobs',
+            'regions',
+            'categories',
+            'occupations',
+            'regionCounts',
+            'categoryCounts',
+            'occupationCounts',
+        ));
     }
 
-    public function lowongan()
+    public function lowongan(Request $request): View
     {
         Job::where('status', 'aktif')
             ->whereDate('closing_date', '<', today())
             ->update(['status' => 'nonaktif']);
 
-        // Hanya tampilkan lowongan yang aktif dan belum melewati batas tanggal tutup
-        $jobs = Job::where('status', 'aktif')
-            ->whereDate('closing_date', '>=', today())
+        $baseQuery = Job::query()
+            ->where('status', 'aktif')
+            ->whereDate('closing_date', '>=', today());
+
+        $regions = Job::REGIONS;
+        $categories = Job::CATEGORIES;
+        $occupations = Division::query()->orderBy('name')->pluck('name')->values();
+
+        $allActiveJobs = (clone $baseQuery)
+            ->with('office:id,name')
+            ->get(['id', 'office_id', 'location', 'category', 'occupation']);
+        [$regionCounts, $categoryCounts, $occupationCounts] = $this->buildFilterCounts($allActiveJobs, $occupations);
+
+        $search = trim((string) $request->query('search', ''));
+        $location = trim((string) $request->query('location', ''));
+        $category = trim((string) $request->query('category', ''));
+        $bidang = trim((string) $request->query('bidang', ''));
+
+        $jobs = (clone $baseQuery)
             ->with('office')
+            ->when($location !== '', fn ($query) => $query->inRegion($location))
+            ->when($category !== '', fn ($query) => $query->where('category', $category))
+            ->when($bidang !== '', fn ($query) => $query->where('occupation', $bidang))
+            ->when($search !== '', function ($query) use ($search) {
+                $like = '%'.strtolower($search).'%';
+
+                $query->where(function ($searchQuery) use ($like) {
+                    $searchQuery
+                        ->whereRaw('LOWER(title) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(location) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(category) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(occupation) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(type) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(description) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(qualification) LIKE ?', [$like])
+                        ->orWhereHas('office', fn ($officeQuery) => $officeQuery->whereRaw('LOWER(name) LIKE ?', [$like]));
+                });
+            })
             ->latest()
             ->get();
 
-        return view('guest.lowongan', compact('jobs'));
+        $filters = [
+            'search' => $search,
+            'location' => $location,
+            'category' => $category,
+            'bidang' => $bidang,
+        ];
+        $hasActiveFilter = $search !== '' || $location !== '' || $category !== '' || $bidang !== '';
+
+        return view('guest.lowongan', compact(
+            'jobs',
+            'regions',
+            'categories',
+            'occupations',
+            'regionCounts',
+            'categoryCounts',
+            'occupationCounts',
+            'filters',
+            'hasActiveFilter',
+        ));
+    }
+
+    /**
+     * Menghitung jumlah lowongan aktif untuk setiap opsi wilayah, kategori, dan bidang.
+     *
+     * @param  Collection<int, Job>  $activeJobs
+     * @param  Collection<int, string>  $occupations
+     * @return array{0: array<string, int>, 1: array<string, int>, 2: array<string, int>}
+     */
+    private function buildFilterCounts(Collection $activeJobs, Collection $occupations): array
+    {
+        $regionCounts = [];
+        foreach (Job::REGIONS as $region) {
+            $regionCounts[$region] = $activeJobs->filter(fn (Job $job): bool => $job->matchesRegion($region))->count();
+        }
+
+        $categoryCounts = [];
+        foreach (array_keys(Job::CATEGORIES) as $catValue) {
+            $categoryCounts[$catValue] = $activeJobs->where('category', $catValue)->count();
+        }
+
+        $occupationCounts = [];
+        foreach ($occupations as $occ) {
+            $occupationCounts[$occ] = $activeJobs->where('occupation', $occ)->count();
+        }
+
+        return [$regionCounts, $categoryCounts, $occupationCounts];
     }
 
     public function tentang(): View

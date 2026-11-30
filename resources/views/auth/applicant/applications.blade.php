@@ -152,10 +152,33 @@
                                 ];
                                 $status = strtolower($app->status ?? 'pending');
                                 $canCancel = ($status === 'pending');
+                                $stageName = strtolower((string) $app->stage?->name);
+                                $isDocumentStage = ($status === 'progress' && $stageName === 'lengkapi dokumen');
                             @endphp
+                            @if ($app->stage && $status === 'progress')
+                                <span class="px-3.5 py-1.5 border border-red-200 bg-red-50 text-[#B11116] rounded-xl text-xs font-bold">
+                                    Tahap: {{ ucwords($app->stage->name) }}
+                                </span>
+                            @endif
                             <span class="px-3.5 py-1.5 border rounded-xl text-xs font-bold {{ $statusClasses }}">
                                 Status: {{ $statusLabels[$status] ?? 'Dalam Peninjauan' }}
                             </span>
+
+                            @if ($isDocumentStage)
+                                <a href="{{ route('documents.index') }}"
+                                    class="px-4 py-1.5 bg-[#B11116] hover:bg-red-800 text-white text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 shadow-xs active:scale-95">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                    </svg>
+                                    Lengkapi Berkas
+                                </a>
+                            @elseif ($status === 'accepted')
+                                <a href="{{ route('documents.index') }}"
+                                    class="px-3.5 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 shadow-2xs">
+                                    Lihat Berkas
+                                </a>
+                            @endif
 
                             @if ($canCancel)
                                 <button type="button"

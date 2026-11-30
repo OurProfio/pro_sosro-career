@@ -74,14 +74,14 @@
             <div class="flex items-center gap-3.5">
                 <a class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-slate-200 shadow-2xs text-slate-600 hover:text-[#9b1b1f] hover:bg-slate-100 transition shrink-0"
                     href="{{ route('applicant.index') }}" title="Kembali ke Database Pelamar">
-                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    <x-icon name="arrow_back" class="text-[20px]" />
                 </a>
                 <div class="space-y-0.5">
                     <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                         <a class="hover:text-[#9b1b1f] transition" href="{{ route('admin.dashboard') }}">Portal Karir</a>
-                        <span class="material-symbols-outlined text-xs">chevron_right</span>
+                        <x-icon name="chevron_right" class="text-xs" />
                         <a class="hover:text-[#9b1b1f] transition" href="{{ route('applicant.index') }}">Database Pelamar</a>
-                        <span class="material-symbols-outlined text-xs">chevron_right</span>
+                        <x-icon name="chevron_right" class="text-xs" />
                         <span class="text-[#9b1b1f] font-bold">{{ $applicant->name }}</span>
                     </nav>
                     <h1 class="text-xl font-bold text-slate-900 tracking-tight">Detail Profil Kandidat</h1>
@@ -91,7 +91,7 @@
             <div class="flex flex-wrap items-center gap-2.5">
                 <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-[#9b1b1f] text-xs font-semibold shadow-2xs transition-all hover:bg-slate-100"
                     href="{{ route('applicant.print', $applicant) }}" target="_blank">
-                    <span class="material-symbols-outlined text-[16px] text-[#9b1b1f]">picture_as_pdf</span>
+                    <x-icon name="picture_as_pdf" class="text-[16px] text-[#9b1b1f]" />
                     Cetak Biodata (PDF)
                 </a>
                 @if ($latestApplication)
@@ -120,7 +120,7 @@
                             @endif
                             @if ($applicant->nik)
                                 <span class="absolute -bottom-1 -right-1 bg-[#9b1b1f] text-white p-0.5 rounded shadow" title="Terverifikasi NIK & Biodata">
-                                    <span class="material-symbols-outlined text-[13px] block">verified</span>
+                                    <x-icon name="verified" class="text-[13px] block" />
                                 </span>
                             @endif
                         </div>
@@ -137,7 +137,7 @@
                                 {{ $age ? $age . ' Tahun' : 'Usia -' }} • {{ $genderLabel }}
                             </p>
                             <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold border border-slate-200">
-                                <span class="material-symbols-outlined text-[#9b1b1f] text-[13px]">verified_user</span>
+                                <x-icon name="verified_user" class="text-[#9b1b1f] text-[13px]" />
                                 @if ($sosroExp)
                                     Eks {{ $sosroExp->company_name }}
                                 @elseif ($applicant->has_applied_sosro === 'y')
@@ -152,20 +152,20 @@
                     <div class="mt-3 pt-3 border-t border-slate-100 space-y-1.5">
                         <div class="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-slate-50 border border-slate-100">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="material-symbols-outlined text-[14px] text-slate-500">mail</span>
+                                <x-icon name="mail" class="text-[14px] text-slate-500" />
                                 <span class="font-medium text-slate-700 truncate text-[11px]">{{ $applicantEmail ?? '-' }}</span>
                             </div>
                             @if ($applicantEmail)
                                 <button class="text-slate-400 hover:text-[#9b1b1f] transition-colors p-0.5"
                                     onclick="navigator.clipboard.writeText('{{ $applicantEmail }}')" title="Salin Email" type="button">
-                                    <span class="material-symbols-outlined text-[14px]">content_copy</span>
+                                    <x-icon name="content_copy" class="text-[14px]" />
                                 </button>
                             @endif
                         </div>
 
                         <div class="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-slate-50 border border-slate-100">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="material-symbols-outlined text-[14px] text-[#9b1b1f]">chat</span>
+                                <x-icon name="chat" class="text-[14px] text-[#9b1b1f]" />
                                 <span class="font-semibold text-slate-800 truncate text-[11px]">{{ $applicant->phone_number ?? '-' }}</span>
                             </div>
                             @if ($waPhone)
@@ -179,13 +179,13 @@
                         @if ($applicant->linkedin)
                             <div class="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-slate-50 border border-slate-100">
                                 <div class="flex items-center gap-2 min-w-0">
-                                    <span class="material-symbols-outlined text-[14px] text-slate-600">work</span>
+                                    <x-icon name="work" class="text-[14px] text-slate-600" />
                                     <span class="font-medium text-slate-700 truncate text-[11px]">{{ $applicant->linkedin }}</span>
                                 </div>
                                 <a class="text-slate-400 hover:text-[#9b1b1f] p-0.5 transition-colors"
                                     href="{{ str_starts_with($applicant->linkedin, 'http') ? $applicant->linkedin : 'https://' . $applicant->linkedin }}"
                                     target="_blank" rel="noopener noreferrer">
-                                    <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                                    <x-icon name="open_in_new" class="text-[14px]" />
                                 </a>
                             </div>
                         @endif
@@ -193,7 +193,7 @@
                         @if ($applicant->instagram)
                             <div class="flex items-center justify-between text-xs py-1 px-2 rounded-lg bg-slate-50 border border-slate-100">
                                 <div class="flex items-center gap-2 min-w-0">
-                                    <span class="material-symbols-outlined text-[14px] text-slate-600">alternate_email</span>
+                                    <x-icon name="alternate_email" class="text-[14px] text-slate-600" />
                                     <span class="font-medium text-slate-700 truncate text-[11px]">{{ $applicant->instagram }}</span>
                                 </div>
                             </div>
@@ -204,7 +204,7 @@
                 <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
                         <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-[#9b1b1f] text-[15px]">badge</span>
+                            <x-icon name="badge" class="text-[#9b1b1f] text-[15px]" />
                             Data Pribadi &amp; Fisik
                         </h3>
                         <span class="text-[9px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">e-KTP</span>
@@ -220,7 +220,7 @@
                                 @if ($applicant->nik)
                                     <button class="text-slate-400 hover:text-slate-700"
                                         onclick="navigator.clipboard.writeText('{{ $applicant->nik }}')" title="Salin NIK" type="button">
-                                        <span class="material-symbols-outlined text-[13px]">content_copy</span>
+                                        <x-icon name="content_copy" class="text-[13px]" />
                                     </button>
                                 @endif
                             </div>
@@ -292,15 +292,15 @@
                                 $hasTattoo = in_array(strtolower((string) $applicant->has_tattoo), ['1', 'y', 'yes', 'true'], true);
                             @endphp
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold {{ $isSmoker ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-red-50 text-[#9b1b1f] border-red-100' }} border">
-                                <span class="material-symbols-outlined text-[12px]">{{ $isSmoker ? 'smoking_rooms' : 'smoke_free' }}</span>
+                                <x-icon :name="$isSmoker ? 'smoking_rooms' : 'smoke_free'" class="text-[12px]" />
                                 {{ $isSmoker ? 'Perokok' : 'Tidak Merokok' }}
                             </span>
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-                                <span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                <x-icon name="check_circle" class="text-[12px]" />
                                 {{ $hasTattoo ? 'Bertato' : 'Bebas Tato' }}
                             </span>
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-red-50 text-[#9b1b1f] border border-red-100">
-                                <span class="material-symbols-outlined text-[12px]">health_and_safety</span>
+                                <x-icon name="health_and_safety" class="text-[12px]" />
                                 {{ filled($applicant->medical_history) ? $applicant->medical_history : 'Tidak Ada Riwayat Penyakit' }}
                             </span>
                         </div>
@@ -309,7 +309,7 @@
 
                 <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-3.5 space-y-2">
                     <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5 pb-1 border-b border-slate-100">
-                        <span class="material-symbols-outlined text-[#9b1b1f] text-[15px]">home_pin</span>
+                        <x-icon name="home_pin" class="text-[#9b1b1f] text-[15px]" />
                         Data Alamat
                     </h3>
                     <div class="space-y-1.5 text-xs">
@@ -341,7 +341,7 @@
                 <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-3.5 space-y-2">
                     <div class="flex items-center justify-between pb-1 border-b border-slate-100">
                         <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-[#9b1b1f] text-[15px]">target</span>
+                            <x-icon name="target" class="text-[#9b1b1f] text-[15px]" />
                             Prioritas Minat Karir
                         </h3>
                         <span class="text-[10px] font-medium text-slate-400">5 Teratas</span>
@@ -410,12 +410,12 @@
                                 @if ($latestApplication->job)
                                     <p class="text-xs font-semibold text-slate-600 mt-0.5 flex flex-wrap items-center gap-2">
                                         <span class="flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-[13px] text-slate-400">factory</span>
+                                            <x-icon name="factory" class="text-[13px] text-slate-400" />
                                             {{ $latestApplication->job->office?->name ?? $latestApplication->job->location ?? '-' }}
                                         </span>
                                         <span>•</span>
                                         <span class="flex items-center gap-1">
-                                            <span class="material-symbols-outlined text-[13px] text-slate-400">engineering</span>
+                                            <x-icon name="engineering" class="text-[13px] text-slate-400" />
                                             {{ $latestApplication->job->occupation ?? ucwords(str_replace('_', ' ', $latestApplication->job->category ?? '-')) }}
                                         </span>
                                         @if ($latestApplication->job->type)
@@ -438,7 +438,7 @@
                                         rel="noopener noreferrer"
                                         title="Buka rincian lowongan di tab baru">
                                         Detail Lowongan
-                                        <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+                                        <x-icon name="arrow_forward" class="text-[13px]" />
                                     </a>
                                 @endif
                             </div>
@@ -470,7 +470,7 @@
                                         @if ($isCurrent)
                                             <div class="p-2 rounded-lg bg-[#9b1b1f] text-white shadow-2xs">
                                                 <div class="flex items-center gap-1 text-[10px] font-bold">
-                                                    <span class="material-symbols-outlined text-[13px] text-red-200">timer</span>
+                                                    <x-icon name="timer" class="text-[13px] text-red-200" />
                                                     <span class="truncate">{{ ucwords($stageItem->name) }}</span>
                                                 </div>
                                                 <p class="text-[9px] text-red-100 mt-0.5 font-bold">Tahap Saat Ini</p>
@@ -478,7 +478,7 @@
                                         @elseif ($isPassed)
                                             <div class="p-2 rounded-lg bg-red-50 text-slate-800 border border-red-100">
                                                 <div class="flex items-center gap-1 text-[10px] font-bold text-[#9b1b1f]">
-                                                    <span class="material-symbols-outlined text-[13px]">check_circle</span>
+                                                    <x-icon name="check_circle" class="text-[13px]" />
                                                     <span class="truncate">{{ ucwords($stageItem->name) }}</span>
                                                 </div>
                                                 <p class="text-[9px] text-slate-600 mt-0.5 font-medium">Lolos Tahap</p>
@@ -486,7 +486,7 @@
                                         @else
                                             <div class="p-2 rounded-lg bg-slate-50 text-slate-400 border border-slate-100">
                                                 <div class="flex items-center gap-1 text-[10px] font-semibold">
-                                                    <span class="material-symbols-outlined text-[13px]">radio_button_unchecked</span>
+                                                    <x-icon name="radio_button_unchecked" class="text-[13px]" />
                                                     <span class="truncate">{{ ucwords($stageItem->name) }}</span>
                                                 </div>
                                                 <p class="text-[9px] mt-0.5 text-slate-400">Menunggu</p>
@@ -498,7 +498,7 @@
                         @endif
 
                         <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5 {{ $stages->count() ? '' : 'mt-3' }}">
-                            <span class="material-symbols-outlined text-[#9b1b1f] text-[17px] mt-0.5">sticky_note_2</span>
+                            <x-icon name="sticky_note_2" class="text-[#9b1b1f] text-[17px] mt-0.5" />
                             <div class="text-xs min-w-0 flex-1">
                                 <span class="font-bold text-slate-800 text-[11px]">Catatan Peninjau HR:</span>
                                 <p class="text-slate-600 leading-snug mt-0.5 text-[11px]">
@@ -508,7 +508,7 @@
                         </div>
                     @else
                         <div class="py-6 text-center">
-                            <span class="material-symbols-outlined text-slate-300 text-3xl">work_off</span>
+                            <x-icon name="work_off" class="text-slate-300 text-3xl" />
                             <h3 class="text-sm font-bold text-slate-700 mt-1">Belum Ada Riwayat Lamaran</h3>
                             <p class="text-xs text-slate-400 mt-0.5">Kandidat ini belum melamar pada lowongan pekerjaan manapun.</p>
                         </div>
@@ -519,7 +519,7 @@
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                         <div class="flex items-center gap-2">
                             <span class="w-6 h-6 rounded bg-red-50 flex items-center justify-center text-[#9b1b1f]">
-                                <span class="material-symbols-outlined text-[16px]">business_center</span>
+                                <x-icon name="business_center" class="text-[16px]" />
                             </span>
                             <h3 class="text-sm font-bold text-slate-900">Riwayat Pengalaman Kerja</h3>
                         </div>
@@ -599,7 +599,7 @@
                 <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-4 space-y-2.5">
                     <div class="flex items-center gap-2 pb-1.5 border-b border-slate-100">
                         <span class="w-6 h-6 rounded bg-red-50 flex items-center justify-center text-[#9b1b1f]">
-                            <span class="material-symbols-outlined text-[16px]">school</span>
+                            <x-icon name="school" class="text-[16px]" />
                         </span>
                         <h3 class="text-sm font-bold text-slate-900">Pendidikan Formal</h3>
                     </div>
@@ -643,7 +643,7 @@
                     <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
                         <div class="flex items-center gap-2">
                             <span class="w-6 h-6 rounded bg-red-50 flex items-center justify-center text-[#9b1b1f]">
-                                <span class="material-symbols-outlined text-[16px]">card_membership</span>
+                                <x-icon name="card_membership" class="text-[16px]" />
                             </span>
                             <h3 class="text-sm font-bold text-slate-900">Pelatihan &amp; Sertifikasi Profesi</h3>
                         </div>
@@ -658,7 +658,7 @@
                                 <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 space-y-1">
                                     <div class="flex items-start justify-between gap-2">
                                         <h4 class="text-xs font-bold text-slate-900 leading-snug">{{ $training->training_name ?? '-' }}</h4>
-                                        <span class="material-symbols-outlined text-[#9b1b1f] text-[16px] shrink-0">workspace_premium</span>
+                                        <x-icon name="workspace_premium" class="text-[#9b1b1f] text-[16px] shrink-0" />
                                     </div>
                                     <p class="text-[10px] text-slate-500">{{ $training->organizer ?? '-' }}</p>
                                     <div class="flex items-center justify-between pt-1 text-[10px]">
@@ -679,7 +679,7 @@
                 <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-4 space-y-2.5">
                     <div class="flex items-center gap-2 pb-1.5 border-b border-slate-100">
                         <span class="w-6 h-6 rounded bg-red-50 flex items-center justify-center text-[#9b1b1f]">
-                            <span class="material-symbols-outlined text-[16px]">groups</span>
+                            <x-icon name="groups" class="text-[16px]" />
                         </span>
                         <h3 class="text-sm font-bold text-slate-900">Data Susunan Keluarga</h3>
                     </div>
@@ -718,6 +718,9 @@
                                                     <span>{{ $family->name ?? '-' }}</span>
                                                     @if ($family->status === 'deceased')
                                                         <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-bold text-slate-600">(Alm)</span>
+                                                    @endif
+                                                    @if ($family->maritalStatusLabel())
+                                                        <span class="px-1.5 py-0.5 rounded bg-amber-50 text-[9px] font-bold text-amber-700">{{ $family->maritalStatusLabel() }}</span>
                                                     @elseif ($family->status === 'divorced')
                                                         <span class="px-1.5 py-0.5 rounded bg-amber-50 text-[9px] font-bold text-amber-700">Cerai</span>
                                                     @endif
@@ -745,26 +748,79 @@
                     @endif
                 </div>
 
-                <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-4 space-y-2.5">
-                    <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                @php
+                    $documentDefinitions = \App\Models\ApplicantDocument::definitions();
+                    $uploadedDocumentsByType = $applicant->documents->keyBy('document_type');
+                    $requiredDocTypes = \App\Models\ApplicantDocument::requiredTypes();
+                    $uploadedRequiredDocsCount = collect($requiredDocTypes)
+                        ->filter(fn (string $type): bool => $uploadedDocumentsByType->has($type))
+                        ->count();
+                @endphp
+                <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
                         <div class="flex items-center gap-2">
                             <span class="w-6 h-6 rounded bg-red-50 flex items-center justify-center text-[#9b1b1f]">
-                                <span class="material-symbols-outlined text-[16px]">folder</span>
+                                <x-icon name="folder" class="text-[16px]" />
                             </span>
-                            <h3 class="text-sm font-bold text-slate-900">Kelengkapan Dokumen</h3>
+                            <h3 class="text-sm font-bold text-slate-900">Kelengkapan Dokumen &amp; Rekening BCA</h3>
                         </div>
-                        <span class="text-[10px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
-                            Status Berkas
+                        <span class="text-[10px] font-bold {{ $uploadedRequiredDocsCount >= count($requiredDocTypes) ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-slate-600 bg-slate-100 border-slate-200' }} border px-2.5 py-0.5 rounded-full">
+                            {{ $uploadedRequiredDocsCount }} / {{ count($requiredDocTypes) }} Dokumen Wajib Terunggah
                         </span>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                        @foreach (['KTP Asli', 'Ijazah Terakhir', 'Transkrip Nilai', 'SKCK Kepolisian'] as $document)
-                            <div class="p-2 rounded bg-slate-50 border border-slate-100 flex items-center justify-between">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Bank Payroll</span>
+                            <span class="text-xs font-bold text-slate-900">{{ $applicant->bank_code ?: 'BCA' }}</span>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Nomor Rekening BCA</span>
+                            <span class="text-xs font-mono font-bold {{ filled($applicant->bank_account) ? 'text-slate-900' : 'text-slate-400' }}">
+                                {{ $applicant->bank_account ?: 'Belum diisi' }}
+                            </span>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Nama Pemilik Rekening</span>
+                            <span class="text-xs font-bold text-slate-900">
+                                {{ $applicant->account_name ?: $applicant->name }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                        @foreach ($documentDefinitions as $docType => $docDef)
+                            @php
+                                $uploadedDoc = $uploadedDocumentsByType->get($docType);
+                            @endphp
+                            <div class="p-2.5 rounded-lg border {{ $uploadedDoc ? 'bg-emerald-50/40 border-emerald-200' : 'bg-slate-50 border-slate-100' }} flex items-center justify-between gap-2">
                                 <div class="min-w-0">
-                                    <p class="text-[11px] font-bold text-slate-800 truncate">{{ $document }}</p>
-                                    <span class="text-[9px] text-slate-500 font-medium">Belum tersedia</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <p class="text-[11px] font-bold text-slate-800 truncate" title="{{ $docDef['label'] }}">
+                                            {{ $docDef['label'] }}
+                                        </p>
+                                        @if (! $docDef['required'])
+                                            <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-200/70 text-slate-600 font-semibold shrink-0">Opsional</span>
+                                        @endif
+                                    </div>
+                                    @if ($uploadedDoc)
+                                        <p class="text-[10px] text-emerald-700 font-semibold truncate" title="{{ $uploadedDoc->original_name }}">
+                                            ✓ {{ $uploadedDoc->original_name }} ({{ $uploadedDoc->formatted_size }})
+                                        </p>
+                                    @else
+                                        <span class="text-[10px] text-slate-400 font-medium">Belum diunggah</span>
+                                    @endif
                                 </div>
-                                <span class="material-symbols-outlined text-[15px] text-slate-300">description</span>
+
+                                @if ($uploadedDoc)
+                                    <a href="{{ route('admin.applicant.documents.show', [$applicant, $uploadedDoc]) }}"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="px-2.5 py-1 rounded bg-white hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 text-[10px] font-bold transition shrink-0">
+                                        Lihat
+                                    </a>
+                                @else
+                                    <x-icon name="description" class="text-[15px] text-slate-300 shrink-0" />
+                                @endif
                             </div>
                         @endforeach
                     </div>
@@ -773,7 +829,7 @@
                 <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-4 space-y-2.5">
                     <div class="flex items-center gap-2 pb-1.5 border-b border-slate-100">
                         <span class="w-6 h-6 rounded bg-red-50 flex items-center justify-center text-[#9b1b1f]">
-                            <span class="material-symbols-outlined text-[16px]">payments</span>
+                            <x-icon name="payments" class="text-[16px]" />
                         </span>
                         <h3 class="text-sm font-bold text-slate-900">Ekspektasi Kompensasi &amp; Kesiapan Kerja</h3>
                     </div>

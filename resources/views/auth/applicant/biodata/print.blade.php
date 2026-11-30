@@ -113,7 +113,15 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
                     $displayName .= ' (+)';
                 }
 
-                if (in_array($f->relationship, ['father', 'mother'])) {
+                if (!empty($f->marital_status)) {
+                    $statusKawin = match ($f->marital_status) {
+                        'single' => 'SINGLE',
+                        'married' => 'MENIKAH',
+                        'divorced' => 'CERAI HIDUP',
+                        'widowed' => 'CERAI MATI',
+                        default => strtoupper((string) $f->marital_status),
+                    };
+                } elseif (in_array($f->relationship, ['father', 'mother'])) {
                     if ($parentsDivorced) {
                         $statusKawin = 'BERCERAI';
                     } elseif ($f->status === 'deceased') {

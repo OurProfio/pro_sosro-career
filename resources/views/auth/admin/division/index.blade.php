@@ -44,9 +44,9 @@
             <div class="space-y-1">
                 <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
                     <a href="{{ route('admin.dashboard') }}" class="hover:text-[#9b1b1f] transition">Portal Karir</a>
-                    <span class="material-symbols-outlined text-xs">chevron_right</span>
+                    <x-icon name="chevron_right" class="text-xs" />
                     <span class="text-slate-500">Operasional &amp; Konfigurasi</span>
-                    <span class="material-symbols-outlined text-xs">chevron_right</span>
+                    <x-icon name="chevron_right" class="text-xs" />
                     <span class="text-[#9b1b1f] font-bold">Data Divisi &amp; Departemen</span>
                 </nav>
                 <div class="flex items-center gap-2.5">

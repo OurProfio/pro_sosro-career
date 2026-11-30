@@ -266,6 +266,26 @@
                             </div>
                         </div>
 
+                        <div id="fields-document" class="stage-fields hidden space-y-4">
+                            <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-emerald-600 p-3.5 flex items-start gap-3 shadow-xs">
+                                <div class="shrink-0 w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed pt-0.5">
+                                    Email <strong>Pengumpulan Berkas Calon Karyawan</strong> akan dikirim otomatis kepada kandidat.
+                                </p>
+                            </div>
+
+                            <div>
+                                <label for="document_deadline" class="block mb-2 text-sm font-semibold text-slate-700">
+                                    Batas Pengumpulan Berkas (Tanggal &amp; Jam)
+                                </label>
+                                <input type="datetime-local" name="document_deadline" id="document_deadline"
+                                    class="block w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+                                <p class="mt-1 text-xs text-slate-500">Opsional — akan ditampilkan sebagai batas waktu (WIB) pada email pengumpulan berkas.</p>
+                            </div>
+                        </div>
+
                         <div id="fields-accept" class="stage-fields hidden space-y-4">
 
                             <div class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-emerald-600 p-3.5 flex items-center gap-3 shadow-xs">
@@ -300,6 +320,20 @@
                                     class="hidden absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg">
                                 </div>
                                 <p class="mt-1 text-xs text-slate-500">Pilih posisi dari master THRMPosition HRIS untuk Applied &amp; Expected Position.</p>
+                            </div>
+
+                            <div>
+                                <label for="grade_id" class="block mb-2 text-sm font-semibold text-slate-700">
+                                    Grade <span class="text-red-600">*</span>
+                                </label>
+                                <select name="grade_id" id="grade_id"
+                                    class="block w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100">
+                                    <option value="">-- Pilih Grade --</option>
+                                    @foreach ($grades as $grade)
+                                        <option value="{{ $grade->GRADE_ID }}">{{ $grade->GRADE_LABEL }}</option>
+                                    @endforeach
+                                </select>
+                                <p class="mt-1 text-xs text-slate-500">Kode grade masuk ke Applied Grade dan angkanya masuk ke Applied &amp; Expected Job Title HRIS.</p>
                             </div>
 
                             <div>

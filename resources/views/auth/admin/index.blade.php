@@ -13,7 +13,7 @@
                     <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Dashboard Rekrutmen</h1>
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200/80 text-xs shadow-xs">
                         <span class="text-[#9b1b1f] font-bold flex items-center gap-1">
-                            <span class="material-symbols-outlined text-[15px]">location_on</span>
+                            <x-icon name="location_on" class="text-[15px]" />
                             {{ $officeName ?? 'Kantor Pusat' }}
                         </span>
                         <span class="w-1 h-1 rounded-full bg-red-300"></span>
@@ -41,7 +41,7 @@
                         </span>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-red-50 text-[#A6192E] border border-red-100 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-[22px]">inbox</span>
+                        <x-icon name="inbox" class="text-[22px]" />
                     </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -63,7 +63,7 @@
                         </span>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 border border-amber-100 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-[22px]">hourglass_top</span>
+                        <x-icon name="hourglass_top" class="text-[22px]" />
                     </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -85,13 +85,13 @@
                         </span>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-[22px]">how_to_reg</span>
+                        <x-icon name="how_to_reg" class="text-[22px]" />
                     </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                     <span class="text-xs text-slate-500 truncate">{{ $isSuperAdmin ? 'Lolos seleksi di semua cabang' : 'Lolos seleksi di cabang ini' }}</span>
                     <span class="inline-flex items-center gap-1 text-emerald-700 text-[11px] font-bold shrink-0">
-                        <span class="material-symbols-outlined text-[15px]">check_circle</span>
+                        <x-icon name="check_circle" class="text-[15px]" />
                         Siap Onboarding
                     </span>
                 </div>
@@ -108,7 +108,7 @@
                         </span>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#9b1b1f] border border-rose-100 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-[22px]">work</span>
+                        <x-icon name="work" class="text-[22px]" />
                     </div>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -133,7 +133,7 @@
                     </div>
 
                     <div class="relative w-full sm:w-64">
-                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+                        <x-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" />
                         <input
                             x-model="search"
                             type="text"
@@ -250,7 +250,7 @@
                 @else
                     <div class="p-10 text-center">
                         <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#A6192E]">
-                            <span class="material-symbols-outlined text-[24px]">inbox</span>
+                            <x-icon name="inbox" class="text-[24px]" />
                         </div>
                         <p class="mt-3 text-sm font-bold text-slate-800">Belum ada lamaran</p>
                         <p class="mt-1 text-xs text-slate-500">Lamaran baru yang masuk di unit kerja ini akan tampil di sini.</p>
@@ -264,7 +264,7 @@
                     <a href="{{ route('applicant.index') }}"
                         class="text-[#A6192E] hover:text-[#7f1d1d] font-bold inline-flex items-center gap-1 transition-colors">
                         <span>Lihat Semua Pelamar</span>
-                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                        <x-icon name="arrow_forward" class="text-[16px]" />
                     </a>
                 </div>
             </section>
@@ -273,7 +273,7 @@
                 <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-8 h-8 rounded-lg bg-red-50 text-[#A6192E] border border-red-100 flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-[20px]">timer</span>
+                            <x-icon name="timer" class="text-[20px]" />
                         </div>
                         <h2 class="text-base font-bold text-slate-900 truncate">Lowongan Segera Berakhir</h2>
                     </div>
@@ -307,7 +307,7 @@
 
                                 <div class="flex items-center justify-between text-xs text-slate-500">
                                     <span class="flex items-center gap-1 text-slate-700 font-semibold">
-                                        <span class="material-symbols-outlined text-[16px] text-[#A6192E]">group</span>
+                                        <x-icon name="group" class="text-[16px] text-[#A6192E]" />
                                         {{ number_format($job->applications_count, 0, ',', '.') }} pelamar
                                     </span>
                                     <span class="truncate max-w-[140px]">{{ $job->office?->name ?? ($officeName ?? 'Unit Cabang') }}</span>
@@ -320,7 +320,7 @@
                                     <a href="{{ route('job.show', $job) }}"
                                         class="text-[#A6192E] hover:text-[#7f1d1d] text-xs font-bold inline-flex items-center gap-0.5">
                                         <span>Cek Pelamar</span>
-                                        <span class="material-symbols-outlined text-[15px]">chevron_right</span>
+                                        <x-icon name="chevron_right" class="text-[15px]" />
                                     </a>
                                 </div>
                             </div>
@@ -329,7 +329,7 @@
                 @else
                     <div class="py-8 text-center">
                         <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
-                            <span class="material-symbols-outlined text-[20px]">event_available</span>
+                            <x-icon name="event_available" class="text-[20px]" />
                         </div>
                         <p class="mt-2.5 text-sm font-bold text-slate-800">Tidak ada lowongan yang segera berakhir</p>
                         <p class="mt-1 text-xs leading-5 text-slate-500">Lowongan aktif yang akan tutup dalam 7 hari ke depan akan tampil di sini.</p>

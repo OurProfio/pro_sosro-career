@@ -4,47 +4,7 @@
 
 @section('content')
     <div class="py-8 md:py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto font-figtree">
-        <div class="mb-10">
-            <ol class="flex items-center w-full text-xs font-semibold">
-                <li class="flex items-center transition-colors text-[#B11116] font-bold">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white">
-                        <span>1</span>
-                    </span>
-                    <span class="hidden sm:inline">Data Personal</span>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-gray-200"></li>
-
-                <li class="flex items-center transition-colors text-gray-400">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-gray-300 bg-white text-gray-400">
-                        <span>2</span>
-                    </span>
-                    <span class="hidden sm:inline">Keluarga</span>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-gray-200"></li>
-
-                <li class="flex items-center transition-colors text-gray-400">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-gray-300 bg-white text-gray-400">
-                        <span>3</span>
-                    </span>
-                    <span class="hidden sm:inline">Pendidikan</span>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-gray-200"></li>
-
-                <li class="flex items-center transition-colors text-gray-400">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-gray-300 bg-white text-gray-400">
-                        <span>4</span>
-                    </span>
-                    <span class="hidden sm:inline">Pengalaman</span>
-                </li>
-            </ol>
-        </div>
+        <x-biodata-stepper :current="1" />
 
         <form action="{{ route('biodata.store') }}" method="POST" id="biodataForm" enctype="multipart/form-data"
             novalidate>
@@ -318,12 +278,18 @@
                                 class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                 Tempat Lahir <span class="text-[#B11116]">*</span>
                             </label>
-                            <input id="place_of_birth" name="place_of_birth" type="text" required
-                                value="{{ old('place_of_birth', auth()->user()->applicant->place_of_birth ?? '') }}"
-                                placeholder="Kota Lahir"
-                                class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('place_of_birth') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <x-city-select
+                                id="place_of_birth"
+                                name="place_of_birth"
+                                :value="old('place_of_birth', auth()->user()->applicant->place_of_birth ?? '')"
+                                placeholder="Cari atau pilih kota lahir sesuai KTP..."
+                                :required="true"
+                                :has-error="$errors->has('place_of_birth')"
+                            />
                             @error('place_of_birth')
                                 <x-input-error :message="$message" />
+                            @else
+                                <span class="text-xs text-slate-500 block">Ketik untuk mencari kota/kabupaten, atau pilih opsi input manual jika lahir di luar negeri.</span>
                             @enderror
                         </div>
 
@@ -602,10 +568,14 @@
                                     <label for="emergency_contact_city" class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                         Kota / Kabupaten Kontak Darurat <span class="text-[#B11116]">*</span>
                                     </label>
-                                    <input id="emergency_contact_city" name="emergency_contact_city" type="text" required
-                                        value="{{ old('emergency_contact_city', auth()->user()->applicant->emergency_contact_city ?? '') }}"
-                                        placeholder="Contoh: Jakarta Utara, Kota Bekasi"
-                                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('emergency_contact_city') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                    <x-city-select
+                                        id="emergency_contact_city"
+                                        name="emergency_contact_city"
+                                        :value="old('emergency_contact_city', auth()->user()->applicant->emergency_contact_city ?? '')"
+                                        placeholder="Cari atau pilih kota / kabupaten..."
+                                        :required="true"
+                                        :has-error="$errors->has('emergency_contact_city')"
+                                    />
                                     @error('emergency_contact_city')
                                         <x-input-error :message="$message" />
                                     @enderror

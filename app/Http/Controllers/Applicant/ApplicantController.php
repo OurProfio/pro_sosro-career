@@ -34,6 +34,8 @@ class ApplicantController extends Controller
             'educations',
             'families',
             'trainings',
+            'documents',
+            'applications.stage',
         ]);
 
         return view('auth.applicant.biodata.index', compact('applicant'));

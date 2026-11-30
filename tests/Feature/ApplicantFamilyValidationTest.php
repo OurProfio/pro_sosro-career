@@ -117,24 +117,24 @@ it('rejects today or future birth dates for siblings and children while allowing
             'siblings' => [
                 [
                     'name' => 'Adik', 'place_of_birth' => 'Jakarta', 'date_of_birth' => now()->format('Y-m-d'),
-                    'education' => 'SD', 'work' => 'Pelajar', 'phone_number' => '0',
+                    'education' => 'SD', 'work' => 'Pelajar', 'phone_number' => null,
                     'relationship' => 'sibling', 'family_type' => 'biological',
                 ],
                 [
                     'name' => 'Adik Kecil', 'place_of_birth' => 'Jakarta', 'date_of_birth' => now()->subYears(10)->format('Y-m-d'),
-                    'education' => 'SD', 'work' => 'Pelajar', 'phone_number' => '0',
+                    'education' => 'SD', 'work' => 'Pelajar', 'phone_number' => null,
                     'relationship' => 'sibling', 'family_type' => 'biological',
                 ],
             ],
             'children' => [
                 [
                     'name' => 'Anak Masa Depan', 'place_of_birth' => 'Jakarta', 'date_of_birth' => now()->addDay()->format('Y-m-d'),
-                    'education' => 'Belum Sekolah', 'work' => 'Belum Bekerja', 'phone_number' => '0',
+                    'education' => 'Belum Sekolah', 'work' => 'Belum Bekerja', 'phone_number' => null,
                     'relationship' => 'child', 'family_type' => 'nuclear',
                 ],
                 [
                     'name' => 'Anak Balita', 'place_of_birth' => 'Jakarta', 'date_of_birth' => now()->subYears(3)->format('Y-m-d'),
-                    'education' => 'Belum Sekolah', 'work' => 'Belum Bekerja', 'phone_number' => '0',
+                    'education' => 'Belum Sekolah', 'work' => 'Belum Bekerja', 'phone_number' => null,
                     'relationship' => 'child', 'family_type' => 'nuclear',
                 ],
             ],
@@ -151,5 +151,271 @@ it('rejects today or future birth dates for siblings and children while allowing
         ->assertSessionDoesntHaveErrors([
             'families.siblings.1.date_of_birth',
             'families.children.1.date_of_birth',
+        ]);
+});
+
+it('enforces 10 to 15 digit phone validation on all family members just like personal data', function () {
+    $this->user->applicant->update(['marital_status' => 'married']);
+
+    $payload = [
+        'families' => [
+            'father' => [
+                'name' => 'Budi', 'status' => 'alive', 'place_of_birth' => 'Jakarta', 'date_of_birth' => '1965-01-01',
+                'education' => 'SMA', 'phone_number' => '08123',
+                'relationship' => 'father', 'family_type' => 'biological',
+            ],
+            'mother' => [
+                'name' => 'Siti', 'status' => 'alive', 'place_of_birth' => 'Bandung', 'date_of_birth' => '1968-01-01',
+                'education' => 'SMA', 'phone_number' => '08123456789012345',
+                'relationship' => 'mother', 'family_type' => 'biological',
+            ],
+            'spouse' => [
+                'name' => 'Ani', 'place_of_birth' => 'Surabaya', 'date_of_birth' => '1995-01-01',
+                'education' => 'S1', 'work' => 'Karyawan', 'phone_number' => '081234567',
+                'relationship' => 'spouse', 'family_type' => 'nuclear',
+            ],
+            'father_in_law' => [
+                'phone_number' => '081234',
+            ],
+            'mother_in_law' => [
+                'phone_number' => '081234567890',
+            ],
+            'siblings' => [
+                [
+                    'name' => 'Rina', 'place_of_birth' => 'Jakarta', 'date_of_birth' => '2002-05-10',
+                    'education' => 'SMA', 'work' => 'Mahasiswa', 'phone_number' => '08123',
+                    'relationship' => 'sibling', 'family_type' => 'biological',
+                ],
+            ],
+            'children' => [
+                [
+                    'name' => 'Bima', 'place_of_birth' => 'Jakarta', 'date_of_birth' => '2020-05-10',
+                    'education' => 'TK', 'work' => 'Pelajar', 'phone_number' => '081',
+                    'relationship' => 'child', 'family_type' => 'nuclear',
+                ],
+            ],
+        ],
+    ];
+
+    $this->actingAs($this->user)
+        ->from(route('biodata.family.create'))
+        ->post(route('biodata.family.store'), $payload)
+        ->assertSessionHasErrors([
+            'families.father.phone_number',
+            'families.mother.phone_number',
+            'families.spouse.phone_number',
+            'families.father_in_law.phone_number',
+            'families.siblings.0.phone_number',
+            'families.children.0.phone_number',
+        ])
+        ->assertSessionDoesntHaveErrors([
+            'families.mother_in_law.phone_number',
+        ]);
+});
+
+it('requires separate marital_status and alive/deceased status for every family member including siblings', function () {
+    $this->user->applicant->update(['marital_status' => 'married']);
+
+    $payload = [
+        'families' => [
+            'father' => [
+                'name' => 'Budi', 'status' => 'divorced', 'place_of_birth' => 'Jakarta', 'date_of_birth' => '1965-01-01',
+                'education' => 'SMA', 'relationship' => 'father', 'family_type' => 'biological',
+            ],
+            'mother' => [
+                'name' => 'Siti', 'place_of_birth' => 'Bandung', 'date_of_birth' => '1968-01-01',
+                'education' => 'SMA', 'relationship' => 'mother', 'family_type' => 'biological',
+            ],
+            'spouse' => [
+                'name' => 'Ani', 'place_of_birth' => 'Surabaya', 'date_of_birth' => '1995-01-01',
+                'education' => 'S1', 'work' => 'Karyawan', 'phone_number' => '081234567890',
+                'relationship' => 'spouse', 'family_type' => 'nuclear',
+            ],
+            'siblings' => [
+                [
+                    'name' => 'Rina', 'place_of_birth' => 'Jakarta', 'date_of_birth' => '2002-05-10',
+                    'education' => 'SMA', 'work' => 'Mahasiswa',
+                    'relationship' => 'sibling', 'family_type' => 'biological',
+                ],
+            ],
+            'children' => [
+                [
+                    'name' => 'Bima', 'place_of_birth' => 'Jakarta', 'date_of_birth' => '2020-05-10',
+                    'education' => 'TK', 'work' => 'Pelajar',
+                    'relationship' => 'child', 'family_type' => 'nuclear',
+                ],
+            ],
+        ],
+    ];
+
+    $this->actingAs($this->user)
+        ->from(route('biodata.family.create'))
+        ->post(route('biodata.family.store'), $payload)
+        ->assertSessionHasErrors([
+            'families.father.status' => 'Pilihan kondisi ayah tidak valid.',
+            'families.father.marital_status' => 'status pernikahan ayah wajib diisi.',
+            'families.mother.status' => 'kondisi ibu wajib diisi.',
+            'families.mother.marital_status' => 'status pernikahan ibu wajib diisi.',
+            'families.spouse.status' => 'kondisi pasangan wajib diisi.',
+            'families.spouse.marital_status' => 'status pernikahan pasangan wajib diisi.',
+            'families.siblings.0.status' => 'kondisi saudara kandung ke-1 wajib diisi.',
+            'families.siblings.0.marital_status' => 'status pernikahan saudara kandung ke-1 wajib diisi.',
+            'families.children.0.status' => 'kondisi anak ke-1 wajib diisi.',
+            'families.children.0.marital_status' => 'status pernikahan anak ke-1 wajib diisi.',
+        ]);
+});
+
+it('saves marital_status and condition for every family member including siblings and parents-in-law', function () {
+    $this->user->applicant->update(['marital_status' => 'married']);
+
+    $payload = [
+        'families' => [
+            'father' => [
+                'name' => 'Budi', 'status' => 'deceased', 'marital_status' => 'widowed',
+                'place_of_birth' => 'Jakarta', 'date_of_birth' => '1965-01-01',
+                'education' => 'SMA', 'work' => 'Pensiunan', 'phone_number' => '081234567890',
+                'relationship' => 'father', 'family_type' => 'biological',
+            ],
+            'mother' => [
+                'name' => 'Siti', 'status' => 'alive', 'marital_status' => 'widowed',
+                'place_of_birth' => 'Bandung', 'date_of_birth' => '1968-01-01',
+                'education' => 'SMA', 'work' => 'Ibu Rumah Tangga', 'phone_number' => '081234567891',
+                'relationship' => 'mother', 'family_type' => 'biological',
+            ],
+            'spouse' => [
+                'name' => 'Ani', 'status' => 'alive', 'marital_status' => 'married',
+                'place_of_birth' => 'Surabaya', 'date_of_birth' => '1995-01-01',
+                'education' => 'S1', 'work' => 'Karyawan', 'phone_number' => '081234567892',
+                'relationship' => 'spouse', 'family_type' => 'nuclear',
+            ],
+            'father_in_law' => [
+                'name' => 'Hendra', 'status' => 'alive', 'marital_status' => 'divorced',
+                'place_of_birth' => 'Solo', 'date_of_birth' => '1962-03-04',
+                'education' => 'S1', 'work' => 'Wiraswasta', 'phone_number' => '081234567893',
+                'relationship' => 'father_in_law', 'family_type' => 'nuclear', 'gender' => 'l',
+            ],
+            'mother_in_law' => [
+                'name' => 'Dewi', 'status' => 'deceased', 'marital_status' => 'divorced',
+                'place_of_birth' => 'Yogyakarta', 'date_of_birth' => '1964-06-07',
+                'education' => 'SMA', 'work' => 'Ibu Rumah Tangga', 'phone_number' => '081234567894',
+                'relationship' => 'mother_in_law', 'family_type' => 'nuclear', 'gender' => 'p',
+            ],
+            'siblings' => [
+                [
+                    'name' => 'Rina', 'gender' => 'p', 'status' => 'alive', 'marital_status' => 'single',
+                    'place_of_birth' => 'Jakarta', 'date_of_birth' => '2002-05-10',
+                    'education' => 'SMA', 'work' => 'Mahasiswa', 'phone_number' => '081234567895',
+                    'relationship' => 'sibling', 'family_type' => 'biological',
+                ],
+                [
+                    'name' => 'Doni', 'gender' => 'l', 'status' => 'deceased', 'marital_status' => 'divorced',
+                    'place_of_birth' => 'Jakarta', 'date_of_birth' => '1992-08-12',
+                    'education' => 'S1', 'work' => 'Karyawan', 'phone_number' => '081234567896',
+                    'relationship' => 'sibling', 'family_type' => 'biological',
+                ],
+            ],
+            'children' => [
+                [
+                    'name' => 'Bima', 'gender' => 'l', 'status' => 'alive', 'marital_status' => 'single',
+                    'place_of_birth' => 'Jakarta', 'date_of_birth' => '2020-05-10',
+                    'education' => 'TK', 'work' => 'Pelajar', 'phone_number' => null,
+                    'relationship' => 'child', 'family_type' => 'nuclear',
+                ],
+            ],
+        ],
+    ];
+
+    $this->actingAs($this->user)
+        ->from(route('biodata.family.create'))
+        ->post(route('biodata.family.store'), $payload)
+        ->assertRedirect(route('biodata.education.create'));
+
+    $applicantId = $this->user->applicant->id;
+
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'father', 'status' => 'deceased', 'marital_status' => 'widowed',
+    ]);
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'mother', 'status' => 'alive', 'marital_status' => 'widowed',
+    ]);
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'spouse', 'status' => 'alive', 'marital_status' => 'married',
+    ]);
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'father_in_law', 'status' => 'alive', 'marital_status' => 'divorced',
+    ]);
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'mother_in_law', 'status' => 'deceased', 'marital_status' => 'divorced',
+    ]);
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'sibling', 'name' => 'RINA', 'status' => 'alive', 'marital_status' => 'single',
+    ]);
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'sibling', 'name' => 'DONI', 'status' => 'deceased', 'marital_status' => 'divorced',
+    ]);
+    $this->assertDatabaseHas('applicant_families', [
+        'applicant_id' => $applicantId, 'relationship' => 'child', 'name' => 'BIMA', 'status' => 'alive', 'marital_status' => 'single',
+    ]);
+});
+
+it('rejects single marital_status for parents and parents-in-law while allowing it for others', function () {
+    $this->user->applicant->update(['marital_status' => 'married']);
+
+    $payload = [
+        'families' => [
+            'father' => [
+                'name' => 'Budi', 'status' => 'alive', 'marital_status' => 'single',
+                'place_of_birth' => 'Jakarta', 'date_of_birth' => '1965-01-01',
+                'education' => 'SMA', 'relationship' => 'father', 'family_type' => 'biological',
+            ],
+            'mother' => [
+                'name' => 'Siti', 'status' => 'alive', 'marital_status' => 'single',
+                'place_of_birth' => 'Bandung', 'date_of_birth' => '1968-01-01',
+                'education' => 'SMA', 'relationship' => 'mother', 'family_type' => 'biological',
+            ],
+            'spouse' => [
+                'name' => 'Ani', 'status' => 'alive', 'marital_status' => 'single',
+                'place_of_birth' => 'Surabaya', 'date_of_birth' => '1995-01-01',
+                'education' => 'S1', 'work' => 'Karyawan', 'phone_number' => '081234567892',
+                'relationship' => 'spouse', 'family_type' => 'nuclear',
+            ],
+            'father_in_law' => [
+                'marital_status' => 'single',
+            ],
+            'mother_in_law' => [
+                'marital_status' => 'single',
+            ],
+            'siblings' => [
+                [
+                    'name' => 'Rina', 'status' => 'alive', 'marital_status' => 'single',
+                    'place_of_birth' => 'Jakarta', 'date_of_birth' => '2002-05-10',
+                    'education' => 'SMA', 'work' => 'Mahasiswa',
+                    'relationship' => 'sibling', 'family_type' => 'biological',
+                ],
+            ],
+            'children' => [
+                [
+                    'name' => 'Bima', 'status' => 'alive', 'marital_status' => 'single',
+                    'place_of_birth' => 'Jakarta', 'date_of_birth' => '2020-05-10',
+                    'education' => 'TK', 'work' => 'Pelajar',
+                    'relationship' => 'child', 'family_type' => 'nuclear',
+                ],
+            ],
+        ],
+    ];
+
+    $this->actingAs($this->user)
+        ->from(route('biodata.family.create'))
+        ->post(route('biodata.family.store'), $payload)
+        ->assertSessionHasErrors([
+            'families.father.marital_status' => 'Pilihan status pernikahan ayah tidak valid.',
+            'families.mother.marital_status' => 'Pilihan status pernikahan ibu tidak valid.',
+            'families.father_in_law.marital_status' => 'Pilihan status pernikahan ayah mertua tidak valid.',
+            'families.mother_in_law.marital_status' => 'Pilihan status pernikahan ibu mertua tidak valid.',
+        ])
+        ->assertSessionDoesntHaveErrors([
+            'families.spouse.marital_status',
+            'families.siblings.0.marital_status',
+            'families.children.0.marital_status',
         ]);
 });

@@ -7,9 +7,7 @@
     <title>@yield('title', 'Selamat Datang') - Sosro Career</title>
     <link rel="icon" href="{{ asset('assets/images/logo sosro.webp') }}">
 
-    <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 
     @include('guest.layouts.components.style')
 </head>
@@ -26,11 +24,6 @@
 
     <x-notification required-warning-title="Perlu Masuk Akun"
         required-warning-message="Silakan masuk (login) terlebih dahulu untuk dapat melamar lowongan pekerjaan." />
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            lucide.createIcons();
-        });
-    </script>
 </body>
 
 </html>

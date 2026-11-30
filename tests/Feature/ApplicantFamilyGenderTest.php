@@ -26,6 +26,7 @@ it('saves gender for siblings and children when saving family data', function ()
             'father' => [
                 'name' => 'Budi Santoso',
                 'status' => 'alive',
+                'marital_status' => 'married',
                 'place_of_birth' => 'Jakarta',
                 'date_of_birth' => '1960-01-01',
                 'education' => 'SMA',
@@ -37,6 +38,7 @@ it('saves gender for siblings and children when saving family data', function ()
             'mother' => [
                 'name' => 'Siti Aminah',
                 'status' => 'alive',
+                'marital_status' => 'married',
                 'place_of_birth' => 'Bandung',
                 'date_of_birth' => '1965-02-02',
                 'education' => 'SMA',
@@ -50,6 +52,7 @@ it('saves gender for siblings and children when saving family data', function ()
                     'name' => 'Adik Laki',
                     'gender' => 'l',
                     'status' => 'alive',
+                    'marital_status' => 'single',
                     'place_of_birth' => 'Jakarta',
                     'date_of_birth' => '2000-05-05',
                     'education' => 'S1',
@@ -62,6 +65,7 @@ it('saves gender for siblings and children when saving family data', function ()
                     'name' => 'Adik Perempuan',
                     'gender' => 'p',
                     'status' => 'alive',
+                    'marital_status' => 'married',
                     'place_of_birth' => 'Jakarta',
                     'date_of_birth' => '2003-08-08',
                     'education' => 'SMA',

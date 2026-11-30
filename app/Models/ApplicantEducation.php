@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable('applicant_id', 'edutype_id', 'school_id', 'faculty_id', 'major_id', 'institution_name', 'faculty', 'state', 'degree_level', 'major', 'gpa', 'entry_year', 'graduation_year')]
+#[Fillable('applicant_id', 'edutype_id', 'school_id', 'faculty_id', 'major_id', 'institution_name', 'faculty', 'city', 'state', 'degree_level', 'major', 'gpa', 'entry_year', 'graduation_year')]
 class ApplicantEducation extends Model
 {
     /** @use HasFactory<ApplicantEducationFactory> */

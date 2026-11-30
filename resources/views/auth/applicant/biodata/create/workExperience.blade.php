@@ -8,62 +8,7 @@
             <span class="text-xs font-medium text-gray-400">Langkah 4 dari 4</span>
         </div>
 
-        <div class="mb-10">
-            <ol class="flex items-center w-full text-xs font-semibold">
-                <li>
-                    <a href="{{ route('biodata.edit', auth()->user()->applicant->id) }}" title="Kembali ke Data Personal"
-                        class="flex items-center transition-colors text-[#B11116] cursor-pointer group focus:outline-none">
-                        <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </span>
-                        <span class="hidden sm:inline font-bold">Data Personal</span>
-                    </a>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-[#B11116]"></li>
-
-                <li>
-                    <a href="{{ route('biodata.family.create') }}" title="Kembali ke Data Keluarga"
-                        class="flex items-center transition-colors text-[#B11116] cursor-pointer group focus:outline-none">
-                        <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </span>
-                        <span class="hidden sm:inline font-bold">Keluarga</span>
-                    </a>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-[#B11116]"></li>
-
-                <li>
-                    <a href="{{ route('biodata.education.create') }}" title="Kembali ke Data Pendidikan"
-                        class="flex items-center transition-colors text-[#B11116] cursor-pointer group focus:outline-none">
-                        <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </span>
-                        <span class="hidden sm:inline font-bold">Pendidikan</span>
-                    </a>
-                </li>
-
-                <li class="flex-1 border-t-2 mx-2 sm:mx-4 transition-colors duration-300 border-[#B11116]"></li>
-
-                <li class="flex items-center transition-colors text-[#B11116] font-bold">
-                    <span
-                        class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold border-[#B11116] bg-[#B11116] text-white">
-                        <span>4</span>
-                    </span>
-                    <span class="hidden sm:inline">Pengalaman</span>
-                </li>
-            </ol>
-        </div>
+        <x-biodata-stepper :current="4" />
 
         <form action="{{ route('biodata.workExperience.store') }}" method="POST" id="experienceForm" novalidate>
             @csrf

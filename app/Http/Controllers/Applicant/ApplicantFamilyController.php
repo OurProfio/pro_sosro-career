@@ -70,6 +70,10 @@ class ApplicantFamilyController extends Controller
                 ? $resolvedRelId
                 : null;
 
+            $row['phone_number'] = (string) ($row['phone_number'] ?? '');
+            $row['status'] = ! empty($row['status']) ? $row['status'] : 'alive';
+            $row['marital_status'] = ! empty($row['marital_status']) ? $row['marital_status'] : null;
+
             return $row;
         };
 
