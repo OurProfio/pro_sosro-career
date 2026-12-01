@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Models\Division;
 use App\Models\Job;
+use App\Rules\Turnstile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -161,6 +162,7 @@ class GuestController extends Controller
             'email' => 'required|email|max:150',
             'region' => ['required', 'string', 'max:120', Rule::in(ContactMessage::REGIONS)],
             'message' => 'required|string|max:2000',
+            'cf-turnstile-response' => [new Turnstile],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
