@@ -766,14 +766,6 @@
                                 class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
 
                             <div class="relative z-10">
-                                <div class="flex items-center justify-between mb-3">
-                                    <span
-                                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
-                                        Detail Program
-                                    </span>
-                                    <span class="text-xs font-bold text-white/70">01 / 03</span>
-                                </div>
-
                                 <h3 style="font-weight: 800;"
                                     class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
                                     MANAGEMENT TRAINEE
@@ -794,7 +786,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Mentoring langsung dari Direksi Rekso</span>
+                                        <span>Pelatihan terstruktur &amp; penugasan lintas unit pabrik maupun cabang</span>
                                     </li>
                                     <li class="flex items-start gap-3">
                                         <span
@@ -805,7 +797,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
+                                        <span>Mentoring langsung dari pemimpin berpengalaman di industri FMCG</span>
                                     </li>
                                     <li class="flex items-start gap-3">
                                         <span
@@ -816,7 +808,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Jalur promosi kepemimpinan dipercepat</span>
+                                        <span>Jalur percepatan karier menuju posisi kepemimpinan masa depan</span>
                                     </li>
                                 </ul>
                             </div>
@@ -848,7 +840,7 @@
                                     class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
                                 </div>
                                 <p class="text-slate-700 text-xs sm:text-sm font-medium leading-snug line-clamp-2">
-                                    Pengalaman kerja nyata dan pembimbingan langsung bagi mahasiswa &amp; SMK.
+                                    Pengalaman kerja nyata bagi mahasiswa, Guru Magang &amp; SMK, hingga Pemagangan Sales.
                                 </p>
 
                                 <div
@@ -876,14 +868,6 @@
                                 class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
 
                             <div class="relative z-10">
-                                <div class="flex items-center justify-between mb-3">
-                                    <span
-                                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
-                                        Detail Program
-                                    </span>
-                                    <span class="text-xs font-bold text-white/70">02 / 03</span>
-                                </div>
-
                                 <h3 style="font-weight: 800;"
                                     class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
                                     MAGANG
@@ -904,7 +888,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Mentoring langsung dari Direksi Rekso</span>
+                                        <span>Mencakup Internship mahasiswa, Guru Magang &amp; PKL SMK, hingga Pemagangan Sales</span>
                                     </li>
                                     <li class="flex items-start gap-3">
                                         <span
@@ -915,7 +899,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
+                                        <span>Terlibat langsung pada proyek nyata lintas departemen &amp; operasional lapangan</span>
                                     </li>
                                     <li class="flex items-start gap-3">
                                         <span
@@ -926,7 +910,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Jalur promosi kepemimpinan dipercepat</span>
+                                        <span>Pendampingan mentor profesional &amp; evaluasi berkala untuk kesiapan kerja</span>
                                     </li>
                                 </ul>
                             </div>
@@ -986,13 +970,6 @@
                                 class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
 
                             <div class="relative z-10">
-                                <div class="flex items-center justify-between mb-3">
-                                    <span
-                                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
-                                        Detail Program
-                                    </span>
-                                    <span class="text-xs font-bold text-white/70">03 / 03</span>
-                                </div>
 
                                 <h3 style="font-weight: 800;"
                                     class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
@@ -1014,7 +991,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Mentoring langsung dari Direksi Rekso</span>
+                                        <span>Jalur Pro-Hire lintas fungsi: Manufaktur, Supply Chain, Sales, IT &amp; Korporat</span>
                                     </li>
                                     <li class="flex items-start gap-3">
                                         <span
@@ -1025,7 +1002,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
+                                        <span>Jenjang karier terstruktur Entry, Mid, hingga Senior Level dengan pelatihan internal</span>
                                     </li>
                                     <li class="flex items-start gap-3">
                                         <span
@@ -1036,7 +1013,7 @@
                                                     d="M5 13l4 4L19 7" />
                                             </svg>
                                         </span>
-                                        <span>Jalur promosi kepemimpinan dipercepat</span>
+                                        <span>Lingkungan kerja kolaboratif berlandaskan filosofi Niat Baik Hasil Baik</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1097,8 +1074,6 @@
 
             <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                 class="absolute -left-6 sm:-left-8 top-56 sm:top-64 md:top-72 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-35 transform -rotate-6 z-10">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                class="absolute -right-8 sm:-right-10 bottom-6 sm:bottom-10 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-30 transform -scale-x-100 -rotate-12 z-10">
 
             <div class="relative z-10 max-w-7xl mx-auto px-6">
                 <div class="text-center mb-16 sm:mb-20">
@@ -1134,11 +1109,13 @@
                                 class="w-full h-full object-contain">
                         </div>
                         <h3 style="font-weight: 800;"
-                            class="font-display-title text-[#9e1b24] uppercase tracking-[-0.03em] flex flex-col items-center mt-2 mb-4">
+                            class="font-display-title text-[#9e1b24] uppercase tracking-[-0.03em] flex flex-col items-center gap-0.5 mt-3 mb-4">
                             <span
-                                class="text-[1.45rem] sm:text-[1.6rem] font-extrabold leading-tight">ACCOUNTABILITY</span>
-                            <span class="text-[3.85rem] sm:text-[4.35rem] font-extrabold leading-[0.88] my-1">CARE</span>
-                            <span class="text-[1.45rem] sm:text-[1.6rem] font-extrabold leading-tight">CREDIBILITY</span>
+                                class="text-[1.55rem] sm:text-[1.7rem] font-extrabold leading-[1.06]">ACCOUNTABILITY</span>
+                            <span
+                                class="text-[1.85rem] sm:text-[2.05rem] font-extrabold leading-[1.04]">CREDIBILITY</span>
+                            <span
+                                class="text-[2.35rem] sm:text-[2.65rem] font-extrabold leading-[1.02]">CARE</span>
                         </h3>
                         <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium mt-auto">
                             Kepedulian terhadap mutu produk, akuntabilitas tugas, serta kredibilitas tinggi di mata

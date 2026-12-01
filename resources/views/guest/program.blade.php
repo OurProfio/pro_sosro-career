@@ -185,14 +185,6 @@
     <section id="niat-baik-hasil-baik" class="relative w-full bg-white pt-16 pb-10 sm:pt-20 sm:pb-12 overflow-hidden">
         <div class="max-w-5xl mx-auto px-6 md:px-10">
             <div class="flex flex-col md:flex-row md:items-stretch gap-8 md:gap-10">
-
-                <div class="md:w-44 lg:w-48 shrink-0 flex flex-col justify-start pt-1">
-                    <h2 data-i18n-key="niat_baik_title" style="font-weight: 800;"
-                        class="font-display-title text-2xl sm:text-3xl md:text-[2.1rem] font-extrabold text-slate-950 uppercase leading-[1.08] tracking-tight">
-                        NIAT<br>BAIK<br>HASIL<br>BAIK.
-                    </h2>
-                </div>
-
                 <div class="flex-1 grid grid-cols-2 sm:flex sm:flex-row gap-3 md:gap-4 h-auto sm:h-[290px] md:h-[320px]"
                     id="programAccordionGrid">
                     @foreach ($programItems as $idx => $item)
@@ -257,6 +249,65 @@
                             {{ $item['prefix'] }}<strong class="font-semibold text-slate-900">{{ $item['highlight'] }}</strong>{{ $item['suffix'] }}
                         </p>
                     </div>
+
+                    @if ($idx === 0)
+                        <div id="mtStatsCounterStrip" class="max-w-4xl mx-auto mt-8 sm:mt-10">
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+                                <div
+                                    class="md:col-span-6 relative rounded-2xl bg-gradient-to-br from-[#B11116] to-[#8f0d12] text-white p-5 sm:p-6 shadow-lg shadow-red-950/15 overflow-hidden flex flex-col justify-between">
+                                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                        class="absolute -right-5 -bottom-5 w-28 object-contain opacity-15 pointer-events-none select-none -rotate-12">
+                                    <p class="relative z-10 text-xs sm:text-sm font-semibold text-white/85">
+                                        Total Lulusan Management Trainee
+                                    </p>
+                                    <div class="relative z-10 mt-2 flex items-baseline gap-1">
+                                        <span data-mt-counter data-target="350" data-suffix="+"
+                                            class="font-display-title text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums leading-none transition-transform duration-300">
+                                            000
+                                        </span>
+                                        <span class="text-xs sm:text-sm font-semibold text-white/80 ml-1">
+                                            Alumni MT
+                                        </span>
+                                    </div>
+                                    <p class="relative z-10 mt-2.5 text-xs text-white/80 leading-relaxed">
+                                        Talenta muda yang telah lulus dan berkarya di berbagai unit PT Sinar Sosro Gunung Slamat.
+                                    </p>
+                                </div>
+
+                                <div
+                                    class="md:col-span-3 rounded-2xl bg-[#faf7f7] border border-red-200/70 p-5 flex flex-col justify-between">
+                                    <p class="text-xs font-semibold text-slate-600">
+                                        Angkatan MT
+                                    </p>
+                                    <div class="mt-2">
+                                        <span data-mt-counter data-target="25" data-suffix="+"
+                                            class="font-display-title text-3xl sm:text-4xl font-extrabold text-[#B11116] tracking-tight tabular-nums leading-none inline-block transition-transform duration-300">
+                                            00
+                                        </span>
+                                    </div>
+                                    <p class="mt-2 text-xs text-slate-500 leading-snug">
+                                        Batch percepatan kepemimpinan
+                                    </p>
+                                </div>
+
+                                <div
+                                    class="md:col-span-3 rounded-2xl bg-[#faf7f7] border border-red-200/70 p-5 flex flex-col justify-between">
+                                    <p class="text-xs font-semibold text-slate-600">
+                                        Unit Penempatan
+                                    </p>
+                                    <div class="mt-2">
+                                        <span data-mt-counter data-target="14" data-suffix="+"
+                                            class="font-display-title text-3xl sm:text-4xl font-extrabold text-[#B11116] tracking-tight tabular-nums leading-none inline-block transition-transform duration-300">
+                                            00
+                                        </span>
+                                    </div>
+                                    <p class="mt-2 text-xs text-slate-500 leading-snug">
+                                        Pabrik, cabang &amp; kantor pusat
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 max-w-4xl mx-auto mt-9 sm:mt-11">
                         @foreach ($item['gallery'] as $photo)
@@ -395,6 +446,91 @@
                 switchPanels(detailPanels);
                 switchPanels(testiPanels);
                 activeIdx = targetIdx;
+
+                if (targetIdx === 0) {
+                    runMtCounterScramble();
+                }
+            }
+
+            const mtCounterStrip = document.getElementById('mtStatsCounterStrip');
+            const mtCounterEls = mtCounterStrip ? Array.from(mtCounterStrip.querySelectorAll('[data-mt-counter]')) : [];
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let mtRafIds = [];
+
+            function runMtCounterScramble() {
+                if (!mtCounterEls.length) return;
+
+                mtRafIds.forEach((id) => cancelAnimationFrame(id));
+                mtRafIds = [];
+
+                mtCounterEls.forEach((el) => {
+                    const target = parseInt(el.dataset.target || '0', 10);
+                    const suffix = el.dataset.suffix || '';
+                    const targetStr = String(target);
+                    const digits = targetStr.length;
+
+                    if (reducedMotion) {
+                        el.textContent = targetStr + suffix;
+                        return;
+                    }
+
+                    const totalDuration = 3000;
+                    const scramblePhase = 2400;
+                    const startTime = performance.now();
+                    let lastTick = 0;
+
+                    function frame(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(1, elapsed / totalDuration);
+
+                        if (elapsed < scramblePhase) {
+                            const interval = 35 + Math.pow(elapsed / scramblePhase, 2) * 110;
+                            if (now - lastTick >= interval) {
+                                lastTick = now;
+                                const lockedCount = elapsed > 1650
+                                    ? Math.floor(((elapsed - 1650) / (scramblePhase - 1650)) * digits)
+                                    : 0;
+                                let display = '';
+                                for (let i = 0; i < digits; i++) {
+                                    if (i < lockedCount) {
+                                        display += targetStr[i];
+                                    } else {
+                                        display += Math.floor(Math.random() * 10);
+                                    }
+                                }
+                                el.textContent = display;
+                            }
+                            mtRafIds.push(requestAnimationFrame(frame));
+                        } else if (progress < 1) {
+                            el.textContent = targetStr + suffix;
+                            el.classList.add('scale-105');
+                            mtRafIds.push(requestAnimationFrame(frame));
+                        } else {
+                            el.textContent = targetStr + suffix;
+                            el.classList.remove('scale-105');
+                        }
+                    }
+
+                    mtRafIds.push(requestAnimationFrame(frame));
+                });
+            }
+
+            if (mtCounterStrip) {
+                if ('IntersectionObserver' in window) {
+                    let mtAnimatedOnce = false;
+                    const mtObserver = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting && !mtAnimatedOnce) {
+                                mtAnimatedOnce = true;
+                                runMtCounterScramble();
+                                mtObserver.unobserve(mtCounterStrip);
+                            }
+                        });
+                    }, { threshold: 0.35 });
+                    mtObserver.observe(mtCounterStrip);
+                } else {
+                    runMtCounterScramble();
+                }
             }
 
             cards.forEach((card) => {

@@ -117,6 +117,19 @@
                         class="text-white/95 text-sm sm:text-base md:text-lg mt-4 md:mt-5 max-w-2xl font-normal leading-relaxed drop-shadow-sm">
                         Berlandaskan ambisi sebagai The Good Beverage Company, Sinar Sosro Gunung Slamat membuka peluang untuk tumbuh dan berkembang bersama para ahlinya.
                     </p>
+
+                    <div class="mt-6 md:mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
+                        <a href="https://sinarsosrogunungslamat.id" target="_blank" rel="noopener noreferrer"
+                            aria-label="Jelajahi produk dan profil perusahaan di situs resmi sinarsosrogunungslamat.id (buka di tab baru)"
+                            class="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-full bg-white hover:bg-red-50 text-[#B11116] text-sm sm:text-[15px] font-bold shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#B11116] w-fit">
+                            <span>Jelajahi Produk &amp; Profil Resmi</span>
+                            <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <div class="md:col-span-6 lg:col-span-5 flex justify-center md:justify-end">
@@ -144,7 +157,63 @@
     </section>
 
     <section id="jenjang-karier" class="relative w-full bg-white py-16 sm:py-20 md:py-24 overflow-hidden">
-        <div class="max-w-5xl mx-auto px-6 md:px-10">
+        <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div class="absolute inset-0 opacity-55"
+                style="background-image: radial-gradient(rgba(177, 17, 22, 0.13) 1.5px, transparent 1.5px); background-size: 24px 24px; mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 18%, transparent 82%); -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 18%, transparent 82%);">
+            </div>
+
+            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                class="absolute -right-14 top-6 w-48 sm:w-64 object-contain opacity-[0.055] -scale-x-100 rotate-12">
+            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                class="absolute -left-16 bottom-6 w-48 sm:w-64 object-contain opacity-[0.05] -rotate-12">
+
+            <svg class="hidden md:block absolute top-12 left-1/2 -translate-x-1/2 w-[960px] max-w-none h-72 opacity-35"
+                viewBox="0 0 960 280" fill="none">
+                <path d="M80 245 C 290 220, 520 140, 860 32" stroke="#B11116" stroke-width="1.6"
+                    stroke-dasharray="6 8" stroke-linecap="round" />
+                <path d="M120 262 C 340 240, 560 165, 880 62" stroke="#f59e0b" stroke-width="1.1"
+                    stroke-dasharray="4 10" stroke-linecap="round" opacity="0.65" />
+                <circle cx="290" cy="195" r="4" fill="#B11116" />
+                <circle cx="575" cy="116" r="4" fill="#f59e0b" />
+                <circle cx="860" cy="32" r="4.5" fill="#B11116" />
+            </svg>
+
+            <svg class="hidden sm:block absolute top-14 right-[16%] w-5 h-5 text-amber-500/55 animate-pulse"
+                viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+            </svg>
+            <svg class="hidden sm:block absolute top-32 left-[30%] w-4 h-4 text-[#B11116]/35 animate-pulse"
+                viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+            </svg>
+            <svg class="hidden lg:block absolute bottom-20 right-[6%] w-4 h-4 text-[#B11116]/35 animate-pulse"
+                viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+            </svg>
+
+            <svg class="hidden lg:block absolute top-28 left-[3.5%] w-11 h-11 text-[#B11116]/16 -rotate-12"
+                viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M32 6 C50 16 56 38 38 58 C18 48 12 26 32 6 Z" />
+                <path d="M32 14 L37 52" stroke-linecap="round" />
+            </svg>
+            <svg class="hidden lg:block absolute top-1/2 right-[3%] w-11 h-11 text-[#B11116]/16 rotate-18"
+                viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M32 6 C50 16 56 38 38 58 C18 48 12 26 32 6 Z" />
+                <path d="M32 14 L37 52" stroke-linecap="round" />
+            </svg>
+
+            <span class="hidden sm:block absolute top-24 right-[8%] w-9 h-9 rounded-full border-2 border-[#B11116]/15"></span>
+            <span class="hidden sm:block absolute top-32 right-[10.5%] w-2.5 h-2.5 rounded-full bg-amber-400/60"></span>
+            <span class="hidden lg:block absolute top-1/2 left-[3%] w-8 h-8 rounded-full border-2 border-amber-400/35"></span>
+            <span class="hidden lg:block absolute bottom-28 left-[5%] w-3.5 h-3.5 rounded-sm border border-[#B11116]/25 rotate-45"></span>
+            <span class="hidden lg:block absolute top-16 left-[42%] w-3.5 h-3.5 rounded-sm border border-amber-500/35 rotate-45"></span>
+            <svg class="hidden lg:block absolute bottom-16 right-[14%] w-4 h-4 text-[#B11116]/25"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 md:px-10">
 
             <div class="relative pt-2 sm:pt-4">
                 <div class="mb-12 sm:mb-0 sm:absolute sm:top-4 sm:left-0 z-30">
@@ -679,15 +748,15 @@
 
                 if (!section || !stage || !wrapper) return;
 
-                const pathSteps = [4, 5, 6, 7]
+                const pathSteps = [1, 2, 3, 4, 5, 6, 7]
                     .map((n) => stage.querySelector(`[data-jenjang-step="${n}"]`))
                     .filter(Boolean);
                 if (pathSteps.length < 2) return;
 
                 const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 let currentProgress = 0;
-                let targetProgress = 0;
-                let rafRunning = false;
+                let hasStarted = false;
+                let rafId = null;
 
                 function getPoint(stepEl) {
                     const sRect = stage.getBoundingClientRect();
@@ -754,52 +823,51 @@
                     }
                 }
 
-                function computeScrollProgress() {
-                    const rect = section.getBoundingClientRect();
-                    const vh = window.innerHeight || document.documentElement.clientHeight;
-                    const startY = vh * 0.78;
-                    const endY = vh * 0.14;
-                    const raw = (startY - rect.top) / (startY - endY);
-                    return Math.max(0, Math.min(1, raw));
-                }
+                function startClimbFromZero() {
+                    if (hasStarted) return;
+                    hasStarted = true;
 
-                function animateLoop() {
-                    const diff = targetProgress - currentProgress;
-                    if (Math.abs(diff) < 0.0012 || reducedMotion) {
-                        currentProgress = targetProgress;
-                        placeAtProgress(currentProgress);
-                        rafRunning = false;
+                    if (reducedMotion) {
+                        currentProgress = 1;
+                        placeAtProgress(1);
                         return;
                     }
-                    currentProgress += diff * 0.11;
-                    placeAtProgress(currentProgress);
-                    requestAnimationFrame(animateLoop);
-                }
 
-                function syncFromScroll() {
-                    const nextProgress = computeScrollProgress();
-                    if (nextProgress > targetProgress) {
-                        targetProgress = nextProgress;
-                        if (!rafRunning) {
-                            rafRunning = true;
-                            requestAnimationFrame(animateLoop);
+                    const duration = 4200;
+                    const startTime = performance.now();
+
+                    function tick(now) {
+                        const elapsed = now - startTime;
+                        const t = Math.max(0, Math.min(1, elapsed / duration));
+                        currentProgress = t;
+                        placeAtProgress(currentProgress);
+                        if (t < 1) {
+                            rafId = requestAnimationFrame(tick);
                         }
                     }
+
+                    rafId = requestAnimationFrame(tick);
                 }
 
-                window.addEventListener('scroll', syncFromScroll, { passive: true });
+                placeAtProgress(0);
+
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                startClimbFromZero();
+                                observer.unobserve(section);
+                            }
+                        });
+                    }, { threshold: 0.35 });
+                    observer.observe(section);
+                } else {
+                    startClimbFromZero();
+                }
+
                 window.addEventListener('resize', () => {
-                    const nextProgress = computeScrollProgress();
-                    if (nextProgress > targetProgress) {
-                        targetProgress = nextProgress;
-                        currentProgress = targetProgress;
-                    }
                     placeAtProgress(currentProgress);
                 }, { passive: true });
-
-                targetProgress = computeScrollProgress();
-                currentProgress = targetProgress;
-                placeAtProgress(currentProgress);
             })();
         });
     </script>
