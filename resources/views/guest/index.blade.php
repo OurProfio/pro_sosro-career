@@ -57,14 +57,14 @@
             -webkit-transform-style: preserve-3d;
             transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
             border-radius: 30px;
-            box-shadow: 0 0 35px rgba(0, 0, 0, 0.55), 0 12px 28px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(177, 17, 22, 0.10);
         }
 
         .program-flip-card:hover .program-flip-inner,
         .program-flip-card.is-flipped .program-flip-inner {
             transform: rotateY(180deg);
             -webkit-transform: rotateY(180deg);
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.7), 0 16px 36px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18), 0 8px 20px rgba(177, 17, 22, 0.16);
         }
 
         /* Shadow Tebal di Segala Sisi untuk Card Nilai Perusahaan */
@@ -78,6 +78,53 @@
             transform: translateY(-6px);
             box-shadow: 0 0 45px rgba(0, 0, 0, 0.6), 0 16px 32px rgba(60, 4, 8, 0.5);
             filter: drop-shadow(0 0 22px rgba(0, 0, 0, 0.45));
+        }
+
+        .portal-coverflow-card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease, filter 460ms ease, box-shadow 460ms ease;
+            will-change: transform, opacity, filter;
+        }
+
+        .portal-coverflow-card[data-pos="center"] {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            filter: blur(0px) saturate(1);
+            z-index: 30;
+        }
+
+        .portal-coverflow-card[data-pos="left"] {
+            transform: translate(calc(-50% - 47%), calc(-50% + 22px)) scale(0.8);
+            opacity: 0.42;
+            filter: blur(1.4px) saturate(0.75);
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .portal-coverflow-card[data-pos="right"] {
+            transform: translate(calc(-50% + 47%), calc(-50% + 22px)) scale(0.8);
+            opacity: 0.42;
+            filter: blur(1.4px) saturate(0.75);
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .portal-coverflow-card[data-pos="left"]:hover,
+        .portal-coverflow-card[data-pos="right"]:hover {
+            opacity: 0.72;
+            filter: blur(0.3px) saturate(0.95);
+        }
+
+        @media (max-width: 639px) {
+            .portal-coverflow-card[data-pos="left"] {
+                transform: translate(calc(-50% - 34%), calc(-50% + 18px)) scale(0.78);
+            }
+
+            .portal-coverflow-card[data-pos="right"] {
+                transform: translate(calc(-50% + 34%), calc(-50% + 18px)) scale(0.78);
+            }
         }
 
         .program-flip-front,
@@ -207,7 +254,7 @@
     </style>
 
     <section id="beranda"
-        class="relative z-20 w-full min-h-[560px] sm:min-h-[600px] md:min-h-[640px] lg:min-h-[680px] bg-[#B11116] overflow-visible flex flex-col justify-between pt-24 pb-8 md:pt-28 md:pb-10">
+        class="relative z-30 w-full min-h-[560px] sm:min-h-[600px] md:min-h-[640px] lg:min-h-[680px] bg-[#B11116] overflow-visible flex flex-col justify-between pt-24 pb-8 md:pt-28 md:pb-10">
 
         <div class="absolute inset-0 w-full h-full overflow-hidden" id="jumbotronSlider">
 
@@ -605,195 +652,451 @@
         </div>
     </section>
 
-    <section id="tentang" class="relative w-full overflow-hidden">
-        <div
-            class="relative bg-gradient-to-b from-white via-[#fffafa] to-white pt-16 pb-32 sm:pt-20 sm:pb-40 md:pt-24 md:pb-48 overflow-hidden border-t border-red-100/50">
-            <div
-                class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1.3px,transparent_1.3px)] [background-size:22px_22px] opacity-60 pointer-events-none select-none">
+    <section id="program-kami"
+        class="relative z-20 w-full bg-transparent pt-16 pb-10 sm:pt-20 sm:pb-12 md:pt-24 md:pb-14 overflow-visible select-none">
+
+        <div class="absolute inset-x-0 top-0 h-[72%] pointer-events-none select-none overflow-hidden bg-gradient-to-b from-white via-[#fffafa] to-transparent">
+            <div class="absolute inset-0 opacity-55"
+                style="background-image: radial-gradient(rgba(177, 17, 22, 0.14) 1.3px, transparent 1.3px); background-size: 24px 24px; mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 65%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 65%, transparent 100%);">
             </div>
 
-            <div
-                class="absolute -top-28 -left-28 w-[500px] h-[500px] rounded-full bg-radial from-red-100/65 via-rose-50/30 to-transparent blur-3xl pointer-events-none">
-            </div>
-            <div
-                class="absolute top-1/3 left-1/3 w-[420px] h-[420px] rounded-full bg-radial from-amber-50/70 via-red-50/20 to-transparent blur-3xl pointer-events-none">
-            </div>
-            <div
-                class="absolute -bottom-24 -right-24 w-[520px] h-[520px] rounded-full bg-radial from-red-100/55 via-amber-50/25 to-transparent blur-3xl pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-radial from-red-100/70 via-rose-50/35 to-transparent blur-3xl"></div>
+            <div class="absolute -top-20 -right-24 w-[440px] h-[440px] rounded-full bg-radial from-amber-100/60 via-red-50/30 to-transparent blur-3xl"></div>
+            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[520px] h-[240px] rounded-full bg-radial from-rose-100/45 via-amber-50/20 to-transparent blur-3xl"></div>
+
+            <svg class="absolute top-6 left-1/2 -translate-x-1/2 w-[920px] max-w-none h-44 opacity-[0.14] text-[#B11116]"
+                viewBox="0 0 920 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20,145 C180,30 340,25 460,88 C580,150 740,145 900,35" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8" stroke-linecap="round" />
+                <circle cx="140" cy="78" r="5" fill="currentColor" opacity="0.55" />
+                <circle cx="775" cy="96" r="4" fill="currentColor" opacity="0.55" />
+            </svg>
+
+            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                class="absolute -left-10 top-6 w-44 sm:w-56 md:w-64 object-contain opacity-[0.09] transform -rotate-12">
+            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                class="absolute -right-10 top-8 w-44 sm:w-56 md:w-64 object-contain opacity-[0.09] transform -scale-x-100 -rotate-12">
+
+            <svg class="absolute top-12 left-[10%] w-6 h-6 text-[#B11116]/25 animate-pulse" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+            </svg>
+            <svg class="absolute top-20 right-[12%] w-5 h-5 text-amber-500/40 animate-pulse"
+                style="animation-delay: 0.9s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+            </svg>
+            <svg class="absolute top-36 left-[22%] w-4 h-4 text-rose-400/45 animate-pulse"
+                style="animation-delay: 0.4s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+            </svg>
+            <svg class="absolute top-32 right-[24%] w-4 h-4 text-[#B11116]/25 animate-pulse"
+                style="animation-delay: 1.3s;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+            </svg>
+
+            <span class="absolute top-24 left-[17%] w-3.5 h-3.5 rounded-full border-2 border-[#B11116]/25"></span>
+            <span class="absolute top-14 left-[31%] w-2.5 h-2.5 rounded-full bg-amber-300/60"></span>
+            <span class="absolute top-28 right-[18%] w-4 h-4 rounded-full border-2 border-amber-400/45"></span>
+            <span class="absolute top-14 right-[30%] w-2.5 h-2.5 rounded-full bg-red-300/50"></span>
+            <span class="absolute top-44 left-[8%] w-5 h-5 rounded-lg border border-[#B11116]/20 rotate-12"></span>
+            <span class="absolute top-44 right-[9%] w-5 h-5 rounded-lg border border-amber-400/35 -rotate-12"></span>
+        </div>
+
+        <div class="relative z-20 max-w-6xl mx-auto px-6 pt-4 sm:pt-6">
+            <div class="text-center mb-12 sm:mb-14">
+                <h2 style="font-weight: 800;"
+                    class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-[#B11116] font-extrabold uppercase tracking-wider">
+                    PROGRAM KAMI
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl mx-auto">
+                    Pilih jalur pengembangan karier terbaik sesuai tahap perjalanan profesional Anda.
+                </p>
             </div>
 
-            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-                <span class="absolute top-12 left-[12%] w-4 h-4 rounded-full bg-amber-300/45"></span>
-                <span class="absolute top-24 left-[18%] w-2.5 h-2.5 rounded-full bg-red-300/40"></span>
-                <span class="absolute bottom-36 left-[10%] w-6 h-6 rounded-full bg-orange-200/50"></span>
-                <span class="absolute bottom-28 left-[26%] w-3.5 h-3.5 rounded-full bg-red-300/35"></span>
-                <span class="absolute top-16 left-[46%] w-3 h-3 rounded-full bg-amber-300/40"></span>
-                <span class="absolute bottom-40 left-[44%] w-5 h-5 rounded-full bg-amber-200/50"></span>
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9 items-stretch">
 
-            <div class="relative z-10 max-w-6xl mx-auto px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-6 flex flex-col justify-center text-left pr-0 lg:pr-4">
-                        <div class="relative py-2">
-                            <span
-                                class="text-[#B11116] text-5xl sm:text-6xl font-serif leading-none select-none block -mb-3 sm:-mb-4">“</span>
-                            <p
-                                class="text-slate-800 text-base sm:text-lg md:text-xl lg:text-[1.35rem] leading-relaxed font-normal pl-3 sm:pl-4">
-                                <span class="text-[#B11116] font-semibold">PT Sinar Sosro Gunung Slamat</span> yang
-                                diresmikan pada 2 Desember 2024 merupakan gabungan dari dua perusahaan. PT Sinar Sosro,
-                                pelopor teh siap minum dalam kemasan botol pertama di Indonesia & dunia, dengan PT Gunung
-                                Slamat, perusahaan tertua di Rekso Group yang berdiri sejak 1940.
-                            </p>
-                            <span
-                                class="text-[#B11116] text-5xl sm:text-6xl font-serif leading-none select-none block text-right mt-1">”</span>
-                        </div>
-                    </div>
+                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
+                    data-program="1">
+                    <div
+                        class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
 
-                    <div class="lg:col-span-6 flex flex-col items-center w-full" id="aboutPhotoSliderCard">
-                        <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[4/3] max-w-lg lg:max-w-none">
+                        <div
+                            class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
+                            <img src="{{ asset('assets/images/cukul/cukul-diskusi-peta.jpg') }}"
+                                alt="Management Trainee PT Sinar Sosro Gunung Slamat"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
+
                             <div
-                                class="absolute -bottom-3.5 -right-3.5 w-full h-full rounded-3xl bg-gradient-to-br from-[#B11116]/25 via-red-200/65 to-rose-200/75 -z-10 transform rotate-2">
+                                class="absolute inset-0 bg-gradient-to-t from-white via-white/90 via-25% to-transparent pointer-events-none z-10">
                             </div>
-                            <div
-                                class="absolute -top-3.5 -left-3.5 w-full h-full rounded-3xl border-2 border-[#B11116]/30 bg-red-50/35 -z-10 transform -rotate-1">
-                            </div>
 
-                            <div
-                                class="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl shadow-red-950/10 border-2 border-white group bg-slate-100">
-                                <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10"
-                                    data-photo-idx="0">
-                                    <img src="{{ asset('assets/images/cukul/cukul-kebun-sunrise.jpg') }}" alt="Perkebunan Teh Cukul"
-                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <div
-                                        class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
-                                        <svg class="w-3.5 h-3.5 text-[#B11116] shrink-0" viewBox="0 0 24 24"
-                                            fill="currentColor">
-                                            <path
-                                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
-                                        </svg>
-                                        <span>Perkebunan Teh Cukul</span>
-                                    </div>
+                            <div class="relative z-20 p-6 sm:p-7">
+                                <h3 style="font-weight: 800;"
+                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] uppercase tracking-tight mb-2">
+                                    MANAGEMENT TRAINEE
+                                </h3>
+                                <div
+                                    class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
                                 </div>
+                                <p class="text-slate-700 text-xs sm:text-sm font-medium leading-snug line-clamp-2">
+                                    Jalur percepatan kepemimpinan intensif untuk fresh graduate terbaik.
+                                </p>
 
-                                <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
-                                    data-photo-idx="1">
-                                    <img src="{{ asset('assets/images/cukul/cukul-pabrik-teh.jpg') }}"
-                                        alt="Pabrik dan Fasilitas Produksi Teh"
-                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <div
-                                        class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
-                                        <svg class="w-3.5 h-3.5 text-[#B11116] shrink-0" viewBox="0 0 24 24"
-                                            fill="currentColor">
-                                            <path
-                                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
+                                <div
+                                    class="mt-4 pt-3 border-t border-red-100 flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-slate-700">Lihat Manfaat &amp; Rotasi</span>
+                                    <span
+                                        class="inline-flex items-center gap-1 font-bold text-[#B11116] group-hover:text-[#8f090d] transition-colors">
+                                        Balik Kartu
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                         </svg>
-                                        <span>Pabrik Pengolahan Teh</span>
-                                    </div>
+                                    </span>
                                 </div>
-
-                                <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
-                                    data-photo-idx="2">
-                                    <img src="{{ asset('assets/images/cukul/cukul-drone-kebun.jpg') }}"
-                                        alt="Panorama Perkebunan Teh Sinar Sosro Gunung Slamat"
-                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <div
-                                        class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
-                                        <svg class="w-3.5 h-3.5 text-[#B11116] shrink-0" viewBox="0 0 24 24"
-                                            fill="currentColor">
-                                            <path
-                                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
-                                        </svg>
-                                        <span>Panorama Perkebunan Teh</span>
-                                    </div>
-                                </div>
-
-                                <div class="about-photo-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
-                                    data-photo-idx="3">
-                                    <img src="{{ asset('assets/images/cukul/cukul-briefing-pabrik.jpg') }}"
-                                        alt="Pusat Pelatihan dan Operasional"
-                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <div
-                                        class="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md shadow-md text-xs font-semibold text-slate-800 border border-white/70">
-                                        <svg class="w-3.5 h-3.5 text-[#B11116] shrink-0" viewBox="0 0 24 24"
-                                            fill="currentColor">
-                                            <path
-                                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5 2.5 2.5z" />
-                                        </svg>
-                                        <span>Pusat Pelatihan & Operasional</span>
-                                    </div>
-                                </div>
-
-                                <button type="button" id="aboutPhotoPrevBtn" aria-label="Foto Sebelumnya"
-                                    class="cursor-pointer z-20 absolute left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-black/40 hover:bg-black/65 text-white backdrop-blur-sm border border-white/20 transition active:scale-95 shadow-md">
-                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M15 19l-7-7 7-7" />
-                                    </svg>
-                                </button>
-                                <button type="button" id="aboutPhotoNextBtn" aria-label="Foto Berikutnya"
-                                    class="cursor-pointer z-20 absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-black/40 hover:bg-black/65 text-white backdrop-blur-sm border border-white/20 transition active:scale-95 shadow-md">
-                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </button>
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-center gap-2 mt-5 sm:mt-6" id="aboutPhotoDots">
-                            <button type="button"
-                                class="about-photo-dot w-7 h-2 rounded-full bg-[#B11116] transition-all duration-300 cursor-pointer shadow-xs"
-                                data-photo-target="0" aria-label="Foto 1"></button>
-                            <button type="button"
-                                class="about-photo-dot w-2 h-2 rounded-full bg-red-200 hover:bg-red-300 transition-all duration-300 cursor-pointer shadow-xs"
-                                data-photo-target="1" aria-label="Foto 2"></button>
-                            <button type="button"
-                                class="about-photo-dot w-2 h-2 rounded-full bg-red-200 hover:bg-red-300 transition-all duration-300 cursor-pointer shadow-xs"
-                                data-photo-target="2" aria-label="Foto 3"></button>
-                            <button type="button"
-                                class="about-photo-dot w-2 h-2 rounded-full bg-red-200 hover:bg-red-300 transition-all duration-300 cursor-pointer shadow-xs"
-                                data-photo-target="3" aria-label="Foto 4"></button>
+                        <div
+                            class="program-flip-back absolute inset-0 w-full h-full rounded-[30px] bg-[#B11116] p-7 sm:p-8 lg:p-9 flex flex-col justify-center overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] select-none">
+                            <div
+                                class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
+                            </div>
+                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
+
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
+                                        Detail Program
+                                    </span>
+                                    <span class="text-xs font-bold text-white/70">01 / 03</span>
+                                </div>
+
+                                <h3 style="font-weight: 800;"
+                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
+                                    MANAGEMENT TRAINEE
+                                </h3>
+
+                                <div
+                                    class="w-12 h-1 rounded-full bg-white/40 mb-6 group-hover:w-20 group-hover:bg-white transition-all duration-300">
+                                </div>
+
+                                <ul
+                                    class="space-y-4 sm:space-y-5 text-white/95 text-xs sm:text-sm lg:text-[15px] font-medium leading-relaxed">
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Mentoring langsung dari Direksi Rekso</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Jalur promosi kepemimpinan dipercepat</span>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
+                    data-program="2">
+                    <div
+                        class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
+
+                        <div
+                            class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
+                            <img src="{{ asset('assets/images/cukul/cukul-tim-jas-lab.jpg') }}"
+                                alt="Program Magang PT Sinar Sosro Gunung Slamat"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-white via-white/90 via-25% to-transparent pointer-events-none z-10">
+                            </div>
+
+                            <div class="relative z-20 p-6 sm:p-7">
+                                <h3 style="font-weight: 800;"
+                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] uppercase tracking-tight mb-2">
+                                    MAGANG
+                                </h3>
+                                <div
+                                    class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
+                                </div>
+                                <p class="text-slate-700 text-xs sm:text-sm font-medium leading-snug line-clamp-2">
+                                    Pengalaman kerja nyata dan pembimbingan langsung bagi mahasiswa &amp; SMK.
+                                </p>
+
+                                <div
+                                    class="mt-4 pt-3 border-t border-red-100 flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-slate-700">Lihat Manfaat &amp; Pembimbingan</span>
+                                    <span
+                                        class="inline-flex items-center gap-1 font-bold text-[#B11116] group-hover:text-[#8f090d] transition-colors">
+                                        Balik Kartu
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="program-flip-back absolute inset-0 w-full h-full rounded-[30px] bg-[#B11116] p-7 sm:p-8 lg:p-9 flex flex-col justify-center overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] select-none">
+                            <div
+                                class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
+                            </div>
+                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
+
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
+                                        Detail Program
+                                    </span>
+                                    <span class="text-xs font-bold text-white/70">02 / 03</span>
+                                </div>
+
+                                <h3 style="font-weight: 800;"
+                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
+                                    MAGANG
+                                </h3>
+
+                                <div
+                                    class="w-12 h-1 rounded-full bg-white/40 mb-6 group-hover:w-20 group-hover:bg-white transition-all duration-300">
+                                </div>
+
+                                <ul
+                                    class="space-y-4 sm:space-y-5 text-white/95 text-xs sm:text-sm lg:text-[15px] font-medium leading-relaxed">
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Mentoring langsung dari Direksi Rekso</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Jalur promosi kepemimpinan dipercepat</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
+                    data-program="3">
+                    <div
+                        class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
+
+                        <div
+                            class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
+                            <img src="{{ asset('assets/images/cukul/cukul-operasional-lapangan.jpg') }}"
+                                alt="Program Professional PT Sinar Sosro Gunung Slamat"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
+
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-white via-white/90 via-25% to-transparent pointer-events-none z-10">
+                            </div>
+
+                            <div class="relative z-20 p-6 sm:p-7">
+                                <h3 style="font-weight: 800;"
+                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] uppercase tracking-tight mb-2">
+                                    PROFESIONAL
+                                </h3>
+                                <div
+                                    class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
+                                </div>
+                                <p class="text-slate-700 text-xs sm:text-sm font-medium leading-snug line-clamp-2">
+                                    Kembangkan keahlian strategis bersama brand minuman kebanggaan Indonesia.
+                                </p>
+
+                                <div
+                                    class="mt-4 pt-3 border-t border-red-100 flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-slate-700">Lihat Manfaat &amp; Kolaborasi</span>
+                                    <span
+                                        class="inline-flex items-center gap-1 font-bold text-[#B11116] group-hover:text-[#8f090d] transition-colors">
+                                        Balik Kartu
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="program-flip-back absolute inset-0 w-full h-full rounded-[30px] bg-[#B11116] p-7 sm:p-8 lg:p-9 flex flex-col justify-center overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] select-none">
+                            <div
+                                class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
+                            </div>
+                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
+
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
+                                        Detail Program
+                                    </span>
+                                    <span class="text-xs font-bold text-white/70">03 / 03</span>
+                                </div>
+
+                                <h3 style="font-weight: 800;"
+                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
+                                    PROFESIONAL
+                                </h3>
+
+                                <div
+                                    class="w-12 h-1 rounded-full bg-white/40 mb-6 group-hover:w-20 group-hover:bg-white transition-all duration-300">
+                                </div>
+
+                                <ul
+                                    class="space-y-4 sm:space-y-5 text-white/95 text-xs sm:text-sm lg:text-[15px] font-medium leading-relaxed">
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Mentoring langsung dari Direksi Rekso</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span
+                                            class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="3">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>Jalur promosi kepemimpinan dipercepat</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
+    </section>
 
+    <section id="tentang" class="relative z-10 w-full -mt-48 sm:-mt-56 md:-mt-64 lg:-mt-72 overflow-hidden bg-transparent">
         <div id="nilaiPerusahaanSection"
-            class="relative z-10 w-full -mt-24 sm:-mt-32 md:-mt-40 lg:-mt-44 pt-28 pb-24 sm:pt-36 sm:pb-28 md:pt-44 md:pb-32 overflow-hidden bg-transparent">
+            class="relative z-10 w-full pt-56 sm:pt-64 md:pt-76 lg:pt-84 pb-0 overflow-hidden bg-transparent">
 
-            <div
-                class="absolute top-0 inset-x-0 w-full h-24 sm:h-32 md:h-40 lg:h-44 overflow-hidden leading-none pointer-events-none select-none z-10">
-                <svg class="relative block w-full h-full" viewBox="0 0 1440 220" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="nilaiRibbonGrad" x1="0%" y1="0%" x2="100%"
-                            y2="0%">
-                            <stop offset="0%" stop-color="#cd1b27" />
-                            <stop offset="18%" stop-color="#e93546" />
-                            <stop offset="35%" stop-color="#f34759" />
-                            <stop offset="55%" stop-color="#f04254" />
-                            <stop offset="78%" stop-color="#e52f40" />
-                            <stop offset="100%" stop-color="#cf1d29" />
-                        </linearGradient>
-                    </defs>
+            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+                <img src="{{ asset('assets/images/rekrutmen-wave-figma.png') }}" alt=""
+                    class="absolute top-0 -left-[1%] w-[102%] h-[103%] max-w-none object-fill -scale-y-100">
+                <div class="absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-white via-white/70 to-transparent"></div>
+            </div>
 
-                    <path d="M0,136 C190,32 420,22 700,102 C980,178 1260,168 1440,110 L1440,220 L0,220 Z" fill="#B11116">
-                    </path>
-
-                    <path
-                        d="M0,128 C190,26 420,16 700,95 C980,172 1260,160 1440,102 L1440,142 C1260,200 980,212 700,135 C420,56 190,66 0,168 Z"
-                        fill="url(#nilaiRibbonGrad)"></path>
+            <div class="absolute inset-x-0 top-52 sm:top-60 md:top-68 bottom-0 pointer-events-none select-none z-10 overflow-hidden">
+                <svg class="hidden md:block absolute top-6 left-1/2 -translate-x-1/2 w-[1160px] max-w-none h-44 opacity-30"
+                    viewBox="0 0 1160 180" fill="none" aria-hidden="true">
+                    <path d="M24 148 C 280 28, 880 28, 1136 148" stroke="#ffffff" stroke-width="1.5"
+                        stroke-dasharray="7 9" stroke-linecap="round" />
+                    <path d="M110 162 C 340 62, 820 62, 1050 162" stroke="#fde68a" stroke-width="1"
+                        stroke-dasharray="4 10" stroke-linecap="round" opacity="0.65" />
+                    <circle cx="155" cy="98" r="4" fill="#ffffff" />
+                    <circle cx="1005" cy="98" r="4" fill="#fde68a" />
+                    <circle cx="580" cy="40" r="3.5" fill="#ffffff" />
                 </svg>
-            </div>
 
-            <div
-                class="absolute inset-x-0 bottom-0 top-[95px] sm:top-[127px] md:top-[159px] lg:top-[175px] pointer-events-none select-none bg-[#B11116]">
+                <svg class="absolute top-10 left-[12%] sm:left-[18%] w-5 h-5 text-amber-200/80 animate-pulse"
+                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+                </svg>
+                <svg class="absolute top-12 right-[12%] sm:right-[18%] w-6 h-6 text-white/70 animate-pulse"
+                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+                </svg>
+                <svg class="hidden lg:block absolute bottom-12 left-[8%] w-4 h-4 text-white/60 animate-pulse"
+                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+                </svg>
+                <svg class="hidden lg:block absolute bottom-16 right-[9%] w-5 h-5 text-amber-200/70 animate-pulse"
+                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+                </svg>
+
+                <span class="hidden sm:block absolute top-24 left-[7%] w-10 h-10 rounded-full border-2 border-white/25"></span>
+                <span class="hidden sm:block absolute top-32 left-[10%] w-2.5 h-2.5 rounded-full bg-amber-300/80"></span>
+                <span class="hidden sm:block absolute top-20 right-[8%] w-8 h-8 rounded-full border-2 border-amber-200/35"></span>
+                <span class="hidden sm:block absolute top-36 right-[11%] w-3 h-3 rounded-full bg-white/45"></span>
+                <span class="hidden lg:block absolute top-1/2 left-[3%] w-4 h-4 rounded-md border border-white/25 rotate-45"></span>
+                <span class="hidden lg:block absolute top-1/2 right-[3%] w-4 h-4 rounded-md border border-amber-200/35 rotate-45"></span>
             </div>
 
             <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                class="absolute -left-6 sm:-left-8 top-28 sm:top-36 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-35 transform -rotate-6 z-10">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                class="absolute -left-8 sm:-left-10 bottom-6 sm:bottom-10 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-30 transform rotate-12 z-10">
+                class="absolute -left-6 sm:-left-8 top-56 sm:top-64 md:top-72 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-35 transform -rotate-6 z-10">
             <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                 class="absolute -right-8 sm:-right-10 bottom-6 sm:bottom-10 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-30 transform -scale-x-100 -rotate-12 z-10">
 
@@ -801,7 +1104,7 @@
                 <div class="text-center mb-16 sm:mb-20">
                     <h2
                         class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white font-bold uppercase tracking-wider drop-shadow-sm">
-                        Nilai Perusahaan
+                        FILOSOFI DAN NILAI PERUSAHAAN
                     </h2>
                 </div>
 
@@ -847,7 +1150,7 @@
                         class="nilai-card relative bg-white rounded-[30px] px-4 pt-14 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[28px] bg-white px-4 pt-3 pb-1 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-teruji.png') }}" alt="Tekad Rencana Ulet Jeli Iman"
+                            <img src="{{ asset('assets/images/nilai-teruji-baru.png') }}" alt="Tekad Rencana Ulet Jeli Iman"
                                 class="w-full h-full object-contain">
                         </div>
                         <h3 style="font-weight: 800;"
@@ -863,8 +1166,8 @@
                     <div
                         class="nilai-card relative bg-white rounded-[30px] px-4 pt-14 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
-                            class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[28px] bg-white px-3.5 pt-2.5 pb-1 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-3h.png') }}" alt="Humble Humility Humanity"
+                            class="absolute -top-10 left-1/2 -translate-x-1/2 w-36 sm:w-40 h-20 rounded-t-[28px] bg-white px-3 pt-2.5 pb-1 flex items-center justify-center">
+                            <img src="{{ asset('assets/images/nilai-3h-baru.png') }}" alt="Humble Humility Humanity"
                                 class="w-full h-full object-contain">
                         </div>
                         <h3 style="font-weight: 800;"
@@ -878,550 +1181,231 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section id="produk"
-        class="relative w-full bg-white py-2 sm:py-3 md:py-3.5 overflow-hidden border-b border-slate-100 select-none">
-        <div
-            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 bg-gradient-to-r from-white to-transparent">
-        </div>
-        <div
-            class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 bg-gradient-to-l from-white to-transparent">
-        </div>
+            @php
+                $berandaPortals = [
+                    [
+                        'key' => 'jobstreet',
+                        'name' => 'JobStreet',
+                        'url' => 'https://id.jobstreet.com/',
+                        'image' => asset('assets/images/portal-jobstreet.jpg') . '?v=2',
+                        'summary' => 'Lowongan posisi staf profesional, teknik pabrik, hingga Management Trainee.',
+                        'cta' => 'Buka profil JobStreet',
+                    ],
+                    [
+                        'key' => 'linkedin',
+                        'name' => 'LinkedIn',
+                        'url' => 'https://www.linkedin.com/company/pt-sinar-sosro-gunung-slamat/',
+                        'image' => asset('assets/images/portal-linkedin.jpg'),
+                        'summary' => 'Informasi karier korporat, aktivitas tim, dan pembaruan rekrutmen resmi.',
+                        'cta' => 'Buka halaman LinkedIn',
+                    ],
+                    [
+                        'key' => 'kitalulus',
+                        'name' => 'KitaLulus',
+                        'url' => 'https://www.kitalulus.com/',
+                        'image' => asset('assets/images/portal-kitalulus.jpg'),
+                        'summary' => 'Lowongan operasional pabrik, distribusi, dan penempatan cabang wilayah.',
+                        'cta' => 'Buka profil KitaLulus',
+                    ],
+                ];
+            @endphp
 
-        <div id="productMarqueeViewport"
-            class="w-full overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y py-3.5 sm:py-4">
-            <div id="productMarqueeTrack" class="flex w-max items-center will-change-transform">
-                @for ($loopSet = 0; $loopSet < 2; $loopSet++)
-                    <div class="flex items-center gap-10 sm:gap-14 md:gap-16 pr-10 sm:pr-14 md:pr-16 shrink-0"
-                        @if ($loopSet === 1) aria-hidden="true" @endif>
-                        <div
-                            class="flex items-center justify-center h-20 sm:h-24 md:h-28 w-auto shrink-0 transition-transform duration-300 hover:scale-105 sm:hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-teh-cap-botol.png') }}" alt="Teh Cap Botol"
-                                draggable="false"
-                                class="h-full w-auto max-w-[150px] sm:max-w-[180px] md:max-w-[200px] object-contain pointer-events-none select-none">
-                        </div>
+            <div id="perjalanan-karier" class="relative z-20 w-full pt-20 sm:pt-24 md:pt-28 pb-28 sm:pb-32 md:pb-36 select-none">
 
-                        <div
-                            class="flex items-center justify-center h-20 sm:h-24 md:h-28 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-teh-poci.png') }}" alt="Teh Cap Poci"
-                                draggable="false"
-                                class="h-full w-auto max-w-[170px] sm:max-w-[200px] md:max-w-[220px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-20 sm:h-24 md:h-28 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-tehbotol-sosro.jpg') }}" alt="Tehbotol Sosro"
-                                draggable="false"
-                                class="h-full w-auto max-w-[190px] sm:max-w-[220px] md:max-w-[250px] object-contain rounded-lg pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-22 sm:h-26 md:h-30 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-fruit-tea.png') }}" alt="Fruit Tea Sosro"
-                                draggable="false"
-                                class="h-full w-auto max-w-[160px] sm:max-w-[190px] md:max-w-[210px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-20 sm:h-24 md:h-28 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-s-tee.png') }}" alt="S-Tee" draggable="false"
-                                class="h-full w-auto max-w-[180px] sm:max-w-[210px] md:max-w-[240px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-20 sm:h-24 md:h-28 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-prima.png') }}" alt="Prim-A" draggable="false"
-                                class="h-full w-auto max-w-[180px] sm:max-w-[210px] md:max-w-[240px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-16 sm:h-20 md:h-24 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-tebs.png') }}" alt="Tebs" draggable="false"
-                                class="h-full w-auto max-w-[180px] sm:max-w-[210px] md:max-w-[240px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-20 sm:h-24 md:h-28 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-country-choice.png') }}" alt="Country Choice"
-                                draggable="false"
-                                class="h-full w-auto max-w-[190px] sm:max-w-[220px] md:max-w-[250px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-16 sm:h-20 md:h-24 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-tasseo.png') }}" alt="Tasseo" draggable="false"
-                                class="h-full w-auto max-w-[190px] sm:max-w-[220px] md:max-w-[250px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-20 sm:h-24 md:h-28 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-heritage.png') }}" alt="Sosro Heritage"
-                                draggable="false"
-                                class="h-full w-auto max-w-[190px] sm:max-w-[220px] md:max-w-[250px] object-contain pointer-events-none select-none">
-                        </div>
-
-                        <div
-                            class="flex items-center justify-center h-14 sm:h-16 md:h-20 w-auto shrink-0 transition-transform duration-300 hover:scale-110">
-                            <img src="{{ asset('assets/images/produk-kancha.png') }}" alt="Kancha" draggable="false"
-                                class="h-full w-auto max-w-[180px] sm:max-w-[210px] md:max-w-[240px] object-contain pointer-events-none select-none">
-                        </div>
-                    </div>
-                @endfor
-            </div>
-        </div>
-    </section>
-
-    <section id="perjalanan-karier" class="relative w-full overflow-hidden select-none">
-        <div class="relative w-full pt-16 sm:pt-20 md:pt-24 pb-32 sm:pb-40 md:pb-48 lg:pb-52 overflow-hidden"
-            style="background: linear-gradient(180deg, #9e1820 0%, #b81d26 32%, #d4424b 64%, #f4b5b9 86%, #fff5f6 100%);">
-
-            <div class="absolute inset-0 pointer-events-none opacity-25"
-                style="background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1.25px, transparent 1.25px); background-size: 24px 24px; mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 80%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 80%);">
-            </div>
-            <div class="absolute -top-24 right-1/4 w-[520px] h-[520px] rounded-full pointer-events-none blur-3xl opacity-35"
-                style="background: radial-gradient(circle, #ff6b72 0%, transparent 70%);">
+            <div class="absolute inset-0 pointer-events-none select-none z-10 overflow-hidden" aria-hidden="true">
+                <svg class="hidden md:block absolute top-8 right-[6%] w-52 h-28 opacity-25" viewBox="0 0 220 120"
+                    fill="none">
+                    <path d="M10 95 C 65 20, 145 15, 210 65" stroke="#ffffff" stroke-width="1.5"
+                        stroke-dasharray="5 8" stroke-linecap="round" />
+                    <circle cx="52" cy="48" r="3.5" fill="#fde68a" />
+                    <circle cx="176" cy="44" r="3" fill="#ffffff" />
+                </svg>
+                <svg class="hidden md:block absolute top-10 left-[5%] w-11 h-11 text-white/22 -rotate-20"
+                    viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M32 6 C50 16 56 38 38 58 C18 48 12 26 32 6 Z" />
+                    <path d="M32 14 L37 52" stroke-linecap="round" />
+                </svg>
+                <svg class="absolute top-12 left-[12%] sm:left-[15%] w-4 h-4 text-amber-200/75 animate-pulse"
+                    viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+                </svg>
+                <svg class="absolute top-14 right-[10%] sm:right-[14%] w-5 h-5 text-white/70 animate-pulse"
+                    viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1.5l2.1 6.9 6.9 2.1-6.9 2.1L12 19.5l-2.1-6.9-6.9-2.1 6.9-2.1L12 1.5z" />
+                </svg>
+                <span class="hidden sm:block absolute top-28 left-[4%] w-8 h-8 rounded-full border-2 border-white/22"></span>
+                <span class="hidden sm:block absolute top-36 left-[7.5%] w-2 h-2 rounded-full bg-amber-300/80"></span>
+                <span class="hidden sm:block absolute top-32 right-[5%] w-9 h-9 rounded-full border-2 border-amber-200/30"></span>
+                <span class="hidden lg:block absolute top-1/2 left-[3%] w-3.5 h-3.5 rounded-sm border border-white/30 rotate-45"></span>
+                <span class="hidden lg:block absolute top-1/2 right-[3.5%] w-3.5 h-3.5 rounded-sm border border-amber-200/35 rotate-45"></span>
             </div>
 
             <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                class="absolute -right-6 sm:-right-8 bottom-4 sm:bottom-6 w-48 sm:w-60 md:w-72 object-contain pointer-events-none select-none opacity-25 transform -rotate-12">
+                class="absolute -left-6 sm:-left-8 bottom-14 sm:bottom-18 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-22 transform -scale-x-100 rotate-12 z-10">
+            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                class="absolute -right-6 sm:-right-8 bottom-14 sm:bottom-18 w-48 sm:w-60 md:w-72 object-contain pointer-events-none select-none opacity-25 transform -rotate-12 z-10">
 
-            <div class="relative z-20 max-w-6xl mx-auto px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                    <div class="lg:col-span-6 flex justify-center lg:justify-start relative z-30 mb-0">
+            <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
+                    <h2
+                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white font-bold uppercase tracking-wider drop-shadow-sm">
+                        KANAL LOWONGAN RESMI KAMI
+                    </h2>
+                    <p class="mt-4 text-sm sm:text-[15px] text-white/85 leading-relaxed">
+                        Selain melalui situs ini, lowongan resmi PT Sinar Sosro Gunung Slamat juga dipublikasikan di JobStreet, LinkedIn, dan KitaLulus.
+                    </p>
+                </div>
+
+                <div class="relative max-w-5xl mx-auto" id="berandaPortalCoverflow">
+                    <button type="button" id="berandaPortalPrev" aria-label="Kanal sebelumnya"
+                        class="cursor-pointer z-40 absolute left-0 sm:left-2 top-[40%] -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-white text-[#9e1820] shadow-lg flex items-center justify-center transition-all duration-200 active:scale-90">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+
+                    <button type="button" id="berandaPortalNext" aria-label="Kanal berikutnya"
+                        class="cursor-pointer z-40 absolute right-0 sm:right-2 top-[40%] -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-white text-[#9e1820] shadow-lg flex items-center justify-center transition-all duration-200 active:scale-90">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <div class="relative w-full h-[270px] sm:h-[350px] md:h-[395px]">
+                        @foreach ($berandaPortals as $idx => $portal)
+                            <article
+                                class="portal-coverflow-card w-[86%] sm:w-[70%] md:w-[60%] max-w-[580px]"
+                                data-beranda-portal-card="{{ $idx }}"
+                                data-pos="{{ $idx === 1 ? 'center' : ($idx === 0 ? 'left' : 'right') }}"
+                                data-title="{{ $portal['name'] }}"
+                                data-summary="{{ $portal['summary'] }}"
+                                data-url="{{ $portal['url'] }}"
+                                data-cta="{{ $portal['cta'] }}">
+                                <div class="rounded-t-[20px] rounded-b-[10px] bg-[#1e2430] p-2 sm:p-2.5 shadow-[0_28px_70px_rgba(45,4,8,0.48)]">
+                                    <div class="relative aspect-[16/9] rounded-[12px] overflow-hidden bg-white flex items-center justify-center">
+                                        <img src="{{ $portal['image'] }}"
+                                            alt="Profil resmi PT Sinar Sosro Gunung Slamat di {{ $portal['name'] }}"
+                                            loading="lazy"
+                                            class="w-full h-full object-contain bg-white select-none pointer-events-none">
+                                    </div>
+                                </div>
+                                <div class="mx-auto w-[92%] h-2.5 rounded-b-xl bg-gradient-to-b from-slate-200 to-slate-400/90 shadow-sm"></div>
+                            </article>
+                        @endforeach
+                    </div>
+
+                    <div class="mt-6 max-w-xl mx-auto text-center">
+                        <h3 id="berandaPortalTitle" class="text-xl sm:text-2xl font-extrabold text-white">LinkedIn</h3>
+                        <p id="berandaPortalSummary" class="mt-1.5 text-sm sm:text-[15px] text-white/85 leading-relaxed">
+                            Informasi karier korporat, aktivitas tim, dan pembaruan rekrutmen resmi.
+                        </p>
+                        <div class="mt-5 flex items-center justify-center">
+                            <a id="berandaPortalLink"
+                                href="https://www.linkedin.com/company/pt-sinar-sosro-gunung-slamat/"
+                                target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-white hover:bg-red-50 text-[#9e1820] text-sm font-bold shadow-lg shadow-red-950/20 transition-all duration-200 hover:-translate-y-0.5">
+                                Buka halaman LinkedIn
+                            </a>
+                        </div>
+                        <div class="mt-6 flex items-center justify-center gap-2">
+                            @foreach ($berandaPortals as $idx => $portal)
+                                <button type="button" data-beranda-portal-dot="{{ $idx }}"
+                                    aria-label="Pilih {{ $portal['name'] }}"
+                                    class="cursor-pointer h-2 rounded-full transition-all duration-300 {{ $idx === 1 ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/70' }}"></button>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="budaya-kekeluargaan"
+        class="relative w-full overflow-hidden bg-white pt-10 sm:pt-14 pb-16 sm:pb-20 lg:pb-24">
+        <div class="pointer-events-none select-none absolute inset-0 overflow-hidden">
+            <div class="absolute -left-24 top-1/3 h-[380px] w-[380px] rounded-full bg-red-100/40 blur-3xl"></div>
+            <div class="absolute -right-24 bottom-10 h-[420px] w-[420px] rounded-full bg-rose-100/45 blur-3xl"></div>
+            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                class="absolute -left-16 bottom-6 w-56 sm:w-72 object-contain opacity-[0.06] -rotate-12">
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+                <div class="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+                    <div class="pt-2 lg:pt-4 pb-1 text-center lg:text-left">
+                        <h2 style="font-weight: 700;"
+                            class="text-[#B11116] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-[1.12] tracking-[-0.02em]">
+                            <span class="block">Bekerja dengan hati,</span>
+                            <span class="block">Merajut Kekeluargaan</span>
+                            <span class="block">Tanpa Batas</span>
+                        </h2>
                         <div
-                            class="relative w-full aspect-[4/3] max-w-[380px] sm:max-w-[440px] md:max-w-[490px] rounded-3xl overflow-hidden border-2 border-white/70 shadow-2xl shadow-red-950/30 transition-transform duration-500 hover:scale-[1.015]">
-                            <img src="{{ asset('assets/images/cukul/cukul-kunjungan-kebun.jpg') }}"
-                                alt="Perjalanan Karier PT Sinar Sosro Gunung Slamat"
-                                class="w-full h-full object-cover">
+                            class="mt-5 mx-auto lg:mx-0 h-1.5 w-20 rounded-full bg-gradient-to-r from-[#B11116] to-[#ff4757]">
                         </div>
                     </div>
 
                     <div
-                        class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left lg:pl-8 pt-6 lg:pt-0">
-                        <h2 style="font-weight: 800;"
-                            class="font-display-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-extrabold text-white uppercase leading-[1.12] tracking-wide drop-shadow-[0_4px_14px_rgba(120,10,16,0.35)]">
-                            IKUTI<br>
-                            PERJALANAN<br>
-                            KARIER KAMI
-                        </h2>
+                        class="group aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
+                        <img src="{{ asset('assets/images/cukul/cukul-pemetik-teh.jpg') }}"
+                            alt="Kebersamaan pemetik teh PT Sinar Sosro Gunung Slamat" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                    </div>
 
-                        <div class="mt-6 sm:mt-7 flex items-center gap-4 sm:gap-5">
-                            <a href="https://www.instagram.com/sosrocareer/" target="_blank" rel="noopener noreferrer"
-                                aria-label="Instagram Sosro Career (@sosrocareer)" title="Ikuti Instagram @sosrocareer"
-                                class="group relative inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/85 hover:bg-white text-[#b81d26] shadow-lg shadow-red-950/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                                <svg class="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300 group-hover:scale-110"
-                                    viewBox="0 0 24 24" fill="currentColor">
-                                    <path
-                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                                </svg>
-                            </a>
-
-                            <a href="https://www.linkedin.com/company/pt-sinar-sosro-gunung-slamat/" target="_blank"
-                                rel="noopener noreferrer" aria-label="LinkedIn PT Sinar Sosro Gunung Slamat"
-                                title="Ikuti LinkedIn PT Sinar Sosro Gunung Slamat"
-                                class="group relative inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/85 hover:bg-white text-[#b81d26] shadow-lg shadow-red-950/15 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                                <svg class="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300 group-hover:scale-110"
-                                    viewBox="0 0 24 24" fill="currentColor">
-                                    <path
-                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                                </svg>
-                            </a>
+                    <div class="grid grid-cols-2 gap-5 sm:gap-6 flex-1">
+                        <div
+                            class="group aspect-[4/3] lg:aspect-auto lg:min-h-[190px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
+                            <img src="{{ asset('assets/images/cukul/cukul-penimbangan-teh.jpg') }}"
+                                alt="Aktivitas penimbangan teh bersama tim lapangan" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        </div>
+                        <div
+                            class="group aspect-[4/3] lg:aspect-auto lg:min-h-[190px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
+                            <img src="{{ asset('assets/images/cukul/cukul-briefing-pabrik.jpg') }}"
+                                alt="Briefing dan koordinasi tim pabrik" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div id="program-kami"
-            class="relative z-10 w-full -mt-20 sm:-mt-24 md:-mt-32 pt-28 sm:pt-36 md:pt-44 pb-20 sm:pb-24 md:pb-28 overflow-hidden">
-
-            <div
-                class="absolute top-0 inset-x-0 w-full h-24 sm:h-32 md:h-40 overflow-hidden leading-none pointer-events-none select-none z-10">
-                <svg class="relative block w-full h-full" viewBox="0 0 1440 220" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="programWaveRibbonGrad" x1="0%" y1="0%" x2="100%"
-                            y2="0%">
-                            <stop offset="0%" stop-color="#d9202c" />
-                            <stop offset="30%" stop-color="#f23847" />
-                            <stop offset="70%" stop-color="#ff4757" />
-                            <stop offset="100%" stop-color="#e02430" />
-                        </linearGradient>
-                    </defs>
-
-                    <path d="M0,142 C260,68 540,76 820,130 C1080,178 1290,156 1440,110 L1440,220 L0,220 Z" fill="#B11116">
-                    </path>
-
-                    <path
-                        d="M0,132 C260,56 540,64 820,118 C1080,166 1290,144 1440,98 L1440,138 C1290,184 1080,204 820,158 C540,104 260,96 0,172 Z"
-                        fill="url(#programWaveRibbonGrad)"></path>
-                </svg>
-            </div>
-
-            <div
-                class="absolute inset-x-0 bottom-0 top-[95px] sm:top-[127px] md:top-[159px] pointer-events-none select-none overflow-hidden bg-[#B11116]">
-                <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                    class="absolute -left-10 bottom-4 w-48 sm:w-60 md:w-68 object-contain opacity-25 transform rotate-12">
-                <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                    class="absolute -right-8 bottom-6 w-48 sm:w-60 md:w-64 object-contain opacity-25 transform -scale-x-100 -rotate-12">
-
-                <svg class="absolute top-16 left-[12%] w-6 h-6 text-rose-200/60 animate-pulse" viewBox="0 0 24 24"
-                    fill="currentColor">
-                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                </svg>
-                <svg class="absolute top-24 right-[15%] w-5 h-5 text-red-200/65 animate-pulse"
-                    style="animation-delay: 1s;" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                </svg>
-                <svg class="absolute bottom-12 left-[48%] w-4 h-4 text-white/45 animate-pulse"
-                    style="animation-delay: 0.5s;" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                </svg>
-                <span class="absolute top-28 left-[28%] w-3 h-3 rounded-full border-2 border-white/35"></span>
-                <span class="absolute bottom-20 right-[25%] w-3.5 h-3.5 rounded-full bg-white/20"></span>
-            </div>
-
-            <div class="relative z-20 max-w-6xl mx-auto px-6 pt-4 sm:pt-6">
-                <div class="text-center mb-12 sm:mb-14">
-                    <h2 style="font-weight: 800;"
-                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white font-extrabold uppercase tracking-wider drop-shadow-sm">
-                        PROGRAM KAMI
-                    </h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9 items-stretch">
-
-                    <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
-                        data-program="1">
+                <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                         <div
-                            class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
-
-                            <div
-                                class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white flex flex-col justify-end [backface-visibility:hidden] select-none">
-                                <img src="{{ asset('assets/images/cukul/cukul-diskusi-peta.jpg') }}"
-                                    alt="Management Trainee PT Sinar Sosro Gunung Slamat"
-                                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
-
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-white via-white/85 via-22% to-transparent pointer-events-none z-10">
-                                </div>
-
-                                <div class="relative z-20 p-6 sm:p-7">
-                                    <h3 style="font-weight: 800;"
-                                        class="font-display-title text-xl sm:text-2xl font-extrabold text-[#bd494d] uppercase tracking-tight mb-2">
-                                        MANAGEMENT TRAINEE
-                                    </h3>
-                                    <div
-                                        class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
-                                    </div>
-                                    <p class="text-[#9e1b24] text-xs sm:text-sm font-medium leading-snug line-clamp-2">
-                                        Jalur percepatan kepemimpinan intensif untuk fresh graduate terbaik.
-                                    </p>
-
-                                    <div
-                                        class="mt-4 pt-3 border-t border-red-100 flex items-center justify-between text-xs">
-                                        <span class="font-medium text-[#9e1b24]">Lihat Manfaat &amp; Rotasi</span>
-                                        <span
-                                            class="inline-flex items-center gap-1 font-bold text-[#B11116] group-hover:text-[#8f090d] transition-colors">
-                                            Balik Kartu
-                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
-                                                stroke="currentColor" stroke-width="2.5">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                            </svg>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="program-flip-back absolute inset-0 w-full h-full rounded-[30px] bg-[#B11116] p-7 sm:p-8 lg:p-9 flex flex-col justify-center overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] select-none">
-                                <div
-                                    class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
-                                </div>
-                                <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                    class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
-
-                                <div class="relative z-10">
-                                    <div class="flex items-center justify-between mb-3">
-                                        <span
-                                            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
-                                            Detail Program
-                                        </span>
-                                        <span class="text-xs font-bold text-white/70">01 / 03</span>
-                                    </div>
-
-                                    <h3 style="font-weight: 800;"
-                                        class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
-                                        MANAGEMENT TRAINEE
-                                    </h3>
-
-                                    <div
-                                        class="w-12 h-1 rounded-full bg-white/40 mb-6 group-hover:w-20 group-hover:bg-white transition-all duration-300">
-                                    </div>
-
-                                    <ul
-                                        class="space-y-4 sm:space-y-5 text-white/95 text-xs sm:text-sm lg:text-[15px] font-medium leading-relaxed">
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Mentoring langsung dari Direksi Rekso</span>
-                                        </li>
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
-                                        </li>
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Jalur promosi kepemimpinan dipercepat</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
+                            class="group aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
+                            <img src="{{ asset('assets/images/outbound_sosro.png') }}"
+                                alt="Kebersamaan tim PT Sinar Sosro Gunung Slamat" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        </div>
+                        <div
+                            class="group aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
+                            <img src="{{ asset('assets/images/kegiatan sosial sosro.webp') }}"
+                                alt="Kegiatan sosial dan kekeluargaan PT Sinar Sosro Gunung Slamat" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                     </div>
 
-                    <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
-                        data-program="2">
-                        <div
-                            class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
-
-                            <div
-                                class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white flex flex-col justify-end [backface-visibility:hidden] select-none">
-                                <img src="{{ asset('assets/images/cukul/cukul-tim-jas-lab.jpg') }}"
-                                    alt="Program Magang PT Sinar Sosro Gunung Slamat"
-                                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
-
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-white via-white/85 via-22% to-transparent pointer-events-none z-10">
-                                </div>
-
-                                <div class="relative z-20 p-6 sm:p-7">
-                                    <h3 style="font-weight: 800;"
-                                        class="font-display-title text-xl sm:text-2xl font-extrabold text-[#b81d26] uppercase tracking-tight mb-2">
-                                        MAGANG
-                                    </h3>
-                                    <div
-                                        class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
-                                    </div>
-                                    <p class="text-[#9e1b24] text-xs sm:text-sm font-medium leading-snug line-clamp-2">
-                                        Pengalaman kerja nyata dan pembimbingan langsung bagi mahasiswa &amp; SMK.
-                                    </p>
-
-                                    <div
-                                        class="mt-4 pt-3 border-t border-red-100 flex items-center justify-between text-xs">
-                                        <span class="font-medium text-[#9e1b24]">Lihat Manfaat &amp; Pembimbingan</span>
-                                        <span
-                                            class="inline-flex items-center gap-1 font-bold text-[#B11116] group-hover:text-[#8f090d] transition-colors">
-                                            Balik Kartu
-                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
-                                                stroke="currentColor" stroke-width="2.5">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                            </svg>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="program-flip-back absolute inset-0 w-full h-full rounded-[30px] bg-[#B11116] p-7 sm:p-8 lg:p-9 flex flex-col justify-center overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] select-none">
-                                <div
-                                    class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
-                                </div>
-                                <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                    class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
-
-                                <div class="relative z-10">
-                                    <div class="flex items-center justify-between mb-3">
-                                        <span
-                                            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
-                                            Detail Program
-                                        </span>
-                                        <span class="text-xs font-bold text-white/70">02 / 03</span>
-                                    </div>
-
-                                    <h3 style="font-weight: 800;"
-                                        class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
-                                        MAGANG
-                                    </h3>
-
-                                    <div
-                                        class="w-12 h-1 rounded-full bg-white/40 mb-6 group-hover:w-20 group-hover:bg-white transition-all duration-300">
-                                    </div>
-
-                                    <ul
-                                        class="space-y-4 sm:space-y-5 text-white/95 text-xs sm:text-sm lg:text-[15px] font-medium leading-relaxed">
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Mentoring langsung dari Direksi Rekso</span>
-                                        </li>
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
-                                        </li>
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Jalur promosi kepemimpinan dipercepat</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+                    <div
+                        class="group aspect-[21/9] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_16px_38px_rgba(177,17,22,0.14)]">
+                        <img src="{{ asset('assets/images/training sosro.webp') }}"
+                            alt="Pengembangan dan pelatihan karyawan PT Sinar Sosro Gunung Slamat" loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                     </div>
 
-                    <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
-                        data-program="3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 flex-1">
                         <div
-                            class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
-
-                            <div
-                                class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white flex flex-col justify-end [backface-visibility:hidden] select-none">
-                                <img src="{{ asset('assets/images/cukul/cukul-operasional-lapangan.jpg') }}"
-                                    alt="Program Professional PT Sinar Sosro Gunung Slamat"
-                                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
-
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-white via-white/85 via-22% to-transparent pointer-events-none z-10">
-                                </div>
-
-                                <div class="relative z-20 p-6 sm:p-7">
-                                    <h3 style="font-weight: 800;"
-                                        class="font-display-title text-xl sm:text-2xl font-extrabold text-[#b81d26] uppercase tracking-tight mb-2">
-                                        PROFESIONAL
-                                    </h3>
-                                    <div
-                                        class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
-                                    </div>
-                                    <p class="text-[#9e1b24] text-xs sm:text-sm font-medium leading-snug line-clamp-2">
-                                        Kembangkan keahlian strategis bersama brand minuman kebanggaan Indonesia.
-                                    </p>
-
-                                    <div
-                                        class="mt-4 pt-3 border-t border-red-100 flex items-center justify-between text-xs">
-                                        <span class="font-medium text-[#9e1b24]">Lihat Manfaat &amp; Kolaborasi</span>
-                                        <span
-                                            class="inline-flex items-center gap-1 font-bold text-[#B11116] group-hover:text-[#8f090d] transition-colors">
-                                            Balik Kartu
-                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
-                                                stroke="currentColor" stroke-width="2.5">
-                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                    d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                            </svg>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="program-flip-back absolute inset-0 w-full h-full rounded-[30px] bg-[#B11116] p-7 sm:p-8 lg:p-9 flex flex-col justify-center overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] select-none">
-                                <div
-                                    class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
-                                </div>
-                                <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                    class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
-
-                                <div class="relative z-10">
-                                    <div class="flex items-center justify-between mb-3">
-                                        <span
-                                            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider border border-white/30 backdrop-blur-sm">
-                                            Detail Program
-                                        </span>
-                                        <span class="text-xs font-bold text-white/70">03 / 03</span>
-                                    </div>
-
-                                    <h3 style="font-weight: 800;"
-                                        class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
-                                        PROFESIONAL
-                                    </h3>
-
-                                    <div
-                                        class="w-12 h-1 rounded-full bg-white/40 mb-6 group-hover:w-20 group-hover:bg-white transition-all duration-300">
-                                    </div>
-
-                                    <ul
-                                        class="space-y-4 sm:space-y-5 text-white/95 text-xs sm:text-sm lg:text-[15px] font-medium leading-relaxed">
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Mentoring langsung dari Direksi Rekso</span>
-                                        </li>
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Rotasi lintas fungsional pabrik &amp; cabang</span>
-                                        </li>
-                                        <li class="flex items-start gap-3">
-                                            <span
-                                                class="mt-0.5 w-5 h-5 rounded-full bg-white text-[#B11116] flex items-center justify-center shrink-0 shadow-sm">
-                                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24"
-                                                    stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M5 13l4 4L19 7" />
-                                                </svg>
-                                            </span>
-                                            <span>Jalur promosi kepemimpinan dipercepat</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
+                            class="group aspect-[16/10] lg:aspect-auto lg:min-h-[210px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
+                            <img src="{{ asset('assets/images/cukul/cukul-diskusi-gazebo.jpg') }}"
+                                alt="Kolaborasi hangat di lingkungan kerja PT Sinar Sosro Gunung Slamat" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
+                        </div>
+                        <div
+                            class="group aspect-[16/10] lg:aspect-auto lg:min-h-[210px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
+                            <img src="{{ asset('assets/images/cukul/cukul-diskusi-peta.jpg') }}"
+                                alt="Diskusi strategis tim lapangan PT Sinar Sosro Gunung Slamat" loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
@@ -1432,8 +1416,6 @@
             <div class="absolute inset-0 opacity-65"
                 style="background-image: radial-gradient(rgba(177, 17, 22, 0.14) 1.5px, transparent 1.5px); background-size: 24px 24px; mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 85%); -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 85%);">
             </div>
-            <div class="absolute -top-20 left-1/4 w-[480px] h-[320px] rounded-full bg-red-100/45 blur-3xl"></div>
-            <div class="absolute -bottom-20 right-1/4 w-[480px] h-[320px] rounded-full bg-rose-100/50 blur-3xl"></div>
         </div>
 
         <div class="relative z-10 max-w-6xl mx-auto px-6 text-center mb-12 sm:mb-16 md:mb-20">
@@ -2770,6 +2752,81 @@
                     this.classList.toggle('is-flipped');
                 });
             });
+        })();
+
+        (function initBerandaPortalCoverflow() {
+            const root = document.getElementById('berandaPortalCoverflow');
+            if (!root) return;
+
+            const cards = Array.from(root.querySelectorAll('[data-beranda-portal-card]'));
+            const dots = Array.from(root.querySelectorAll('[data-beranda-portal-dot]'));
+            const prevBtn = document.getElementById('berandaPortalPrev');
+            const nextBtn = document.getElementById('berandaPortalNext');
+            const titleEl = document.getElementById('berandaPortalTitle');
+            const summaryEl = document.getElementById('berandaPortalSummary');
+            const linkEl = document.getElementById('berandaPortalLink');
+            let activeIdx = 1;
+
+            const render = () => {
+                const total = cards.length;
+                if (!total) return;
+                const leftIdx = (activeIdx - 1 + total) % total;
+
+                cards.forEach((card, idx) => {
+                    if (idx === activeIdx) {
+                        card.dataset.pos = 'center';
+                    } else if (idx === leftIdx) {
+                        card.dataset.pos = 'left';
+                    } else {
+                        card.dataset.pos = 'right';
+                    }
+                });
+
+                dots.forEach((dot, idx) => {
+                    const active = idx === activeIdx;
+                    dot.className = 'cursor-pointer h-2 rounded-full transition-all duration-300 ' + (
+                        active ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
+                    );
+                });
+
+                const current = cards[activeIdx];
+                if (current) {
+                    if (titleEl) titleEl.textContent = current.dataset.title || '';
+                    if (summaryEl) summaryEl.textContent = current.dataset.summary || '';
+                    if (linkEl) {
+                        linkEl.textContent = current.dataset.cta || 'Kunjungi';
+                        linkEl.href = current.dataset.url || '#';
+                    }
+                }
+            };
+
+            cards.forEach((card, idx) => {
+                card.addEventListener('click', () => {
+                    if (idx !== activeIdx) {
+                        activeIdx = idx;
+                        render();
+                    }
+                });
+            });
+
+            prevBtn?.addEventListener('click', () => {
+                activeIdx = (activeIdx - 1 + cards.length) % cards.length;
+                render();
+            });
+
+            nextBtn?.addEventListener('click', () => {
+                activeIdx = (activeIdx + 1) % cards.length;
+                render();
+            });
+
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    activeIdx = idx;
+                    render();
+                });
+            });
+
+            render();
         })();
     </script>
 

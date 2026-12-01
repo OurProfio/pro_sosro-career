@@ -158,124 +158,157 @@
                     </h2>
                 </div>
 
-                <div class="grid grid-cols-4 gap-2 sm:gap-2.5 md:gap-3 items-end pt-8 sm:pt-12">
+                <div id="jenjangStairStage" class="relative pt-24 sm:pt-32 md:pt-36">
+                    <div id="karakterKarierWrapper"
+                        class="absolute z-30 pointer-events-none select-none w-16 sm:w-20 md:w-24 will-change-transform"
+                        style="left: 0; top: 0;">
+                        <svg class="w-full h-auto drop-shadow-md overflow-visible" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 240 480">
+                            <defs>
+                                <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="20%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="65%" stop-color="#f5f5f5" />
+                                    <stop offset="100%" stop-color="#e3e3e3" />
+                                </linearGradient>
+                                <linearGradient id="pantsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2c2827" />
+                                    <stop offset="50%" stop-color="#3b3634" />
+                                    <stop offset="100%" stop-color="#262221" />
+                                </linearGradient>
+                                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f7cfb0" />
+                                    <stop offset="100%" stop-color="#e6b38e" />
+                                </linearGradient>
+                                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#3a1c14" />
+                                    <stop offset="100%" stop-color="#1c0b07" />
+                                </linearGradient>
+                            </defs>
 
-                    <div id="stepEntryLevel" class="relative flex flex-col justify-end">
-                        <div id="karakterKarierWrapper"
-                            class="absolute bottom-full left-1/2 -translate-x-1/2 mb-0 translate-y-[2px] z-20 pointer-events-none select-none w-16 sm:w-20 md:w-24 lg:w-28 will-change-transform">
-                            
-                            <svg class="w-full h-auto drop-shadow-md overflow-visible" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <ellipse cx="50" cy="123" rx="22" ry="3.5" fill="rgba(15, 23, 42, 0.28)" />
+                            <ellipse id="karakterShadow" cx="122" cy="477" rx="74" ry="8" fill="rgba(15, 23, 42, 0.24)"
+                                style="transform-origin: 122px 477px; will-change: transform, opacity;" />
 
-                                <g id="karakterBackLeg" style="transform-origin: 43px 74px; will-change: transform;">
-                                    <path d="M40 74 L47 74 L44 98 L37 97 Z" fill="#1e293b" />
-                                    <path d="M37 97 L44 98 L41 118 L34 117 Z" fill="#334155" />
-                                    <path d="M32 116 L43 118 L44 123 L28 123 C28 120 30 117 32 116 Z" fill="#090d16" />
-                                    <path d="M34 118 C37 119 40 119 42 118" stroke="#475569" stroke-width="0.8" fill="none" />
-                                    <path d="M28 122 L44 122 L44 123 L28 123 Z" fill="#1e293b" />
+                            <g id="karakterLeftArm" style="transform-origin: 132px 128px; will-change: transform;">
+                                <path d="M136 135 L156 185 L204 228 C210 232 218 235 222 241 C224 244 221 247 217 246 L207 243 L214 252 C215 255 212 257 209 255 L199 246 L195 252 C192 254 189 251 190 247 L193 239 L144 196 L124 146 Z" fill="url(#skinGrad)" />
+                                <path d="M148 182 Q153 186 157 183" fill="none" stroke="#d49c76" stroke-width="1.5" stroke-linecap="round" />
+                                <path d="M128 115 C140 120 150 132 157 148 L138 158 L122 132 Z" fill="#e5e5e5" />
+                            </g>
+
+                            <g id="karakterBackLeg" style="transform-origin: 104px 238px; will-change: transform;">
+                                <polygon points="35,412 52,422 43,435 26,424" fill="#e8b895" />
+                                <path d="M84 236 L122 242 L106 334 L47 423 L27 411 L78 320 Z" fill="#292524" />
+                                <path d="M82 322 Q94 326 104 333" fill="none" stroke="#1d1a19" stroke-width="2" />
+                                <g id="left-shoe">
+                                    <path d="M3 437 L53 477 C59 480 63 476 62 472 L5 432 Z" fill="#b88e68" />
+                                    <path d="M18 420 L27 424 L42 433 L58 465 C62 470 61 474 55 473 L5 433 C4 429 10 422 18 420 Z" fill="#f2dec4" />
+                                    <path d="M13 423 L21 428 L10 437 L5 433 C5 429 9 425 13 423 Z" fill="#b88e68" />
+                                    <path d="M38 441 L45 438 L52 453 L45 456 Z" fill="#c81e3a" />
+                                    <line x1="40" y1="444" x2="46" y2="442" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <line x1="42" y1="448" x2="48" y2="446" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <line x1="44" y1="452" x2="50" y2="450" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <circle cx="19" cy="435" r="5.5" fill="#c81e3a" />
+                                    <circle cx="19" cy="435" r="2.2" fill="none" stroke="#f2dec4" stroke-width="1" />
+                                </g>
+                            </g>
+
+                            <g id="karakterFrontLeg" style="transform-origin: 112px 235px; will-change: transform;">
+                                <polygon points="170,438 190,435 193,449 171,451" fill="url(#skinGrad)" />
+                                <path d="M81 232 L145 235 L166 335 L193 438 L163 443 L130 342 L82 252 Z" fill="url(#pantsGrad)" />
+                                <path d="M112 245 L146 338 L174 439" fill="none" stroke="#47413f" stroke-width="2" opacity="0.6" />
+                                <g id="right-shoe">
+                                    <path d="M169 472 L236 472 C238 476 235 479 230 479 L169 479 Z" fill="#b88e68" />
+                                    <path d="M170 448 L182 448 L195 446 L232 462 C237 465 238 471 233 472 L169 472 Z" fill="#f2dec4" />
+                                    <path d="M170 453 L177 453 L177 472 L169 472 Z" fill="#b88e68" />
+                                    <path d="M194 446 L213 453 L210 459 L191 452 Z" fill="#c81e3a" />
+                                    <line x1="197" y1="448" x2="195" y2="453" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <line x1="202" y1="450" x2="200" y2="455" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <line x1="207" y1="452" x2="205" y2="457" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <circle cx="177" cy="462" r="5.5" fill="#c81e3a" />
+                                    <circle cx="177" cy="462" r="2.2" fill="none" stroke="#f2dec4" stroke-width="1" />
+                                </g>
+                            </g>
+
+                            <g id="karakterUpperBody" style="transform-origin: 112px 235px; will-change: transform;">
+                                <g id="torso">
+                                    <path d="M95 85 L133 102 C142 110 144 128 144 152 L148 232 C126 239 98 239 79 232 L84 148 C84 122 86 98 95 85 Z" fill="url(#shirtGrad)" />
+                                    <path d="M84 148 L96 146 L94 235 L79 232 Z" fill="#e6e6e6" opacity="0.65" />
+                                    <rect x="102" y="122" width="19" height="4" rx="1" fill="#dcd6d0" />
                                 </g>
 
-                                <g id="karakterFrontLeg" style="transform-origin: 53px 74px; will-change: transform;">
-                                    <path d="M50 74 L58 74 L65 96 L57 97 Z" fill="#334155" />
-                                    <path d="M57 97 L65 96 L68 117 L61 118 Z" fill="#1e293b" />
-                                    <path d="M58 117 L71 116 L76 123 L55 123 C55 120 56 117 58 117 Z" fill="#090d16" />
-                                    <path d="M60 118 C64 117 68 117 71 118" stroke="#475569" stroke-width="0.8" fill="none" />
-                                    <path d="M55 122 L76 122 L76 123 L55 123 Z" fill="#1e293b" />
+                                <g id="head-group">
+                                    <path d="M107 62 L131 70 L127 98 L98 85 Z" fill="url(#skinGrad)" />
+                                    <path d="M107 63 L131 70 L129 80 Q116 76 105 69 Z" fill="#d9a17b" />
+                                    <path d="M104 20 C122 14 144 20 148 36 L151 47 L156 54 C157 57 154 59 150 60 L149 71 C148 77 142 80 134 79 L115 72 C104 67 98 53 100 36 Z" fill="url(#skinGrad)" />
+                                    <path d="M103 68 C92 59 86 42 88 26 C90 12 104 3 121 3 C133 3 145 7 153 5 C154 11 151 17 146 21 C141 24 134 22 128 23 C124 24 123 30 122 36 C120 42 116 44 114 41 C111 36 105 36 104 43 C103 49 107 55 111 58 L107 68 Z" fill="url(#hairGrad)" />
+                                    <path d="M112 40 C106 39 103 45 105 52 C107 58 112 60 116 57" fill="#f5caa8" stroke="#dfa882" stroke-width="1.2" />
+                                    <path d="M111 45 C108 46 108 51 111 53" fill="none" stroke="#d49a73" stroke-width="1.2" stroke-linecap="round" />
                                 </g>
 
-                                <g class="character-far-arm">
-                                    <path d="M43 42 L34 56 C33 58 35 60 37 60 L44 48 Z" fill="#1e293b" />
-                                    <path d="M34 56 L33 58 L37 60 L38 58 Z" fill="#ffffff" />
-                                    <circle cx="35" cy="62" r="3.2" fill="#fed7aa" />
-                                </g>
-
-                                <g class="character-torso">
-                                    <path d="M37 42 C39 38 51 36 60 39 L62 74 C57 77 46 78 39 76 L35 48 Z" fill="#1e293b" />
-                                    <path d="M49 38 L54 56 L59 39 Z" fill="#f8fafc" />
-                                    <path d="M47 37 L54 44 L51 45 L46 39 Z" fill="#ffffff" />
-                                    <path d="M61 38 L54 44 L57 45 L62 40 Z" fill="#ffffff" />
-                                    <polygon points="53,43 55,43 55.5,45 52.5,45" fill="#8f0c11" />
-                                    <path d="M53 45 L55 45 L56 58 L54 62 L52 58 Z" fill="#B11116" />
-                                    <path d="M46 38 L50 50 L45 53 L44 43 Z" fill="#0f172a" />
-                                    <path d="M61 39 L57 52 L62 55 L63 44 Z" fill="#0f172a" />
-                                    <rect x="41" y="48" width="5" height="1.5" rx="0.5" fill="#ffffff" />
-                                    <circle cx="56" cy="58" r="1.2" fill="#94a3b8" />
-                                    <circle cx="56" cy="65" r="1.2" fill="#94a3b8" />
-                                    <path d="M52 40 C53 48 57 55 57 60" stroke="#B11116" stroke-width="1.3" stroke-linecap="round" fill="none" />
-                                    <rect x="54" y="59" width="6" height="8" rx="1.2" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.7" />
-                                    <rect x="55" y="60.5" width="4" height="2.5" fill="#B11116" />
-                                </g>
-
-                                <g class="character-near-arm">
-                                    <path d="M55 42 L64 54 L62 67 L57 63 L51 46 Z" fill="#0f172a" />
-                                    <path d="M62 67 L60 69 L56 65 L57 63 Z" fill="#ffffff" />
-                                    <circle cx="61" cy="70" r="3.5" fill="#fed7aa" />
-
-                                    <g class="briefcase">
-                                        <rect x="52" y="70" width="22" height="15" rx="2.5" fill="#3f2314" stroke="#1f1109" stroke-width="1" />
-                                        <rect x="54" y="72" width="18" height="5" rx="1" fill="#4d2c19" />
-                                        <rect x="62.5" y="75" width="3" height="3" rx="0.5" fill="#fbbf24" stroke="#b45309" stroke-width="0.5" />
-                                        <path d="M59 70 C59 66 65 66 65 70" stroke="#1f1109" stroke-width="2" fill="none" stroke-linecap="round" />
-                                        <line x1="53" y1="78" x2="73" y2="78" stroke="#1f1109" stroke-width="0.8" />
+                                <g id="collar-and-lanyard">
+                                    <path d="M98 78 L131 92 L127 104 L94 88 Z" fill="#ebebeb" />
+                                    <path d="M98 78 L119 98 L108 106 L93 88 Z" fill="#f7f7f7" stroke="#dcdcdc" stroke-width="0.8" />
+                                    <path d="M131 92 L136 101 L126 105 L122 98 Z" fill="#ededed" stroke="#dcdcdc" stroke-width="0.8" />
+                                    <g id="karakterLanyard" style="transform-origin: 118px 92px; will-change: transform;">
+                                        <path d="M96 87 L133 148 L137 148 L100 89 Z" fill="#e07b28" />
+                                        <path d="M128 96 L138 148 L134 148 L125 98 Z" fill="#f28c33" />
+                                        <rect x="132" y="146" width="6" height="5" rx="1" fill="#b5b5b5" />
+                                        <rect x="127" y="151" width="16" height="26" rx="2" fill="#d6d2ce" />
+                                        <rect x="128" y="150" width="15" height="25" rx="1.5" fill="#f4f2f0" stroke="#cfcac4" stroke-width="0.8" />
                                     </g>
                                 </g>
 
-                                <g class="character-head">
-                                    <path d="M49 31 L55 31 L54 39 L48 38 Z" fill="#fed7aa" />
-
-                                    <path d="M45 22 C45 14 51 11 58 12 C60 12.5 61 14 61.5 16 L65.5 21 L62 22.5 L63 25.5 L62.5 28 C59 31.5 53 32 49 32 C45.5 28 45 25 45 22 Z" fill="#fed7aa" />
-
-                                    <ellipse cx="48.5" cy="23.5" rx="2.5" ry="3.2" fill="#fed7aa" />
-                                    <path d="M48.5 22 C49.5 23 49.5 24.5 48.2 25" stroke="#f59e0b" stroke-width="0.75" fill="none" stroke-linecap="round" />
-
-                                    <path d="M44 21 C43 11 50 6.5 59 7 C63 7.5 65 10 64.5 13 C61.5 13.5 58 13.5 56.5 15.5 L53.5 17.5 L51.5 22 L48.5 20.5 C46 20.5 44.5 21.5 44 23.5 Z" fill="#090d16" />
-                                    <path d="M49 9 C53 8 58 8.5 61.5 10.5" stroke="#334155" stroke-width="1.2" stroke-linecap="round" fill="none" />
-
-                                    <path d="M57 16 C59.5 15 62 15.5 63.5 16.5" stroke="#090d16" stroke-width="1.4" stroke-linecap="round" fill="none" />
-
-                                    <ellipse cx="61" cy="19" rx="1.5" ry="1.7" fill="#090d16" />
-                                    <circle cx="61.5" cy="18.5" r="0.55" fill="#ffffff" />
-
-                                    <path d="M60.5 24.5 C61.5 25.2 62.5 25 63 24.5" stroke="#b91c1c" stroke-width="1.1" stroke-linecap="round" fill="none" />
+                                <g id="karakterRightArm" style="transform-origin: 84px 112px; will-change: transform;">
+                                    <path d="M62 162 L85 170 L72 224 L61 258 C61 264 60 272 57 278 C55 281 51 280 51 276 L52 267 L47 278 C45 280 42 278 43 274 L47 262 L41 271 C39 273 36 270 38 266 L44 252 L53 216 Z" fill="url(#skinGrad)" />
+                                    <path d="M68 218 Q74 221 78 218" fill="none" stroke="#d49c76" stroke-width="1.5" stroke-linecap="round" />
+                                    <path d="M95 96 C81 104 68 128 57 161 L83 171 C92 146 98 124 100 106 Z" fill="url(#shirtGrad)" />
+                                    <path d="M57 161 L83 171 L81 176 L55 166 Z" fill="#dcdcdc" />
                                 </g>
-                            </svg>
-                        </div>
-
-                        <div
-                            class="w-full h-16 sm:h-20 md:h-24 lg:h-28 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-[#bd1419] to-[#a10d12] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center px-2 text-center">
-                            <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
-                                Entry Level
-                            </span>
-                        </div>
+                            </g>
+                        </svg>
                     </div>
 
-                    <div id="stepAssociate" class="relative flex flex-col justify-end">
-                        <div
-                            class="relative z-10 w-full h-24 sm:h-32 md:h-36 lg:h-44 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-[#bd1419] to-[#a10d12] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center px-2 text-center">
-                            <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
-                                Associate
-                            </span>
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4 items-end">
+                        <div id="stepEntryLevel" class="relative flex flex-col justify-end">
+                            <div data-jenjang-step="1"
+                                class="w-full h-22 sm:h-28 md:h-32 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-[#c8181e] to-[#a10d12] border-t-4 border-[#e5484f] shadow-md flex items-center justify-center px-3 text-center">
+                                <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
+                                    Entry Level
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="relative flex flex-col justify-end drop-shadow-md">
+                            <div class="grid grid-cols-3 items-end w-full">
+                                <div data-jenjang-step="2" class="h-4 sm:h-5 md:h-6 rounded-tl-lg bg-[#bd1419] border-t-4 border-[#e03e44]"></div>
+                                <div data-jenjang-step="3" class="h-8 sm:h-10 md:h-12 rounded-tl-lg bg-[#bd1419] border-t-4 border-[#e03e44]"></div>
+                                <div data-jenjang-step="4" class="h-12 sm:h-15 md:h-18 rounded-t-lg bg-[#bd1419] border-t-4 border-[#e03e44]"></div>
+                            </div>
+                            <div class="w-full h-30 sm:h-38 md:h-44 -mt-[1px] bg-gradient-to-b from-[#bd1419] to-[#980c11] flex flex-col items-center justify-center px-3 text-center">
+                                <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
+                                    Mid Level
+                                </span>
+                                <span class="mt-1 text-[10px] sm:text-xs text-white/75 font-medium">
+                                    3 tingkat pengembangan
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="relative flex flex-col justify-end drop-shadow-md">
+                            <div class="grid grid-cols-3 items-end w-full">
+                                <div data-jenjang-step="5" class="h-4 sm:h-5 md:h-6 rounded-tl-lg bg-[#9e1820] border-t-4 border-[#cc333d]"></div>
+                                <div data-jenjang-step="6" class="h-8 sm:h-10 md:h-12 rounded-tl-lg bg-[#9e1820] border-t-4 border-[#cc333d]"></div>
+                                <div data-jenjang-step="7" class="h-12 sm:h-15 md:h-18 rounded-t-lg bg-[#9e1820] border-t-4 border-[#cc333d]"></div>
+                            </div>
+                            <div class="w-full h-46 sm:h-58 md:h-68 -mt-[1px] bg-gradient-to-b from-[#9e1820] to-[#7c0e15] flex flex-col items-center justify-center px-3 text-center">
+                                <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
+                                    Senior Level
+                                </span>
+                                <span class="mt-1 text-[10px] sm:text-xs text-white/75 font-medium">
+                                    3 tingkat kepemimpinan
+                                </span>
+                            </div>
                         </div>
                     </div>
-
-                    <div class="relative flex flex-col justify-end">
-                        <div
-                            class="w-full h-32 sm:h-44 md:h-48 lg:h-60 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-[#bd1419] to-[#a10d12] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center px-2 text-center">
-                            <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
-                                Mid Level
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="relative flex flex-col justify-end">
-                        <div
-                            class="w-full h-40 sm:h-56 md:h-60 lg:h-76 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-[#bd1419] to-[#a10d12] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start justify-center pt-5 sm:pt-7 md:pt-9 lg:pt-11 px-2 text-center">
-                            <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
-                                Senior
-                            </span>
-                        </div>
-                    </div>
-
                 </div>
             </div>
 
@@ -387,11 +420,12 @@
     @endphp
 
     <section id="proses-rekrutmen"
-        class="relative w-full bg-gradient-to-b from-[#bd1419] via-[#B11116] to-[#980c10] text-white py-16 sm:py-20 md:py-24 overflow-hidden">
+        class="relative w-full bg-white text-white pt-48 sm:pt-56 md:pt-68 pb-16 sm:pb-20 md:pb-24 overflow-hidden">
 
-        <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-radial from-[#df1a26]/35 to-transparent blur-3xl"></div>
-            <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-radial from-[#660508]/55 to-transparent blur-3xl"></div>
+        <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+            <img src="{{ asset('assets/images/rekrutmen-wave-figma.png') }}" alt=""
+                class="absolute top-0 -left-[1%] w-[102%] h-[155%] sm:h-[165%] md:h-[175%] max-w-none object-fill -scale-y-100">
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#B11116] via-[#B11116]/75 to-transparent"></div>
         </div>
 
         <div class="relative z-10 max-w-5xl mx-auto px-6 md:px-10">
@@ -496,112 +530,6 @@
                     data-recruitment-target="1" aria-label="Proses Rekrutmen Management Trainee"></button>
             </div>
 
-        </div>
-    </section>
-
-    @php
-        $companyDepartments = [
-            ['name' => 'E-Commerce', 'image' => 'karyawan-1.png', 'i18n' => 'dept_ecom'],
-            ['name' => 'Export', 'image' => 'karyawan-2.png', 'i18n' => 'dept_export'],
-            ['name' => 'Finance & Accounting', 'image' => 'karyawan-3.png', 'i18n' => 'dept_fa'],
-            ['name' => 'Pabrikan', 'image' => 'karyawan-4.png', 'i18n' => 'dept_pabrikan'],
-            ['name' => 'Human Capital', 'image' => 'karyawan-1.png', 'i18n' => 'dept_hc'],
-            ['name' => 'Internal Audit & Business Process Management', 'image' => 'karyawan-2.png', 'i18n' => 'dept_iabpm'],
-            ['name' => 'IT', 'image' => 'karyawan-3.png', 'i18n' => 'dept_it'],
-            ['name' => 'Marketing', 'image' => 'karyawan-4.png', 'i18n' => 'dept_mkt'],
-            ['name' => 'Sales & Distribution', 'image' => 'karyawan-1.png', 'i18n' => 'dept_sd'],
-            ['name' => 'Operations Controller', 'image' => 'karyawan-2.png', 'i18n' => 'dept_opc'],
-            ['name' => 'Strategic Account & Partnership', 'image' => 'karyawan-3.png', 'i18n' => 'dept_sap'],
-            ['name' => 'National Development & Promotion', 'image' => 'karyawan-4.png', 'i18n' => 'dept_ndp'],
-            ['name' => 'Supply Chain', 'image' => 'karyawan-1.png', 'i18n' => 'dept_sc'],
-            ['name' => 'Tea Institute', 'image' => 'karyawan-2.png', 'i18n' => 'dept_tea'],
-        ];
-
-        $companyActivities = [
-            ['image' => 'cukul/cukul-kunjungan-kebun.jpg', 'caption' => 'Kolaborasi Tim Insan Sosro', 'i18n' => 'act_1'],
-            ['image' => 'cukul/cukul-diskusi-gazebo.jpg', 'caption' => 'Kebersamaan & Diskusi Lapangan', 'i18n' => 'act_2'],
-            ['image' => 'cukul/cukul-briefing-pabrik.jpg', 'caption' => 'Factory Xperience & Pengembangan Talenta', 'i18n' => 'act_3'],
-            ['image' => 'cukul/cukul-pemetik-teh.jpg', 'caption' => 'Aksi Lingkungan & Panen Pucuk Teh', 'i18n' => 'act_4'],
-            ['image' => 'cukul/cukul-alur-produksi.jpg', 'caption' => 'Proses Produksi & Penjaminan Mutu', 'i18n' => 'act_5'],
-            ['image' => 'cukul/cukul-kebun-landscape.jpg', 'caption' => 'Perkebunan Teh Sinar Sosro Gunung Slamat', 'i18n' => 'act_6'],
-        ];
-    @endphp
-
-    <section id="departemen-perusahaan" class="relative w-full bg-white py-16 sm:py-20 md:py-24 overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                class="absolute -left-10 top-1/2 -translate-y-1/2 w-56 sm:w-72 object-contain opacity-[0.06] transform -rotate-12">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                class="absolute -right-10 top-1/2 -translate-y-1/2 w-56 sm:w-72 object-contain opacity-[0.06] transform rotate-12">
-        </div>
-
-        <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-10 mb-8 sm:mb-10 text-center">
-            <h2 data-i18n-key="dept_section_title" style="font-weight: 800;"
-                class="font-display-title text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-slate-950 uppercase tracking-tight">
-                DEPARTEMEN PERUSAHAAN
-            </h2>
-        </div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-0 sm:px-6">
-            <div class="relative overflow-hidden py-4" id="departemenSliderViewport">
-                <div class="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-14 md:w-20 bg-gradient-to-r from-white to-transparent z-30"></div>
-                <div class="hidden sm:block pointer-events-none absolute inset-y-0 right-0 w-14 md:w-20 bg-gradient-to-l from-white to-transparent z-30"></div>
-
-                <div class="dept-marquee-track">
-                    @for ($copy = 0; $copy < 2; $copy++)
-                        <div class="flex gap-5 sm:gap-6 pr-5 sm:pr-6 shrink-0" @if ($copy === 1) aria-hidden="true" @endif>
-                            @foreach ($companyDepartments as $dept)
-                                <div class="w-48 sm:w-52 md:w-56 shrink-0 pt-10 select-none group">
-                                    <div
-                                        class="relative h-52 sm:h-56 rounded-t-2xl bg-gradient-to-b from-[#bd1419] to-[#a10d12] shadow-md group-hover:shadow-xl transition-all duration-300">
-                                        <div class="absolute inset-0 rounded-t-2xl overflow-hidden pointer-events-none">
-                                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                                class="absolute -right-4 -bottom-4 w-28 object-contain opacity-20 transform -rotate-12">
-                                        </div>
-                                        <img src="{{ asset('assets/images/' . $dept['image']) }}"
-                                            alt="{{ $dept['name'] }}" draggable="false"
-                                            class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[116%] w-auto max-w-none object-contain drop-shadow-[0_10px_18px_rgba(45,4,7,0.28)] transition-transform duration-300 group-hover:scale-[1.03] pointer-events-none">
-                                    </div>
-
-                                    <div
-                                        class="relative z-20 -mt-1 bg-white border border-red-200 rounded-xl px-3 py-2.5 min-h-[64px] flex items-center justify-center text-center shadow-sm group-hover:border-[#B11116]/60 transition-colors">
-                                        <span data-i18n-key="{{ $dept['i18n'] }}"
-                                            class="text-[#B11116] font-extrabold text-[11px] sm:text-xs md:text-sm uppercase tracking-tight leading-snug">
-                                            {{ $dept['name'] }}
-                                        </span>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endfor
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="kegiatan-perusahaan" class="relative w-full bg-white pb-16 sm:pb-20 md:pb-24 pt-2 sm:pt-4 overflow-hidden">
-        <div class="max-w-5xl mx-auto px-6 md:px-10">
-            <h2 data-i18n-key="activities_section_title" style="font-weight: 800;"
-                class="font-display-title text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-slate-950 uppercase tracking-tight mb-6 sm:mb-8">
-                KEGIATAN PERUSAHAAN
-            </h2>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 rounded-2xl overflow-hidden shadow-sm">
-                @foreach ($companyActivities as $activity)
-                    <div class="group relative aspect-[4/3] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('assets/images/' . $activity['image']) }}"
-                            alt="{{ $activity['caption'] }}"
-                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 sm:p-4">
-                            <span data-i18n-key="{{ $activity['i18n'] }}"
-                                class="text-white text-xs sm:text-sm font-semibold leading-snug drop-shadow-sm">
-                                {{ $activity['caption'] }}
-                            </span>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
         </div>
     </section>
 
@@ -737,92 +665,141 @@
 
             startAutoAdvance();
 
-            // Animasi Parallax Karakter Insan Sosro Melangkah dari Entry Level ke Associate saat Scroll
             (function () {
                 const section = document.getElementById('jenjang-karier');
-                const step1 = document.getElementById('stepEntryLevel');
-                const step2 = document.getElementById('stepAssociate');
+                const stage = document.getElementById('jenjangStairStage');
                 const wrapper = document.getElementById('karakterKarierWrapper');
                 const frontLeg = document.getElementById('karakterFrontLeg');
                 const backLeg = document.getElementById('karakterBackLeg');
+                const leftArm = document.getElementById('karakterLeftArm');
+                const rightArm = document.getElementById('karakterRightArm');
+                const upperBody = document.getElementById('karakterUpperBody');
+                const lanyard = document.getElementById('karakterLanyard');
+                const shadow = document.getElementById('karakterShadow');
 
-                if (!section || !step1 || !step2 || !wrapper) return;
+                if (!section || !stage || !wrapper) return;
 
-                // Cek preferensi aksesibilitas
-                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    return;
+                const pathSteps = [4, 5, 6, 7]
+                    .map((n) => stage.querySelector(`[data-jenjang-step="${n}"]`))
+                    .filter(Boolean);
+                if (pathSteps.length < 2) return;
+
+                const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let currentProgress = 0;
+                let targetProgress = 0;
+                let rafRunning = false;
+
+                function getPoint(stepEl) {
+                    const sRect = stage.getBoundingClientRect();
+                    const eRect = stepEl.getBoundingClientRect();
+                    const wWidth = wrapper.offsetWidth || 80;
+                    const wHeight = wrapper.offsetHeight || 160;
+                    return {
+                        x: (eRect.left - sRect.left) + (eRect.width / 2) - (wWidth * 0.54),
+                        y: (eRect.top - sRect.top) - wHeight + 4,
+                    };
                 }
 
-                let ticking = false;
+                function placeAtProgress(t) {
+                    const segCount = pathSteps.length - 1;
+                    const scaled = Math.max(0, Math.min(segCount, t * segCount));
+                    const segIdx = Math.min(segCount - 1, Math.floor(scaled));
+                    const localT = scaled - segIdx;
+                    const ease = localT * localT * (3 - 2 * localT);
 
-                function updateKarakterScroll() {
-                    const rectSection = section.getBoundingClientRect();
+                    const from = getPoint(pathSteps[segIdx]);
+                    const to = getPoint(pathSteps[segIdx + 1]);
+                    const stepArc = Math.sin(ease * Math.PI);
+                    const strideWave = Math.sin(ease * Math.PI * 2);
+
+                    const hop = stepArc * 12;
+                    const x = from.x + (to.x - from.x) * ease;
+                    const y = from.y + (to.y - from.y) * ease - hop;
+
+                    wrapper.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+
+                    if (upperBody) {
+                        const lean = stepArc * 6.5;
+                        const bobY = -stepArc * 6;
+                        upperBody.style.transform = `translate3d(0, ${bobY.toFixed(2)}px, 0) rotate(${lean.toFixed(2)}deg)`;
+                    }
+
+                    if (frontLeg && backLeg) {
+                        const frontLiftY = -Math.max(0, Math.sin(ease * Math.PI)) * 28;
+                        const frontRot = (-14 * stepArc) + (6 * strideWave);
+                        const backLiftY = -Math.max(0, Math.sin((ease - 0.35) * Math.PI)) * 18;
+                        const backRot = (14 * stepArc) - (8 * strideWave);
+
+                        frontLeg.style.transform = `translate3d(0, ${frontLiftY.toFixed(2)}px, 0) rotate(${frontRot.toFixed(2)}deg)`;
+                        backLeg.style.transform = `translate3d(0, ${backLiftY.toFixed(2)}px, 0) rotate(${backRot.toFixed(2)}deg)`;
+                    }
+
+                    if (leftArm && rightArm) {
+                        const leftArmRot = (14 * stepArc) + (8 * strideWave);
+                        const rightArmRot = (-16 * stepArc) - (7 * strideWave);
+                        leftArm.style.transform = `rotate(${leftArmRot.toFixed(2)}deg)`;
+                        rightArm.style.transform = `rotate(${rightArmRot.toFixed(2)}deg)`;
+                    }
+
+                    if (lanyard) {
+                        const sway = -stepArc * 5 + strideWave * 3.5;
+                        lanyard.style.transform = `rotate(${sway.toFixed(2)}deg)`;
+                    }
+
+                    if (shadow) {
+                        const sx = 1 - (stepArc * 0.18);
+                        const op = 0.24 - (stepArc * 0.1);
+                        shadow.style.transform = `scaleX(${sx.toFixed(2)})`;
+                        shadow.style.opacity = op.toFixed(2);
+                    }
+                }
+
+                function computeScrollProgress() {
+                    const rect = section.getBoundingClientRect();
                     const vh = window.innerHeight || document.documentElement.clientHeight;
+                    const startY = vh * 0.78;
+                    const endY = vh * 0.14;
+                    const raw = (startY - rect.top) / (startY - endY);
+                    return Math.max(0, Math.min(1, raw));
+                }
 
-                    // Lewati komputasi jika section masih jauh dari viewport
-                    if (rectSection.bottom < -100 || rectSection.top > vh + 100) {
-                        ticking = false;
+                function animateLoop() {
+                    const diff = targetProgress - currentProgress;
+                    if (Math.abs(diff) < 0.0012 || reducedMotion) {
+                        currentProgress = targetProgress;
+                        placeAtProgress(currentProgress);
+                        rafRunning = false;
                         return;
                     }
-
-                    // Hitung delta X & delta Y riil antara pusat Step 1 dan pusat Step 2
-                    const r1 = step1.getBoundingClientRect();
-                    const r2 = step2.getBoundingClientRect();
-
-                    // Perpindahan horizontal dari Step 1 ke Step 2
-                    const deltaX = (r2.left + r2.width / 2) - (r1.left + r1.width / 2);
-                    // Perpindahan vertikal (Step 2 lebih tinggi, jadi r2.top < r1.top, deltaY bernilai negatif)
-                    const deltaY = r2.top - r1.top;
-
-                    // Progress scroll:
-                    // Karakter di Entry Level saat section baru masuk di bagian bawah layar (78% vh)
-                    // Karakter melangkah naik dan tiba di Associate saat section berada di posisi baca ideal (25% vh)
-                    const startY = vh * 0.78;
-                    const endY = vh * 0.25;
-                    const rawProgress = (startY - rectSection.top) / (startY - endY);
-                    const progress = Math.max(0, Math.min(1, rawProgress));
-
-                    // Easing kurva halus untuk langkah melangkah yang natural
-                    const ease = progress * progress * (3 - 2 * progress);
-
-                    // Efek lengkungan langkah tubuh karakter (hop arc ke atas saat menaiki tangga)
-                    const hopHeight = Math.min(22, Math.max(10, Math.abs(deltaY) * 0.25));
-                    const hopArc = Math.sin(ease * Math.PI) * hopHeight;
-
-                    // Perpindahan posisi tubuh
-                    const currentX = deltaX * ease;
-                    const currentY = (deltaY * ease) - hopArc;
-
-                    // Sedikit kemiringan tubuh saat melangkah maju
-                    const tilt = Math.sin(ease * Math.PI) * 5;
-
-                    wrapper.style.transform = `translate3d(calc(-50% + ${currentX.toFixed(2)}px), ${currentY.toFixed(2)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
-
-                    // ANIMASI KAKI NAIK KE ATAS:
-                    // Saat melangkah naik (0 < progress < 1), kaki depan terangkat tinggi ke atas menaiki tangga
-                    if (frontLeg && backLeg) {
-                        const legPhase = Math.sin(ease * Math.PI);
-                        const frontRot = -32 * legPhase;      // Kaki depan terangkat tinggi dan mengayun ke tangga atas
-                        const frontLift = 14 * legPhase;      // Kaki terangkat naik 14px ke atas
-                        const backRot = 16 * legPhase;       // Kaki belakang mendorong dari bawah
-
-                        frontLeg.style.transform = `translate3d(0, ${-frontLift.toFixed(2)}px, 0) rotate(${frontRot.toFixed(1)}deg)`;
-                        backLeg.style.transform = `rotate(${backRot.toFixed(1)}deg)`;
-                    }
-
-                    ticking = false;
+                    currentProgress += diff * 0.11;
+                    placeAtProgress(currentProgress);
+                    requestAnimationFrame(animateLoop);
                 }
 
-                function onScroll() {
-                    if (!ticking) {
-                        requestAnimationFrame(updateKarakterScroll);
-                        ticking = true;
+                function syncFromScroll() {
+                    const nextProgress = computeScrollProgress();
+                    if (nextProgress > targetProgress) {
+                        targetProgress = nextProgress;
+                        if (!rafRunning) {
+                            rafRunning = true;
+                            requestAnimationFrame(animateLoop);
+                        }
                     }
                 }
 
-                window.addEventListener('scroll', onScroll, { passive: true });
-                window.addEventListener('resize', onScroll, { passive: true });
-                updateKarakterScroll();
+                window.addEventListener('scroll', syncFromScroll, { passive: true });
+                window.addEventListener('resize', () => {
+                    const nextProgress = computeScrollProgress();
+                    if (nextProgress > targetProgress) {
+                        targetProgress = nextProgress;
+                        currentProgress = targetProgress;
+                    }
+                    placeAtProgress(currentProgress);
+                }, { passive: true });
+
+                targetProgress = computeScrollProgress();
+                currentProgress = targetProgress;
+                placeAtProgress(currentProgress);
             })();
         });
     </script>

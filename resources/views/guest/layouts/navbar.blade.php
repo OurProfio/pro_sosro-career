@@ -526,6 +526,11 @@
         'Lihat Manfaat & Kolaborasi': 'View Benefits & Collaboration',
         'Lihat Benefit & Kolaborasi': 'View Benefits & Collaboration',
 
+        // Beranda Budaya Kekeluargaan
+        'Bekerja dengan hati,': 'Working with heart,',
+        'Merajut Kekeluargaan': 'Weaving Togetherness',
+        'Tanpa Batas': 'Without Limits',
+
         // Beranda Testimoni Karyawan
         'APA KATA KARYAWAN KAMI?': 'WHAT DO OUR EMPLOYEES SAY?',
         '“Lingkungan kerja yang produktif, dimana atasan dan rekan kerja sangat mensupport terhadap perkembangan kemampuan kinerja saya serta komunikasi yang terjalin dengan sangat baik.”': '“A productive work environment where supervisors and colleagues strongly support my performance growth, backed by excellent communication.”',
