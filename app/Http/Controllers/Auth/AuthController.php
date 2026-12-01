@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
+use App\Rules\Turnstile;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -16,11 +18,14 @@ class AuthController extends Controller
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
+            'cf-turnstile-response' => [new Turnstile],
         ], [
             'email.required' => 'Alamat email wajib diisi.',
             'email.email' => 'Format alamat email tidak valid.',
             'password.required' => 'Password wajib diisi.',
         ]);
+
+        $credentials = Arr::except($credentials, 'cf-turnstile-response');
 
         if (Auth::attempt($credentials)) {
             if (auth()->user()->role !== 'user') {
@@ -66,11 +71,14 @@ class AuthController extends Controller
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
+            'cf-turnstile-response' => [new Turnstile],
         ], [
             'email.required' => 'Alamat email wajib diisi.',
             'email.email' => 'Format alamat email tidak valid.',
             'password.required' => 'Password wajib diisi.',
         ]);
+
+        $credentials = Arr::except($credentials, 'cf-turnstile-response');
 
         if (Auth::attempt($credentials)) {
             if (auth()->user()->role !== 'admin') {

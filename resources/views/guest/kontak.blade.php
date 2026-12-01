@@ -273,6 +273,8 @@
                         @enderror
                     </div>
 
+                    <x-turnstile />
+
                     <div class="pt-2 text-center">
                         <button type="submit" data-i18n-key="kontak_submit_btn"
                             class="inline-flex items-center justify-center px-8 py-2.5 rounded-full bg-[#B11116] hover:bg-[#930d12] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-95">

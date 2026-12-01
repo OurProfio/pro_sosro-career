@@ -46,6 +46,8 @@
                     @enderror
                 </div>
 
+                <x-turnstile />
+
                 <div class="pt-2">
                     <button type="submit"
                         class="w-full bg-[#FFC72C] hover:bg-[#f0b815] text-gray-900 py-3.5 rounded-lg font-bold transition-all shadow-md hover:shadow-lg active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer">
