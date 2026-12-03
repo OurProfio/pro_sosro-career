@@ -46,9 +46,6 @@ return new class extends Migration
             $table->enum('has_applied_sosro', ['y', 'n'])->default('n');
             $table->string('previous_applied_position')->nullable();
             $table->string('previous_applied_year', 10)->nullable();
-            $table->string('bank_code', 20)->default('BCA');
-            $table->string('bank_account', 50)->nullable();
-            $table->string('account_name', 100)->nullable();
             $table->string('photo_url');
             $table->boolean('is_completed')->default(false);
             $table->timestamps();
