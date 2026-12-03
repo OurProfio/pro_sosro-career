@@ -138,15 +138,23 @@
                                 <p class="font-semibold text-slate-700">
                                     @switch($applicant->marital_status)
                                         @case('single')
-                                            Lajang
+                                            Belum Menikah
                                         @break
 
                                         @case('married')
                                             Menikah
                                         @break
 
+                                        @case('widow')
+                                            Duda
+                                        @break
+
+                                        @case('widower')
+                                            Janda
+                                        @break
+
                                         @case('divorced')
-                                            Cerai
+                                            Bercerai
                                         @break
 
                                         @case('widowed')

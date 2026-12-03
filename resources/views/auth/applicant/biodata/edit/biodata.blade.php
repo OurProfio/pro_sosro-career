@@ -334,13 +334,13 @@
                                     Belum Menikah</option>
                                 <option value="married"
                                     {{ old('marital_status', $applicant->marital_status) == 'married' ? 'selected' : '' }}>
-                                    Sudah Menikah</option>
-                                <option value="divorced"
-                                    {{ old('marital_status', $applicant->marital_status) == 'divorced' ? 'selected' : '' }}>
-                                    Cerai Hidup</option>
-                                <option value="widowed"
-                                    {{ old('marital_status', $applicant->marital_status) == 'widowed' ? 'selected' : '' }}>
-                                    Cerai Mati</option>
+                                    Menikah</option>
+                                <option value="widow"
+                                    {{ old('marital_status', $applicant->marital_status) == 'widow' ? 'selected' : '' }}>
+                                    Duda</option>
+                                <option value="widower"
+                                    {{ old('marital_status', $applicant->marital_status) == 'widower' ? 'selected' : '' }}>
+                                    Janda</option>
                             </select>
                             @error('marital_status')
                                 <x-input-error :message="$message" />

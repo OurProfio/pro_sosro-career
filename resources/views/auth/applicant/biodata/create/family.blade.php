@@ -77,6 +77,8 @@
                     @php
                         $isMarriedOrHasNuclear = in_array(auth()->user()->applicant->marital_status ?? 'single', [
                             'married',
+                            'widow',
+                            'widower',
                             'divorced',
                             'widowed',
                         ]);
@@ -130,8 +132,8 @@
                                             <option value="" disabled {{ $spouseMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
                                             <option value="single" {{ $spouseMaritalStatus === 'single' ? 'selected' : '' }}>Single</option>
                                             <option value="married" {{ $spouseMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
-                                            <option value="divorced" {{ $spouseMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
-                                            <option value="widowed" {{ $spouseMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                            <option value="widow" {{ $spouseMaritalStatus === 'widow' ? 'selected' : '' }}>Duda</option>
+                                            <option value="widower" {{ $spouseMaritalStatus === 'widower' ? 'selected' : '' }}>Janda</option>
                                         </select>
                                         @error('families.spouse.marital_status')
                                             <x-input-error :message="$message" />
@@ -274,8 +276,8 @@
                                                 class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.father_in_law.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                                 <option value="" {{ $filMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
                                                 <option value="married" {{ $filMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
-                                                <option value="divorced" {{ $filMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
-                                                <option value="widowed" {{ $filMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                                <option value="widow" {{ $filMaritalStatus === 'widow' ? 'selected' : '' }}>Duda</option>
+                                                <option value="widower" {{ $filMaritalStatus === 'widower' ? 'selected' : '' }}>Janda</option>
                                             </select>
                                             @error('families.father_in_law.marital_status')
                                                 <x-input-error :message="$message" />
@@ -382,8 +384,8 @@
                                                 class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.mother_in_law.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                                 <option value="" {{ $milMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
                                                 <option value="married" {{ $milMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
-                                                <option value="divorced" {{ $milMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
-                                                <option value="widowed" {{ $milMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                                <option value="widow" {{ $milMaritalStatus === 'widow' ? 'selected' : '' }}>Duda</option>
+                                                <option value="widower" {{ $milMaritalStatus === 'widower' ? 'selected' : '' }}>Janda</option>
                                             </select>
                                             @error('families.mother_in_law.marital_status')
                                                 <x-input-error :message="$message" />
@@ -525,8 +527,8 @@
                                                             <option value="" disabled {{ $childMaritalStatus === '' ? 'selected' : '' }}>Pilih Status Pernikahan</option>
                                                             <option value="single" {{ $childMaritalStatus === 'single' ? 'selected' : '' }}>Single</option>
                                                             <option value="married" {{ $childMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
-                                                            <option value="divorced" {{ $childMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
-                                                            <option value="widowed" {{ $childMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                                            <option value="widow" {{ $childMaritalStatus === 'widow' ? 'selected' : '' }}>Duda</option>
+                                                            <option value="widower" {{ $childMaritalStatus === 'widower' ? 'selected' : '' }}>Janda</option>
                                                         </select>
                                                         @error('families.children.'.$cIndex.'.marital_status')
                                                             <x-input-error :message="$message" />
@@ -655,8 +657,8 @@
                                         class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.father.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                         <option value="" disabled {{ $fatherMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
                                         <option value="married" {{ $fatherMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
-                                        <option value="divorced" {{ $fatherMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
-                                        <option value="widowed" {{ $fatherMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                        <option value="widow" {{ $fatherMaritalStatus === 'widow' ? 'selected' : '' }}>Duda</option>
+                                        <option value="widower" {{ $fatherMaritalStatus === 'widower' ? 'selected' : '' }}>Janda</option>
                                     </select>
                                     @error('families.father.marital_status')
                                         <x-input-error :message="$message" />
@@ -787,8 +789,8 @@
                                          class="w-full px-4 py-2.5 bg-white rounded-xl border @error('families.mother.marital_status') border-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                          <option value="" disabled {{ $motherMaritalStatus !== '' ? '' : 'selected' }}>Pilih Status Pernikahan</option>
                                          <option value="married" {{ $motherMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
-                                         <option value="divorced" {{ $motherMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
-                                         <option value="widowed" {{ $motherMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                         <option value="widow" {{ $motherMaritalStatus === 'widow' ? 'selected' : '' }}>Duda</option>
+                                         <option value="widower" {{ $motherMaritalStatus === 'widower' ? 'selected' : '' }}>Janda</option>
                                      </select>
                                      @error('families.mother.marital_status')
                                          <x-input-error :message="$message" />
@@ -951,8 +953,8 @@
                                                         <option value="" disabled {{ $siblingMaritalStatus === '' ? 'selected' : '' }}>Pilih Status Pernikahan</option>
                                                         <option value="single" {{ $siblingMaritalStatus === 'single' ? 'selected' : '' }}>Single</option>
                                                         <option value="married" {{ $siblingMaritalStatus === 'married' ? 'selected' : '' }}>Menikah</option>
-                                                        <option value="divorced" {{ $siblingMaritalStatus === 'divorced' ? 'selected' : '' }}>Cerai Hidup</option>
-                                                        <option value="widowed" {{ $siblingMaritalStatus === 'widowed' ? 'selected' : '' }}>Cerai Mati</option>
+                                                        <option value="widow" {{ $siblingMaritalStatus === 'widow' ? 'selected' : '' }}>Duda</option>
+                                                        <option value="widower" {{ $siblingMaritalStatus === 'widower' ? 'selected' : '' }}>Janda</option>
                                                     </select>
                                                     @error('families.siblings.'.$sIndex.'.marital_status')
                                                         <x-input-error :message="$message" />
@@ -1130,8 +1132,8 @@
                                 <option value="" disabled selected>Pilih Status Pernikahan</option>
                                 <option value="single">Single</option>
                                 <option value="married">Menikah</option>
-                                <option value="divorced">Cerai Hidup</option>
-                                <option value="widowed">Cerai Mati</option>
+                                <option value="widow">Duda</option>
+                                <option value="widower">Janda</option>
                             </select>
                         </div>
                         <div class="space-y-1.5">
@@ -1222,8 +1224,8 @@
                                 <option value="" disabled selected>Pilih Status Pernikahan</option>
                                 <option value="single">Single</option>
                                 <option value="married">Menikah</option>
-                                <option value="divorced">Cerai Hidup</option>
-                                <option value="widowed">Cerai Mati</option>
+                                <option value="widow">Duda</option>
+                                <option value="widower">Janda</option>
                             </select>
                         </div>
                         <div class="space-y-1.5">

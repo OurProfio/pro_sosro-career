@@ -14,10 +14,10 @@ class ApplicantFamily extends Model
     use HasFactory;
 
     public const MARITAL_STATUS_LABELS = [
-        'single' => 'Single',
+        'single' => 'Belum Menikah',
         'married' => 'Menikah',
-        'divorced' => 'Cerai Hidup',
-        'widowed' => 'Cerai Mati',
+        'widow' => 'Duda',
+        'widower' => 'Janda',
     ];
 
     public const CONDITION_LABELS = [
@@ -27,7 +27,12 @@ class ApplicantFamily extends Model
 
     public function maritalStatusLabel(): ?string
     {
-        return self::MARITAL_STATUS_LABELS[$this->marital_status] ?? null;
+        return self::MARITAL_STATUS_LABELS[$this->marital_status]
+            ?? match ($this->marital_status) {
+                'divorced' => 'Bercerai',
+                'widowed' => 'Duda / Janda',
+                default => null,
+            };
     }
 
     public function conditionLabel(): string

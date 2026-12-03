@@ -409,13 +409,13 @@
                                     Belum Menikah</option>
                                 <option value="married"
                                     {{ old('marital_status', auth()->user()->applicant->marital_status ?? '') == 'married' ? 'selected' : '' }}>
-                                    Sudah Menikah</option>
-                                <option value="divorced"
-                                    {{ old('marital_status', auth()->user()->applicant->marital_status ?? '') == 'divorced' ? 'selected' : '' }}>
-                                    Cerai Hidup</option>
-                                <option value="widowed"
-                                    {{ old('marital_status', auth()->user()->applicant->marital_status ?? '') == 'widowed' ? 'selected' : '' }}>
-                                    Cerai Mati</option>
+                                    Menikah</option>
+                                <option value="widow"
+                                    {{ old('marital_status', auth()->user()->applicant->marital_status ?? '') == 'widow' ? 'selected' : '' }}>
+                                    Duda</option>
+                                <option value="widower"
+                                    {{ old('marital_status', auth()->user()->applicant->marital_status ?? '') == 'widower' ? 'selected' : '' }}>
+                                    Janda</option>
                             </select>
                             @error('marital_status')
                                 <x-input-error :message="$message" />
@@ -424,14 +424,14 @@
 
                         @php
                             $currentMaritalStatus = old('marital_status', auth()->user()->applicant->marital_status ?? '');
-                            $maritalDateLabelText = in_array($currentMaritalStatus, ['divorced', 'widowed']) ? 'Tahun Cerai' : 'Tahun Menikah';
+                            $maritalDateLabelText = in_array($currentMaritalStatus, ['widow', 'widower', 'divorced', 'widowed']) ? 'Tahun Cerai' : 'Tahun Menikah';
                         @endphp
-                        <div id="maritalDateWrapper" class="space-y-1.5 md:col-span-2 {{ in_array($currentMaritalStatus, ['married', 'divorced', 'widowed']) ? '' : 'hidden' }}">
+                        <div id="maritalDateWrapper" class="space-y-1.5 md:col-span-2 {{ in_array($currentMaritalStatus, ['married', 'widow', 'widower', 'divorced', 'widowed']) ? '' : 'hidden' }}">
                             <label id="maritalDateLabel" for="marital_date" class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                 <span id="maritalDateLabelText">{{ $maritalDateLabelText }}</span> <span class="text-[#B11116]">*</span>
                             </label>
                             <input id="marital_date" name="marital_date" type="number" min="1950" max="{{ date('Y') }}"
-                                {{ in_array($currentMaritalStatus, ['married', 'divorced', 'widowed']) ? 'required' : '' }}
+                                {{ in_array($currentMaritalStatus, ['married', 'widow', 'widower', 'divorced', 'widowed']) ? 'required' : '' }}
                                 placeholder="Contoh: 2020"
                                 value="{{ old('marital_date', auth()->user()->applicant->marital_date ?? '') }}"
                                 class="w-full px-4 py-2.5 bg-white rounded-xl border @error('marital_date') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
@@ -1298,7 +1298,7 @@
             const labelText = document.getElementById('maritalDateLabelText');
             const input = document.getElementById('marital_date');
             if (!wrapper) return;
-            if (['married', 'divorced', 'widowed'].includes(status)) {
+            if (['married', 'widow', 'widower', 'divorced', 'widowed'].includes(status)) {
                 wrapper.classList.remove('hidden');
                 if (labelText) {
                     labelText.textContent = status === 'married' ? 'Tahun Menikah' : 'Tahun Cerai';

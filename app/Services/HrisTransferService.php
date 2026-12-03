@@ -35,7 +35,7 @@ class HrisTransferService
             'expectation',
         ]);
 
-        $applicantId = $this->generateApplicantId($applicant);
+        $applicantId = $this->generateApplicantId();
 
         // 1. Personal Data (THRMAPPPERSONALDATA)
         $personalData = $this->syncPersonalData($applicant, $applicantId, $extraData);
@@ -62,13 +62,34 @@ class HrisTransferService
 
     /**
      * Generate a unique and formatted APPLICANT_ID for HRIS.
+     * Format: APL + 2-digit year + 2-digit month + 7-digit yearly running number (resets every year).
      */
-    protected function generateApplicantId(Applicant $applicant): string
+    protected function generateApplicantId(): string
     {
-        $yearMonth = date('Ym');
-        $id = str_pad((string) $applicant->id, 5, '0', STR_PAD_LEFT);
+        $now = now();
+        $year = $now->format('y');
+        $month = $now->format('m');
+        $yearPrefix = "APL{$year}";
 
-        return "APL{$yearMonth}{$id}";
+        $latestApplicantId = ThrmAppPersonalData::query()
+            ->where('APPLICANT_ID', 'like', "{$yearPrefix}%")
+            ->whereRaw('LENGTH(APPLICANT_ID) = 14')
+            ->orderByRaw('SUBSTR(APPLICANT_ID, 8, 7) DESC')
+            ->lockForUpdate()
+            ->value('APPLICANT_ID');
+
+        $lastSequence = 0;
+        if (is_string($latestApplicantId)) {
+            $suffix = substr($latestApplicantId, -7);
+            if (ctype_digit($suffix)) {
+                $lastSequence = (int) $suffix;
+            }
+        }
+
+        $nextSequence = $lastSequence + 1;
+        $runningNumber = str_pad((string) $nextSequence, 7, '0', STR_PAD_LEFT);
+
+        return "APL{$year}{$month}{$runningNumber}";
     }
 
     /**
@@ -78,11 +99,7 @@ class HrisTransferService
     {
         $name = $this->splitName($applicant->name ?? '');
 
-        $genderVal = match (strtolower((string) $applicant->gender)) {
-            'l' => 1,
-            'p' => 0,
-            default => null,
-        };
+        $genderVal = $this->mapGender($applicant->gender);
 
         $requestCode = ! empty($extraData['request_code'])
             ? strtoupper(trim((string) $extraData['request_code']))
@@ -96,6 +113,9 @@ class HrisTransferService
             : null;
 
         $biodataCompletedAt = $applicant->updated_at ?? $applicant->created_at ?? now();
+        $authUser = auth()->user();
+        $adminName = mb_substr((string) ($authUser?->admin?->name ?? $authUser?->email ?? 'Admin'), 0, 50);
+        $confirmedAt = now();
 
         return ThrmAppPersonalData::updateOrCreate(
             ['APPLICANT_ID' => $applicantId],
@@ -108,7 +128,7 @@ class HrisTransferService
                 'RELIGION_ID' => $applicant->religion,
                 'BIRTH_PLACE' => $applicant->place_of_birth,
                 'DATE_OF_BIRTH' => $applicant->date_of_birth ? date('Y-m-d H:i:s', strtotime($applicant->date_of_birth)) : null,
-                'MARITAL_STATUS' => $this->mapMaritalStatus($applicant->marital_status),
+                'MARITAL_STATUS' => $this->mapMaritalStatus($applicant->marital_status, $applicant->gender),
                 'ADDRESS1' => $applicant->address_ktp,
                 'ZIPCODE1' => $applicant->postal_code_ktp,
                 'COUNTRY1' => 'ID',
@@ -153,7 +173,9 @@ class HrisTransferService
                 'UPDATEDDATE' => $biodataCompletedAt,
                 'CREATEDBY' => 'SYSTEM',
                 'UPDATEDBY' => 'SYSTEM',
-                'USER_INPUT' => auth()->user()?->name ?? 'Admin',
+                'USER_INPUT' => $adminName,
+                'CONFIRMBY' => $adminName,
+                'CONFIRMDATE' => $confirmedAt,
             ]
         );
     }
@@ -166,26 +188,24 @@ class HrisTransferService
         ThrmAppFamily::where('APPLICANT_ID', $applicantId)->delete();
 
         foreach ($applicant->families as $family) {
-            $familyGender = match (strtolower((string) $family->gender)) {
-                'l' => '1',
-                'p' => '0',
-                default => null,
-            };
+            $resolvedGenderCode = $this->resolveFamilyGenderCode($family, $applicant);
+            $familyGender = (string) $this->mapGender($resolvedGenderCode);
 
             $relationshipId = $family->relationship_id
-                ?? ApplicantFamily::resolveRelationshipId($family->relationship, $family->gender);
+                ?? ApplicantFamily::resolveRelationshipId($family->relationship, $resolvedGenderCode);
 
             $edutypeId = $family->edutype_id
                 ?? ApplicantFamily::resolveEdutypeId($family->education);
 
-            $mappedFamilyMaritalStatus = $this->mapMaritalStatus($family->marital_status);
-            $familyMaritalStatus = $mappedFamilyMaritalStatus !== null
-                ? (string) $mappedFamilyMaritalStatus
-                : (in_array(
+            if (filled($family->marital_status)) {
+                $familyMaritalStatus = (string) $this->mapMaritalStatus($family->marital_status, $resolvedGenderCode);
+            } else {
+                $familyMaritalStatus = in_array(
                     strtolower((string) $family->relationship),
                     ['father', 'mother', 'spouse', 'father_in_law', 'mother_in_law'],
                     true
-                ) ? '1' : null);
+                ) ? '1' : '0';
+            }
 
             ThrmAppFamily::create([
                 'APPLICANT_ID' => $applicantId,
@@ -380,16 +400,50 @@ class HrisTransferService
     }
 
     /**
-     * Map marital status to integer code.
+     * Map gender to HRIS integer code (1 = Laki-laki, 0 = Perempuan, never null).
      */
-    protected function mapMaritalStatus(?string $status): ?int
+    protected function mapGender(?string $gender): int
     {
-        return match (strtolower((string) $status)) {
-            'single' => 0,
-            'married' => 1,
-            'divorced' => 2,
-            'widowed' => 3,
-            default => null,
+        return match (strtolower(trim((string) $gender))) {
+            'l', '1', 'm', 'male' => 1,
+            default => 0,
+        };
+    }
+
+    /**
+     * Resolve web gender code ('l' or 'p') for a family member, inferring from relationship when empty.
+     */
+    protected function resolveFamilyGenderCode(ApplicantFamily $family, Applicant $applicant): string
+    {
+        $raw = strtolower(trim((string) $family->gender));
+        if (in_array($raw, ['l', 'p'], true)) {
+            return $raw;
+        }
+
+        return match (strtolower((string) $family->relationship)) {
+            'father', 'father_in_law' => 'l',
+            'mother', 'mother_in_law' => 'p',
+            'spouse' => strtolower((string) $applicant->gender) === 'l' ? 'p' : 'l',
+            default => 'p',
+        };
+    }
+
+    /**
+     * Map marital status to HRIS THRMMaritalStatus integer code (never null).
+     * 0 = Single (Lajang), 1 = Married (Menikah), 2 = Widow (Duda), 3 = Widower (Janda), 4 = Divorce (Bercerai).
+     */
+    protected function mapMaritalStatus(?string $status, ?string $gender = null): int
+    {
+        $normalized = strtolower(trim((string) $status));
+
+        return match ($normalized) {
+            '0', 'single', 'lajang' => 0,
+            '1', 'married', 'menikah' => 1,
+            '2', 'widow', 'duda' => 2,
+            '3', 'widower', 'janda' => 3,
+            '4', 'divorced', 'divorce', 'bercerai' => 4,
+            'widowed' => strtolower((string) $gender) === 'p' ? 3 : 2,
+            default => 0,
         };
     }
 

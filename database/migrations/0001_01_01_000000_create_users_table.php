@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('password');
             $table->enum('role', ['admin', 'user'])->default('user');
             $table->boolean('is_active')->default(true);
+            $table->string('last_login_ip', 45)->nullable();
+            $table->timestamp('last_login_at')->nullable();
             $table->timestamps();
         });
 
