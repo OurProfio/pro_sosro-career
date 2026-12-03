@@ -74,7 +74,7 @@ class StoreApplicantFamilyRequest extends FormRequest
         $rules = [
             'families.father.name' => ['required', 'string', 'max:255'],
             'families.father.status' => ['required', 'in:alive,deceased'],
-            'families.father.marital_status' => ['required', 'in:married,divorced,widowed'],
+            'families.father.marital_status' => ['required', 'in:married,widow,widower'],
             'families.father.place_of_birth' => ['required', 'string', 'max:100'],
             'families.father.date_of_birth' => ['required', 'date', 'before_or_equal:'.$maxAdultBirthDate],
             'families.father.education' => ['required', 'string', 'max:100'],
@@ -85,7 +85,7 @@ class StoreApplicantFamilyRequest extends FormRequest
             'families.father.family_type' => ['required', 'in:biological'],
             'families.mother.name' => ['required', 'string', 'max:255'],
             'families.mother.status' => ['required', 'in:alive,deceased'],
-            'families.mother.marital_status' => ['required', 'in:married,divorced,widowed'],
+            'families.mother.marital_status' => ['required', 'in:married,widow,widower'],
             'families.mother.place_of_birth' => ['required', 'string', 'max:100'],
             'families.mother.date_of_birth' => ['required', 'date', 'before_or_equal:'.$maxAdultBirthDate],
             'families.mother.education' => ['required', 'string', 'max:100'],
@@ -97,7 +97,7 @@ class StoreApplicantFamilyRequest extends FormRequest
             'families.siblings' => ['nullable', 'array'],
             'families.siblings.*.name' => ['required', 'string', 'max:255'],
             'families.siblings.*.status' => ['required', 'in:alive,deceased'],
-            'families.siblings.*.marital_status' => ['required', 'in:single,married,divorced,widowed'],
+            'families.siblings.*.marital_status' => ['required', 'in:single,married,widow,widower'],
             'families.siblings.*.place_of_birth' => ['required', 'string', 'max:100'],
             'families.siblings.*.date_of_birth' => ['required', 'date', 'before:today'],
             'families.siblings.*.education' => ['required', 'string', 'max:100'],
@@ -111,10 +111,10 @@ class StoreApplicantFamilyRequest extends FormRequest
         ];
 
         $maritalStatus = auth()->user()->applicant->marital_status ?? 'single';
-        if (in_array($maritalStatus, ['married', 'divorced', 'widowed'])) {
+        if (in_array($maritalStatus, ['married', 'widow', 'widower', 'divorced', 'widowed'])) {
             $rules['families.spouse.name'] = ['required', 'string', 'max:255'];
             $rules['families.spouse.status'] = ['required', 'in:alive,deceased'];
-            $rules['families.spouse.marital_status'] = ['required', 'in:single,married,divorced,widowed'];
+            $rules['families.spouse.marital_status'] = ['required', 'in:single,married,widow,widower'];
             $rules['families.spouse.place_of_birth'] = ['required', 'string', 'max:100'];
             $rules['families.spouse.date_of_birth'] = ['required', 'date', 'before_or_equal:'.$maxAdultBirthDate];
             $rules['families.spouse.education'] = ['required', 'string', 'max:100'];
@@ -127,7 +127,7 @@ class StoreApplicantFamilyRequest extends FormRequest
             $rules['families.children'] = ['nullable', 'array', 'max:3'];
             $rules['families.children.*.name'] = ['required', 'string', 'max:255'];
             $rules['families.children.*.status'] = ['required', 'in:alive,deceased'];
-            $rules['families.children.*.marital_status'] = ['required', 'in:single,married,divorced,widowed'];
+            $rules['families.children.*.marital_status'] = ['required', 'in:single,married,widow,widower'];
             $rules['families.children.*.place_of_birth'] = ['required', 'string', 'max:100'];
             $rules['families.children.*.date_of_birth'] = ['required', 'date', 'before:today'];
             $rules['families.children.*.education'] = ['required', 'string', 'max:100'];
@@ -140,7 +140,7 @@ class StoreApplicantFamilyRequest extends FormRequest
 
             $rules['families.father_in_law.name'] = ['nullable', 'string', 'max:255'];
             $rules['families.father_in_law.status'] = ['nullable', 'in:alive,deceased'];
-            $rules['families.father_in_law.marital_status'] = ['nullable', 'in:married,divorced,widowed'];
+            $rules['families.father_in_law.marital_status'] = ['nullable', 'in:married,widow,widower'];
             $rules['families.father_in_law.place_of_birth'] = ['nullable', 'string', 'max:100'];
             $rules['families.father_in_law.date_of_birth'] = ['nullable', 'date', 'before_or_equal:'.$maxAdultBirthDate];
             $rules['families.father_in_law.education'] = ['nullable', 'string', 'max:100'];
@@ -153,7 +153,7 @@ class StoreApplicantFamilyRequest extends FormRequest
 
             $rules['families.mother_in_law.name'] = ['nullable', 'string', 'max:255'];
             $rules['families.mother_in_law.status'] = ['nullable', 'in:alive,deceased'];
-            $rules['families.mother_in_law.marital_status'] = ['nullable', 'in:married,divorced,widowed'];
+            $rules['families.mother_in_law.marital_status'] = ['nullable', 'in:married,widow,widower'];
             $rules['families.mother_in_law.place_of_birth'] = ['nullable', 'string', 'max:100'];
             $rules['families.mother_in_law.date_of_birth'] = ['nullable', 'date', 'before_or_equal:'.$maxAdultBirthDate];
             $rules['families.mother_in_law.education'] = ['nullable', 'string', 'max:100'];

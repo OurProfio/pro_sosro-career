@@ -342,6 +342,8 @@
                     @php
                         $isMarriedOrHasNuclear = in_array(auth()->user()->applicant->marital_status ?? 'single', [
                             'married',
+                            'widow',
+                            'widower',
                             'divorced',
                             'widowed',
                         ]);

@@ -33,7 +33,7 @@ return new class extends Migration
             $table->string('instagram')->nullable();
             $table->string('linkedin')->nullable();
             $table->json('driver_licenses')->nullable();
-            $table->enum('marital_status', ['single', 'married', 'divorced', 'widowed']);
+            $table->string('marital_status', 20)->default('single');
             $table->string('marital_date', 10)->nullable();
             $table->string('postal_code_ktp', 10)->nullable();
             $table->string('postal_code_domisili', 10)->nullable();

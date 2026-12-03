@@ -16,25 +16,6 @@ return new class extends Migration
             DB::statement('SET SESSION innodb_strict_mode = 0');
         }
 
-        if (Schema::hasTable('applicants') && ! Schema::hasColumn('applicants', 'postal_code_ktp')) {
-            Schema::table('applicants', function (Blueprint $table) {
-                $table->string('postal_code_ktp', 10)->nullable()->after('address_ktp');
-                $table->string('postal_code_domisili', 10)->nullable()->after('address_domisili');
-                $table->string('emergency_contact_name')->nullable()->after('postal_code_domisili');
-                $table->string('emergency_contact_relationship')->nullable()->after('emergency_contact_name');
-                $table->string('emergency_contact_phone')->nullable()->after('emergency_contact_relationship');
-                $table->date('marital_date')->nullable()->after('marital_status');
-            });
-        }
-
-        if (Schema::hasTable('applicant_work_expriences') && ! Schema::hasColumn('applicant_work_expriences', 'company_phone')) {
-            Schema::table('applicant_work_expriences', function (Blueprint $table) {
-                $table->string('company_phone')->nullable()->after('company_name');
-                $table->string('reference_position')->nullable()->after('reference_name');
-                $table->string('reference_phone')->nullable()->after('reference_position');
-            });
-        }
-
         Schema::create('thrm_app_personal_data', function (Blueprint $table) {
             $table->engine = 'InnoDB ROW_FORMAT=DYNAMIC';
 

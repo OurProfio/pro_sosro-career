@@ -271,13 +271,13 @@ it('saves marital_status and condition for every family member including sibling
     $payload = [
         'families' => [
             'father' => [
-                'name' => 'Budi', 'status' => 'deceased', 'marital_status' => 'widowed',
+                'name' => 'Budi', 'status' => 'deceased', 'marital_status' => 'widow',
                 'place_of_birth' => 'Jakarta', 'date_of_birth' => '1965-01-01',
                 'education' => 'SMA', 'work' => 'Pensiunan', 'phone_number' => '081234567890',
                 'relationship' => 'father', 'family_type' => 'biological',
             ],
             'mother' => [
-                'name' => 'Siti', 'status' => 'alive', 'marital_status' => 'widowed',
+                'name' => 'Siti', 'status' => 'alive', 'marital_status' => 'widower',
                 'place_of_birth' => 'Bandung', 'date_of_birth' => '1968-01-01',
                 'education' => 'SMA', 'work' => 'Ibu Rumah Tangga', 'phone_number' => '081234567891',
                 'relationship' => 'mother', 'family_type' => 'biological',
@@ -289,13 +289,13 @@ it('saves marital_status and condition for every family member including sibling
                 'relationship' => 'spouse', 'family_type' => 'nuclear',
             ],
             'father_in_law' => [
-                'name' => 'Hendra', 'status' => 'alive', 'marital_status' => 'divorced',
+                'name' => 'Hendra', 'status' => 'alive', 'marital_status' => 'widow',
                 'place_of_birth' => 'Solo', 'date_of_birth' => '1962-03-04',
                 'education' => 'S1', 'work' => 'Wiraswasta', 'phone_number' => '081234567893',
                 'relationship' => 'father_in_law', 'family_type' => 'nuclear', 'gender' => 'l',
             ],
             'mother_in_law' => [
-                'name' => 'Dewi', 'status' => 'deceased', 'marital_status' => 'divorced',
+                'name' => 'Dewi', 'status' => 'deceased', 'marital_status' => 'widower',
                 'place_of_birth' => 'Yogyakarta', 'date_of_birth' => '1964-06-07',
                 'education' => 'SMA', 'work' => 'Ibu Rumah Tangga', 'phone_number' => '081234567894',
                 'relationship' => 'mother_in_law', 'family_type' => 'nuclear', 'gender' => 'p',
@@ -308,7 +308,7 @@ it('saves marital_status and condition for every family member including sibling
                     'relationship' => 'sibling', 'family_type' => 'biological',
                 ],
                 [
-                    'name' => 'Doni', 'gender' => 'l', 'status' => 'deceased', 'marital_status' => 'divorced',
+                    'name' => 'Doni', 'gender' => 'l', 'status' => 'deceased', 'marital_status' => 'widow',
                     'place_of_birth' => 'Jakarta', 'date_of_birth' => '1992-08-12',
                     'education' => 'S1', 'work' => 'Karyawan', 'phone_number' => '081234567896',
                     'relationship' => 'sibling', 'family_type' => 'biological',
@@ -333,25 +333,25 @@ it('saves marital_status and condition for every family member including sibling
     $applicantId = $this->user->applicant->id;
 
     $this->assertDatabaseHas('applicant_families', [
-        'applicant_id' => $applicantId, 'relationship' => 'father', 'status' => 'deceased', 'marital_status' => 'widowed',
+        'applicant_id' => $applicantId, 'relationship' => 'father', 'status' => 'deceased', 'marital_status' => 'widow',
     ]);
     $this->assertDatabaseHas('applicant_families', [
-        'applicant_id' => $applicantId, 'relationship' => 'mother', 'status' => 'alive', 'marital_status' => 'widowed',
+        'applicant_id' => $applicantId, 'relationship' => 'mother', 'status' => 'alive', 'marital_status' => 'widower',
     ]);
     $this->assertDatabaseHas('applicant_families', [
         'applicant_id' => $applicantId, 'relationship' => 'spouse', 'status' => 'alive', 'marital_status' => 'married',
     ]);
     $this->assertDatabaseHas('applicant_families', [
-        'applicant_id' => $applicantId, 'relationship' => 'father_in_law', 'status' => 'alive', 'marital_status' => 'divorced',
+        'applicant_id' => $applicantId, 'relationship' => 'father_in_law', 'status' => 'alive', 'marital_status' => 'widow',
     ]);
     $this->assertDatabaseHas('applicant_families', [
-        'applicant_id' => $applicantId, 'relationship' => 'mother_in_law', 'status' => 'deceased', 'marital_status' => 'divorced',
+        'applicant_id' => $applicantId, 'relationship' => 'mother_in_law', 'status' => 'deceased', 'marital_status' => 'widower',
     ]);
     $this->assertDatabaseHas('applicant_families', [
         'applicant_id' => $applicantId, 'relationship' => 'sibling', 'name' => 'RINA', 'status' => 'alive', 'marital_status' => 'single',
     ]);
     $this->assertDatabaseHas('applicant_families', [
-        'applicant_id' => $applicantId, 'relationship' => 'sibling', 'name' => 'DONI', 'status' => 'deceased', 'marital_status' => 'divorced',
+        'applicant_id' => $applicantId, 'relationship' => 'sibling', 'name' => 'DONI', 'status' => 'deceased', 'marital_status' => 'widow',
     ]);
     $this->assertDatabaseHas('applicant_families', [
         'applicant_id' => $applicantId, 'relationship' => 'child', 'name' => 'BIMA', 'status' => 'alive', 'marital_status' => 'single',

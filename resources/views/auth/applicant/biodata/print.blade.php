@@ -115,10 +115,12 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
 
                 if (!empty($f->marital_status)) {
                     $statusKawin = match ($f->marital_status) {
-                        'single' => 'SINGLE',
+                        'single' => 'BELUM MENIKAH',
                         'married' => 'MENIKAH',
-                        'divorced' => 'CERAI HIDUP',
-                        'widowed' => 'CERAI MATI',
+                        'widow' => 'DUDA',
+                        'widower' => 'JANDA',
+                        'divorced' => 'BERCERAI',
+                        'widowed' => 'DUDA / JANDA',
                         default => strtoupper((string) $f->marital_status),
                     };
                 } elseif (in_array($f->relationship, ['father', 'mother'])) {
@@ -131,6 +133,8 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
                     }
                 } elseif ($f->relationship === 'spouse') {
                     $statusKawin = match ($applicant->marital_status) {
+                        'widow' => 'DUDA',
+                        'widower' => 'JANDA',
                         'divorced' => 'BERCERAI',
                         'widowed' => 'MENINGGAL',
                         default => 'MENIKAH',
@@ -287,7 +291,7 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
 {!! $R('Instagram', $I(163, $applicant->instagram) . '<span class="w" style="margin-left:8px;width:60px">LinkedIn :</span>' . $I(0, $applicant->linkedin)) !!}
 {!! $R('Agama', $I(163, $applicant->religion_name ?? $applicant->religion)) !!}
 <div class="r" style="height:19px"><span class="l">Status Perkawinan<sup>*)</sup></span><span class="c">:</span><label class="w" style="width:200px"><input type="checkbox" disabled @checked($marital === 'single')>single/bertunangan</label><label class="w" style="width:100px"><input type="checkbox" disabled @checked($marital === 'married')>menikah, sejak</label><span class="c">:</span>{!! $I(100, $marital === 'married' ? $maritalYear : '') !!}</div>
-<div class="r" style="height:17px"><span class="l"></span><span class="c"></span><i class="sm w" style="width:200px;margin-left:3px"><sup>*)</sup> pilih (v) salah satu</i><label class="w" style="width:100px"><input type="checkbox" disabled @checked(in_array($marital, ['divorced', 'widowed']))>bercerai, sejak</label><span class="c">:</span>{!! $I(100, in_array($marital, ['divorced', 'widowed']) ? $maritalYear : '') !!}</div>
+<div class="r" style="height:17px"><span class="l"></span><span class="c"></span><i class="sm w" style="width:200px;margin-left:3px"><sup>*)</sup> pilih (v) salah satu</i><label class="w" style="width:100px"><input type="checkbox" disabled @checked(in_array($marital, ['widow', 'widower', 'divorced', 'widowed']))>bercerai, sejak</label><span class="c">:</span>{!! $I(100, in_array($marital, ['widow', 'widower', 'divorced', 'widowed']) ? $maritalYear : '') !!}</div>
 {!! $R('No. KTP', $I(192, $applicant->nik)) !!}
 <div class="r" style="margin-top:8px"><b>Emergency Contacts</b></div>
 @php

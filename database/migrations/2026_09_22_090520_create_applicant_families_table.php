@@ -27,6 +27,7 @@ return new class extends Migration
             $table->enum('gender', ['l', 'p'])->nullable();
             $table->enum('family_type', ['biological', 'nuclear']);
             $table->enum('status', ['alive', 'deceased', 'divorced'])->default('alive');
+            $table->string('marital_status', 20)->nullable();
             $table->timestamps();
 
             $table->foreign('edutype_id')->references('EDUTYPE_ID')->on('thrm_education')->nullOnDelete();

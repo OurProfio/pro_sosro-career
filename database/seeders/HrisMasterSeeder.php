@@ -21,6 +21,7 @@ class HrisMasterSeeder extends Seeder
             TLineOfBusinessSeeder::class,
             ThrmPositionSeeder::class,
             ThrmListGradeSeeder::class,
+            ThrmMaritalStatusSeeder::class,
         ]);
     }
 

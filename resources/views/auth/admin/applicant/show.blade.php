@@ -17,7 +17,9 @@
         $maritalLabel = match ($applicant->marital_status) {
             'single' => 'Belum Menikah',
             'married' => 'Menikah',
-            'divorced' => 'Cerai',
+            'widow' => 'Duda',
+            'widower' => 'Janda',
+            'divorced' => 'Bercerai',
             'widowed' => 'Duda/Janda',
             default => '-',
         };
