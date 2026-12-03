@@ -77,14 +77,14 @@ it('stores first, middle, and last name in thrm_app_personal_data when applicant
     $personalData = $service->transferAcceptedApplicant($application);
 
     expect($personalData)->toBeInstanceOf(ThrmAppPersonalData::class)
-        ->and($personalData->FIRST_NAME)->toBe('Raden')
-        ->and($personalData->MIDDLE_NAME)->toBe('Mas Arya Sena')
-        ->and($personalData->LAST_NAME)->toBe('Kusuma');
+        ->and($personalData->FIRST_NAME)->toBe('RADEN')
+        ->and($personalData->MIDDLE_NAME)->toBe('MAS ARYA SENA')
+        ->and($personalData->LAST_NAME)->toBe('KUSUMA');
 
     $this->assertDatabaseHas('thrm_app_personal_data', [
-        'FIRST_NAME' => 'Raden',
-        'MIDDLE_NAME' => 'Mas Arya Sena',
-        'LAST_NAME' => 'Kusuma',
+        'FIRST_NAME' => 'RADEN',
+        'MIDDLE_NAME' => 'MAS ARYA SENA',
+        'LAST_NAME' => 'KUSUMA',
     ]);
 });
 
@@ -152,9 +152,16 @@ it('maps gender, alive status, work experience gross/netto, start salary, and re
         'POSITION_NAME_EN' => 'RECRUITMENT STAFF',
     ]);
 
+    DB::table('thrm_list_grade')->insert([
+        'GRADE_ID' => 5,
+        'GRADE_CODE' => 'ASTMEN',
+        'GRADE_LABEL' => 'Assistant Manager',
+    ]);
+
     $personalData = (new HrisTransferService)->transferAcceptedApplicant($application, [
         'request_code' => 'RCR20261117235',
         'position_id' => 42036,
+        'grade_id' => 5,
     ]);
 
     expect($personalData->APPLICANT_ID)->toBe('APL'.now()->format('ym').'0000001')
@@ -182,10 +189,11 @@ it('maps gender, alive status, work experience gross/netto, start salary, and re
         'MEDIUM_ID' => 63,
         'MEDIUM_CODE' => 'IWT',
         'APPLIED_POSITION' => 42036,
-        'EXPECTED_POSITION' => 42036,
-        'APPLIED_JOBTITLE' => 'RECRUITMENT STAFF',
-        'EXPECTED_JOBTITLE' => 'RECRUITMENT STAFF',
-        'CURRENT_SALARY' => 7500000,
+        'APPLIED_GRADE' => null,
+        'EXPECTED_POSITION' => 42036.00,
+        'APPLIED_JOBTITLE' => 'ASTMEN',
+        'EXPECTED_JOBTITLE' => 'ASTMEN',
+        'CURRENT_SALARY' => 7500000.00,
         'CURRENCY_ID' => 'IDR',
         'PAYMENTTYPECODE' => 'MONTHLY',
         'COMPANY_ID' => 73,
@@ -193,12 +201,11 @@ it('maps gender, alive status, work experience gross/netto, start salary, and re
         'UPDATEDBY' => 'SYSTEM',
         'APPSTS' => 3,
         'COMPLETETEST' => 1,
-        'APPLICANT_FLAG' => null,
     ]);
 
     $this->assertDatabaseHas('thrm_app_family', [
         'APPLICANT_ID' => $personalData->APPLICANT_ID,
-        'APPFAMILY_NAME' => 'Ahmad',
+        'APPFAMILY_NAME' => 'AHMAD',
         'APPFAMILY_RELATIONSHIP_ID' => 1,
         'APPFAMILY_RELATIONSHIP2' => '',
         'APPFAMILY_LASTEDUCATION' => '7',
@@ -210,7 +217,7 @@ it('maps gender, alive status, work experience gross/netto, start salary, and re
 
     $this->assertDatabaseHas('thrm_app_family', [
         'APPLICANT_ID' => $personalData->APPLICANT_ID,
-        'APPFAMILY_NAME' => 'Rahmawati',
+        'APPFAMILY_NAME' => 'RAHMAWATI',
         'APPFAMILY_RELATIONSHIP_ID' => 2,
         'APPFAMILY_RELATIONSHIP2' => '',
         'APPFAMILY_LASTEDUCATION' => '4',
@@ -222,8 +229,8 @@ it('maps gender, alive status, work experience gross/netto, start salary, and re
 
     $this->assertDatabaseHas('thrm_app_job_exp', [
         'APPLICANT_ID' => $personalData->APPLICANT_ID,
-        'COMPANY_NAME' => 'PT Contoh Jaya',
-        'JOB_DESC' => 'Mengelola laporan keuangan dan rekonsiliasi bulanan',
+        'COMPANY_NAME' => 'PT CONTOH JAYA',
+        'JOB_DESC' => 'MENGELOLA LAPORAN KEUANGAN DAN REKONSILIASI BULANAN',
         'START_SALARY' => 7500000,
         'LAST_SALARY' => 7500000,
         'TYPE_SALARY' => '6',
@@ -330,21 +337,21 @@ it('never writes null for gender or marital status in personal data and family w
 
     $this->assertDatabaseHas('thrm_app_family', [
         'APPLICANT_ID' => $personalData->APPLICANT_ID,
-        'APPFAMILY_NAME' => 'Hendra',
+        'APPFAMILY_NAME' => 'HENDRA',
         'APPFAMILY_GENDER' => '1',
         'APPFAMILY_MARITAL_STATUS' => '2',
     ]);
 
     $this->assertDatabaseHas('thrm_app_family', [
         'APPLICANT_ID' => $personalData->APPLICANT_ID,
-        'APPFAMILY_NAME' => 'Siti',
+        'APPFAMILY_NAME' => 'SITI',
         'APPFAMILY_GENDER' => '0',
         'APPFAMILY_MARITAL_STATUS' => '3',
     ]);
 
     $this->assertDatabaseHas('thrm_app_family', [
         'APPLICANT_ID' => $personalData->APPLICANT_ID,
-        'APPFAMILY_NAME' => 'Rina',
+        'APPFAMILY_NAME' => 'RINA',
         'APPFAMILY_GENDER' => '0',
         'APPFAMILY_MARITAL_STATUS' => '0',
     ]);

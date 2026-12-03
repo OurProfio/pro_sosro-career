@@ -120,49 +120,53 @@ class HrisTransferService
         return ThrmAppPersonalData::updateOrCreate(
             ['APPLICANT_ID' => $applicantId],
             [
-                'FIRST_NAME' => $name['first'],
-                'MIDDLE_NAME' => $name['middle'],
-                'LAST_NAME' => $name['last'],
+                'FIRST_NAME' => $this->toUpper($name['first']) ?? '',
+                'MIDDLE_NAME' => $this->toUpper($name['middle']),
+                'LAST_NAME' => $this->toUpper($name['last']),
                 'GENDER' => $genderVal,
-                'REQUEST_CODE' => $requestCode,
                 'RELIGION_ID' => $applicant->religion,
-                'BIRTH_PLACE' => $applicant->place_of_birth,
+                'BIRTH_PLACE' => $this->toUpper($applicant->place_of_birth),
                 'DATE_OF_BIRTH' => $applicant->date_of_birth ? date('Y-m-d H:i:s', strtotime($applicant->date_of_birth)) : null,
                 'MARITAL_STATUS' => $this->mapMaritalStatus($applicant->marital_status, $applicant->gender),
-                'ADDRESS1' => $applicant->address_ktp,
-                'ZIPCODE1' => $applicant->postal_code_ktp,
+                'ADDRESS1' => $this->toUpper($applicant->address_ktp),
                 'COUNTRY1' => 'ID',
-                'ADDRESS2' => $applicant->address_domisili,
-                'ZIPCODE2' => $applicant->postal_code_domisili,
+                'ZIPCODE1' => $applicant->postal_code_ktp !== null ? (string) $applicant->postal_code_ktp : null,
+                'ADDRESS2' => $this->toUpper($applicant->address_domisili),
                 'COUNTRY2' => 'ID',
+                'ZIPCODE2' => $applicant->postal_code_domisili !== null ? (string) $applicant->postal_code_domisili : null,
                 'NATIONALITY_ID' => 'ID',
-                'COMPANY_ID' => 73,
-                'NRIC' => $applicant->nik,
-                'NPWP' => $applicant->nik,
-                'PHONE' => $applicant->phone_number,
-                'MOBILE_PHONE' => $applicant->phone_number,
+                'NRIC' => $applicant->nik !== null ? (string) $applicant->nik : null,
+                'NPWP' => $applicant->nik !== null ? (string) $applicant->nik : null,
+                'PHONE' => $applicant->phone_number !== null ? (string) $applicant->phone_number : null,
+                'MOBILE_PHONE' => $applicant->phone_number !== null ? (string) $applicant->phone_number : null,
                 'EMAIL' => $applicant->user?->email ?? $applicant->email,
-                'HEIGHT' => (string) ($applicant->height ?? ''),
-                'WEIGHT' => (string) ($applicant->weight ?? ''),
-                'BLOOD_TYPE' => $applicant->blood_type,
-                'MEDICAL_AWARE' => $applicant->medical_history,
-                'EMERGENCY_CONTACT_NAME' => $applicant->emergency_contact_name,
-                'EMERGENCY_CONTACT_RELATIONSHIP' => $applicant->emergency_contact_relationship,
-                'EMERGENCY_CONTACT_PHONE' => $applicant->emergency_contact_phone,
-                'EMERGENCY_CONTACT_ADDRESS' => $applicant->emergency_contact_address,
-                'EMERGENCY_CONTACT_STATE' => $applicant->emergency_contact_state,
-                'EMERGENCY_CONTACT_CITY' => $applicant->emergency_contact_city,
+                'HEIGHT' => $applicant->height !== null ? (string) $applicant->height : null,
+                'WEIGHT' => $applicant->weight !== null ? (string) $applicant->weight : null,
+                'BLOOD_TYPE' => $this->toUpper($applicant->blood_type),
+                'REQUEST_CODE' => $requestCode,
+                'COMPANY_ID' => 73,
+                'EMERGENCY_CONTACT_NAME' => $this->toUpper($applicant->emergency_contact_name),
+                'EMERGENCY_CONTACT_RELATIONSHIP' => filled($applicant->emergency_contact_relationship)
+                    ? (string) $applicant->emergency_contact_relationship
+                    : null,
+                'EMERGENCY_CONTACT_PHONE' => filled($applicant->emergency_contact_phone)
+                    ? (string) $applicant->emergency_contact_phone
+                    : null,
+                'EMERGENCY_CONTACT_ADDRESS' => $this->toUpper($applicant->emergency_contact_address),
+                'EMERGENCY_CONTACT_STATE' => $this->toUpper($applicant->emergency_contact_state),
+                'EMERGENCY_CONTACT_CITY' => $this->toUpper($applicant->emergency_contact_city),
                 'EMERGENCY_CONTACT_COUNTRY' => filled($applicant->emergency_contact_address) ? 'ID' : null,
-                'EXPECTED_SALARY' => $applicant->expectation?->salary_expectation,
+                'EXPECTED_SALARY' => $applicant->expectation?->salary_expectation !== null
+                    ? (float) $applicant->expectation->salary_expectation
+                    : null,
                 'CURRENCY_ID' => 'IDR',
                 'APPLIED_GRADE' => $gradeCode,
                 'EXPECTED_GRADE' => $gradeCode,
                 'APPLIED_JOBTITLE' => $gradeId !== null ? (string) $gradeId : null,
                 'EXPECTED_JOBTITLE' => $gradeId !== null ? (string) $gradeId : null,
                 'BANK_CODE' => Applicant::BANK_CODE,
-                'BANK_ACCOUNT' => $applicant->bank_account,
-                'ACCOUNT_NAME' => $applicant->account_name ?: $applicant->name,
-                'REFERRAL_NAME' => $applicant->expectation?->reference_by,
+                'BANK_ACCOUNT' => filled($applicant->bank_account) ? (string) $applicant->bank_account : null,
+                'ACCOUNT_NAME' => $this->toUpper($applicant->account_name ?: $applicant->name),
                 'STATUSAPP' => 'A',
                 'MEDIUM_ID' => 63,
                 'MEDIUM_CODE' => 'IWT',
@@ -209,19 +213,19 @@ class HrisTransferService
 
             ThrmAppFamily::create([
                 'APPLICANT_ID' => $applicantId,
-                'APPFAMILY_NAME' => $family->name,
+                'APPFAMILY_NAME' => $this->toUpper($family->name),
                 'APPFAMILY_RELATIONSHIP_ID' => $relationshipId,
-                'APPFAMILY_GENDER' => $familyGender,
-                'APPFAMILY_BIRTHPLACE' => $family->place_of_birth,
+                'APPFAMILY_BIRTHPLACE' => $this->toUpper($family->place_of_birth),
                 'APPFAMILY_DOB' => $family->date_of_birth ? date('Y-m-d H:i:s', strtotime($family->date_of_birth)) : null,
                 'APPFAMILY_DEPENDENTSTS' => 0,
+                'APPFAMILY_OCCUPATION' => $this->toUpper($family->work),
+                'APPFAMILY_GENDER' => $familyGender,
+                'APPFAMILY_PHONE' => filled($family->phone_number) ? (string) $family->phone_number : null,
                 'APPFAMILY_LASTEDUCATION' => $edutypeId !== null ? (string) $edutypeId : $family->education,
-                'APPFAMILY_PHONE' => $family->phone_number,
-                'APPFAMILY_OCCUPATION' => $family->work,
-                'APPFAMILY_ADDRESS' => $family->address,
+                'ALIVE_STATUS' => $family->status === 'deceased' ? 0 : 1,
+                'APPFAMILY_ADDRESS' => $this->toUpper($family->address),
                 'APPFAMILY_RELATIONSHIP2' => '',
                 'APPFAMILY_MARITAL_STATUS' => $familyMaritalStatus,
-                'ALIVE_STATUS' => $family->status === 'deceased' ? 0 : 1,
             ]);
         }
     }
@@ -242,31 +246,30 @@ class HrisTransferService
 
             $eduName = (int) $education->school_id === ThrmListSchoolSeeder::OTHER_EDU_ID
                 ? 'Other'
-                : $education->institution_name;
+                : $this->toUpper($education->institution_name);
 
             $facultyName = $isHighSchool
                 ? null
                 : ((int) $education->faculty_id === ThrmListFacultySeeder::OTHER_FACULTY_ID
                     ? 'Others'
-                    : $education->faculty);
+                    : $this->toUpper($education->faculty));
 
             $majorName = (int) $education->major_id === ThrmListMajorSeeder::OTHER_MAJOR_ID
                 ? 'Other'
-                : $education->major;
+                : $this->toUpper($education->major);
 
             ThrmAppEducation::create([
                 'APPLICANT_ID' => $applicantId,
-                'EDUTYPE_ID' => $education->edutype_id,
+                'EDUTYPE_ID' => $education->edutype_id !== null ? (int) $education->edutype_id : null,
                 'EDU_NAME' => $eduName,
-                'FACULTY' => $facultyName,
-                'STATE' => $education->state,
-                'COUNTRY' => 'ID',
                 'MAJOR' => $majorName,
-                'GPA' => $gpaValue,
-                'GPASCALE' => $gpaScale,
+                'FACULTY' => $facultyName,
                 'START_YEAR' => $education->entry_year ? (int) $education->entry_year : null,
                 'END_YEAR' => $education->graduation_year ? (int) $education->graduation_year : null,
-                'SPECIALIZATION' => null,
+                'COUNTRY' => 'ID',
+                'STATE' => $this->toUpper($education->state),
+                'GPA' => $gpaValue,
+                'GPASCALE' => $gpaScale,
                 'IS_DEFAULT' => $index === 0 ? 1 : 0,
             ]);
         }
@@ -294,29 +297,24 @@ class HrisTransferService
 
             ThrmAppJobExp::create([
                 'APPLICANT_ID' => $applicantId,
-                'COMPANY_NAME' => $work->company_name,
-                'COMPANY_ADDR' => $work->company_address,
-                'COMPANY_PHONE' => $work->company_phone,
-                'JOB_POSITION' => $work->position,
-                'JOB_DESC' => $work->job_desc,
-                'START_SALARY' => $salaryValue ?? 0,
-                'LAST_SALARY' => $salaryValue ?? 0,
-                'TYPE_SALARY' => $typeSalary,
-                'START_TYPE_SALARY' => $typeSalary,
+                'JOB_POSITION' => $this->toUpper($work->position),
+                'COMPANY_NAME' => $this->toUpper($work->company_name),
+                'COMPANY_ADDR' => $this->toUpper($work->company_address),
+                'LAST_SALARY' => $salaryValue ?? 0.0,
                 'CURRENCY_ID' => 'IDR',
-                'START_CURRENCY_ID' => 'IDR',
+                'START_MONTH' => $startMonth,
+                'END_MONTH' => $endMonth,
+                'START_YEAR' => $startYear,
+                'END_YEAR' => $endYear,
+                'TYPE_SALARY' => $typeSalary,
                 'GROSS_NETTO' => $work->gross_netto,
+                'START_CURRENCY_ID' => 'IDR',
+                'START_SALARY' => $salaryValue ?? 0.0,
+                'START_TYPE_SALARY' => $typeSalary,
+                'FACILITIES' => $this->toUpper($work->facility),
+                'JOB_DESC' => $this->toUpper($work->job_desc),
                 'LOB_ID' => $lobId,
                 'LOB' => $lobName,
-                'START_YEAR' => $startYear,
-                'START_MONTH' => $startMonth,
-                'END_YEAR' => $endYear,
-                'END_MONTH' => $endMonth,
-                'FACILITIES' => $work->facility,
-                'TERMINATION_REASON' => $work->reason_for_leaving,
-                'SUPERIOR_NAME' => $work->reference_name,
-                'SUPERIOR_POSITION' => $work->reference_position,
-                'PHONE' => $work->reference_phone,
             ]);
         }
     }
@@ -370,32 +368,33 @@ class HrisTransferService
             ? DB::table('thrm_list_grade')->where('GRADE_ID', $gradeId)->value('GRADE_CODE')
             : null;
 
-        $currentSalary = $applicant->workExperiences->first()?->salary ?? 0;
+        $historyJobTitle = $gradeCode ?: $jobTitle;
+        $currentSalary = (float) ($applicant->workExperiences->first()?->salary ?? 0);
+        $expectedSalary = (float) ($applicant->expectation?->salary_expectation ?? 0);
 
         ThrmAppHistory::create([
             'APPLICANT_ID' => $applicantId,
-            'REQUEST_CODE' => $requestCode,
             'MEDIUM_ID' => 63,
-            'MEDIUM_CODE' => 'IWT',
-            'APPLIED_POSITION' => $positionId,
-            'APPLIED_GRADE' => $gradeCode,
-            'EXPECTED_POSITION' => $positionId,
-            'APPLIED_JOBTITLE' => $jobTitle,
-            'EXPECTED_JOBTITLE' => $jobTitle,
             'APPLIED_DATE' => $application->created_at ?? $now,
-            'EXPECTED_SALARY' => $applicant->expectation?->salary_expectation ?? 0,
-            'CURRENT_SALARY' => $currentSalary,
+            'EXPECTED_SALARY' => $expectedSalary,
             'CURRENCY_ID' => 'IDR',
             'PAYMENTTYPECODE' => 'MONTHLY',
-            'COMPANY_ID' => 73,
             'APPSTS' => 3,
+            'REMARK' => 'Accepted on '.$now->toDateTimeString().' - Address: '.($extraData['work_address'] ?? '-'),
+            'REQUEST_CODE' => $requestCode,
+            'APPLIED_POSITION' => $positionId,
+            'APPLIED_GRADE' => null,
+            'EXPECTED_POSITION' => $positionId !== null ? (float) $positionId : null,
+            'MEDIUM_CODE' => 'IWT',
+            'APPLIED_JOBTITLE' => $historyJobTitle,
+            'EXPECTED_JOBTITLE' => $historyJobTitle,
+            'COMPANY_ID' => 73,
+            'CURRENT_SALARY' => $currentSalary,
             'COMPLETETEST' => 1,
-            'APPLICANT_FLAG' => null,
             'CREATEDBY' => 'SYSTEM',
             'CREATEDDATE' => $now,
             'UPDATEDBY' => 'SYSTEM',
             'UPDATEDDATE' => $now,
-            'REMARK' => 'Accepted on '.$now->toDateTimeString().' - Address: '.($extraData['work_address'] ?? '-'),
         ]);
     }
 
@@ -445,6 +444,20 @@ class HrisTransferService
             'widowed' => strtolower((string) $gender) === 'p' ? 3 : 2,
             default => 0,
         };
+    }
+
+    /**
+     * Normalize free-text values to trimmed uppercase for HRIS, returning null when blank.
+     */
+    protected function toUpper(?string $value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $trimmed = trim($value);
+
+        return $trimmed !== '' ? mb_strtoupper($trimmed, 'UTF-8') : null;
     }
 
     /**
