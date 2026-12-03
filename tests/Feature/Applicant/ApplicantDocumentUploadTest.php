@@ -200,13 +200,22 @@ it('validates pas_foto must be an image and allows authorized admin to view cand
 
     $doc = $applicant->documents()->where('document_type', 'ktp')->firstOrFail();
 
-    // Branch A admin can view the document
+    // Branch A admin can view and force-download the document
     $this->actingAs($adminUserA)
         ->get(route('admin.applicant.documents.show', [$applicant, $doc]))
         ->assertOk();
 
-    // Branch B admin is forbidden
+    $this->actingAs($adminUserA)
+        ->get(route('admin.applicant.documents.show', [$applicant, $doc, 'download' => 1]))
+        ->assertOk()
+        ->assertDownload('ktp.pdf');
+
+    // Branch B admin is forbidden from viewing or downloading
     $this->actingAs($adminUserB)
         ->get(route('admin.applicant.documents.show', [$applicant, $doc]))
+        ->assertForbidden();
+
+    $this->actingAs($adminUserB)
+        ->get(route('admin.applicant.documents.show', [$applicant, $doc, 'download' => 1]))
         ->assertForbidden();
 });

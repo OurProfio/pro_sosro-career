@@ -729,11 +729,17 @@
                             </span>
                         </div>
                         @if ($uploadedDoc && ! ($isPublic ?? false))
-                            <a href="{{ route('admin.applicant.documents.show', [$applicant, $uploadedDoc]) }}"
-                                target="_blank" rel="noopener noreferrer"
-                                class="px-2 py-0.5 rounded bg-white text-emerald-700 border border-emerald-200 text-[10px] font-bold">
-                                Lihat
-                            </a>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <a href="{{ route('admin.applicant.documents.show', [$applicant, $uploadedDoc]) }}"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="px-2 py-0.5 rounded bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition">
+                                    Lihat
+                                </a>
+                                <a href="{{ route('admin.applicant.documents.show', [$applicant, $uploadedDoc, 'download' => 1]) }}"
+                                    class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-600 text-[10px] font-bold transition">
+                                    Unduh
+                                </a>
+                            </div>
                         @else
                             <x-icon name="description" class="text-[15px] {{ $uploadedDoc ? 'text-emerald-500' : 'text-slate-300' }}" />
                         @endif

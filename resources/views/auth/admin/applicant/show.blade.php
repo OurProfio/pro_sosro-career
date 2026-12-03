@@ -815,11 +815,17 @@
                                 </div>
 
                                 @if ($uploadedDoc)
-                                    <a href="{{ route('admin.applicant.documents.show', [$applicant, $uploadedDoc]) }}"
-                                        target="_blank" rel="noopener noreferrer"
-                                        class="px-2.5 py-1 rounded bg-white hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 text-[10px] font-bold transition shrink-0">
-                                        Lihat
-                                    </a>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                        <a href="{{ route('admin.applicant.documents.show', [$applicant, $uploadedDoc]) }}"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="px-2 py-1 rounded bg-white hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 text-[10px] font-bold transition">
+                                            Lihat
+                                        </a>
+                                        <a href="{{ route('admin.applicant.documents.show', [$applicant, $uploadedDoc, 'download' => 1]) }}"
+                                            class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-600 text-[10px] font-bold transition">
+                                            Unduh
+                                        </a>
+                                    </div>
                                 @else
                                     <x-icon name="description" class="text-[15px] text-slate-300 shrink-0" />
                                 @endif

@@ -159,7 +159,7 @@ class ApplicantController extends Controller
     /**
      * Menampilkan atau mengunduh berkas kelengkapan kandidat oleh Admin / Super Admin.
      */
-    public function downloadDocument(Applicant $applicant, ApplicantDocument $document): StreamedResponse
+    public function downloadDocument(Request $request, Applicant $applicant, ApplicantDocument $document): StreamedResponse
     {
         $admin = auth()->user()->admin;
         $isSuperAdmin = $admin?->role === 'superadmin';
@@ -178,6 +178,14 @@ class ApplicantController extends Controller
         }
 
         abort_unless(Storage::disk('local')->exists($document->file_path), 404);
+
+        if ($request->boolean('download')) {
+            return Storage::disk('local')->download(
+                $document->file_path,
+                $document->original_name,
+                ['Content-Type' => $document->mime_type]
+            );
+        }
 
         return Storage::disk('local')->response(
             $document->file_path,
