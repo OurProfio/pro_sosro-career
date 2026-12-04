@@ -8,8 +8,9 @@
 @endphp
 
 <header id="main-header"
-    class="{{ $isTransparentNav ? 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-transparent' : 'sticky top-0 z-50 bg-[#B11116] shadow-md' }}">
-    <nav class="max-w-7xl mx-auto px-6 md:px-10 py-3.5 flex justify-between items-center text-white">
+    class="{{ $isTransparentNav ? 'fixed top-0 inset-x-0 z-50 max-w-[1900px] mx-auto transition-all duration-300 bg-transparent' : 'sticky top-0 z-50 w-full bg-[#B11116] shadow-md' }}">
+    <nav class="px-6 md:px-16 py-3.5 text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
         <a href="{{ route('guest.index') }}" class="flex items-center gap-2 group transition-transform active:scale-95">
             <img src="{{ asset('assets/images/SGS Logo-Putih.webp') }}" alt="Logo Sinar Sosro Gunung Slamat" class="h-10 md:h-11 object-contain drop-shadow-sm">
         </a>
@@ -195,7 +196,8 @@
             @endif
         @endif
     </div>
-</nav>
+        </div>
+    </nav>
 </header>
 
 <script>

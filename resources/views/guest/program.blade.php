@@ -25,6 +25,23 @@
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
             letter-spacing: -0.025em;
         }
+
+        @keyframes sosroMapPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(2.6);
+                opacity: 0;
+            }
+        }
+
+        .map-dot-pulse {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sosroMapPulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
     </style>
 
     <section id="beranda-program"
@@ -236,7 +253,7 @@
     </section>
 
     <section id="detail-program" class="relative w-full bg-white py-10 sm:py-12 overflow-hidden">
-        <div class="max-w-5xl mx-auto px-6 md:px-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
             @foreach ($programItems as $idx => $item)
                 <div class="program-detail-panel {{ $idx === 0 ? 'block opacity-100' : 'hidden opacity-0' }} transition-opacity duration-300"
                     data-program-detail="{{ $idx }}">
@@ -249,6 +266,122 @@
                             {{ $item['prefix'] }}<strong class="font-semibold text-slate-900">{{ $item['highlight'] }}</strong>{{ $item['suffix'] }}
                         </p>
                     </div>
+
+                    @if ($idx === 0)
+                        {{-- Pencapaian Management Trainee (Gaya 2 — Banner Merah Sosro + Ornamen & Daun Teh) --}}
+                        <div id="mtCounterBanner"
+                            class="max-w-5xl mx-auto mt-9 sm:mt-11 relative rounded-3xl bg-gradient-to-r from-[#8f0c11] via-[#B11116] to-[#cf1b22] text-white p-7 sm:p-10 shadow-[0_20px_50px_rgba(177,17,22,0.28)] overflow-hidden">
+                            <div class="pointer-events-none absolute inset-0 opacity-15"
+                                style="background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px); background-size: 22px 22px;">
+                            </div>
+                            <div class="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+                            <div class="pointer-events-none absolute -bottom-20 -right-12 w-64 h-64 rounded-full bg-black/15 blur-2xl"></div>
+
+                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                class="pointer-events-none select-none absolute -bottom-8 -left-6 w-40 sm:w-48 object-contain opacity-[0.14] -rotate-12 brightness-200">
+                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                class="pointer-events-none select-none absolute -top-8 -right-6 w-36 sm:w-44 object-contain opacity-[0.12] rotate-12 brightness-200">
+
+                            <svg class="pointer-events-none select-none absolute top-3 left-1/3 w-20 h-20 text-white/[0.10] -rotate-12"
+                                viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                                <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40zM16 48c6-10 16-20 28-28-10 10-20 20-26 30l-2-2z" />
+                            </svg>
+                            <svg class="pointer-events-none select-none absolute -bottom-3 right-1/3 w-24 h-24 text-white/[0.09] rotate-45"
+                                viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                                <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40zM16 48c6-10 16-20 28-28-10 10-20 20-26 30l-2-2z" />
+                            </svg>
+
+                            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                                <div class="md:col-span-5 text-center md:text-left">
+                                    <h3 class="mt-3 text-2xl sm:text-3xl font-extrabold leading-tight drop-shadow-xs">
+                                        Mencetak Pemimpin Masa Depan Sosro
+                                    </h3>
+                                    <p class="mt-2 text-xs sm:text-sm text-red-100/90 leading-relaxed">
+                                        Program akselerasi kepemimpinan lintas fungsi PT Sinar Sosro Gunung Slamat.
+                                    </p>
+                                </div>
+                                <div class="md:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
+                                    <div class="relative rounded-2xl bg-white/12 backdrop-blur-md border border-white/25 px-5 py-6 text-center overflow-hidden shadow-lg shadow-red-950/15">
+                                        <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                            class="pointer-events-none select-none absolute -bottom-4 -right-4 w-20 object-contain opacity-[0.14] -rotate-12 brightness-200">
+                                        <svg class="pointer-events-none select-none absolute -top-2 -left-2 w-12 h-12 text-white/[0.12] rotate-12"
+                                            viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                                            <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40z" />
+                                        </svg>
+                                        <div class="relative z-10 flex items-baseline justify-center gap-1">
+                                            <span data-scramble-counter data-target="116" data-duration="1500"
+                                                class="tabular-nums text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-none transition-transform duration-200">
+                                                000
+                                            </span>
+                                            <span class="text-xl sm:text-2xl font-extrabold text-red-200">+</span>
+                                        </div>
+                                        <p class="relative z-10 mt-2 text-xs sm:text-sm font-semibold text-red-50">Total Lulusan MT</p>
+                                    </div>
+                                    <div class="relative rounded-2xl bg-white/12 backdrop-blur-md border border-white/25 px-5 py-6 text-center overflow-hidden shadow-lg shadow-red-950/15">
+                                        <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                            class="pointer-events-none select-none absolute -bottom-4 -right-4 w-20 object-contain opacity-[0.14] rotate-12 brightness-200">
+                                        <svg class="pointer-events-none select-none absolute -top-2 -left-2 w-12 h-12 text-white/[0.12] -rotate-12"
+                                            viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                                            <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40z" />
+                                        </svg>
+                                        <div class="relative z-10 flex items-baseline justify-center gap-1.5">
+                                            <span data-scramble-counter data-target="14" data-duration="1500"
+                                                class="tabular-nums text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-none transition-transform duration-200">
+                                                00
+                                            </span>
+                                        </div>
+                                        <p class="relative z-10 mt-2 text-xs sm:text-sm font-semibold text-red-50">Total Batch MT</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="peta-lokasi-mt" class="mt-8 sm:mt-10">
+                            {{-- Interactive Map Canvas --}}
+                            <div class="relative rounded-2xl bg-[#f8fafc] border border-slate-200/90 p-2 sm:p-4 overflow-hidden">
+                                {{-- Active Selection Detail Card (Top Right — hidden until hover) --}}
+                                <div id="mapActiveCard"
+                                    class="hidden opacity-0 pointer-events-none transition-opacity duration-150 relative z-20 mb-3 sm:mb-0 sm:absolute sm:top-5 sm:right-5 sm:w-72 bg-white border border-slate-200 border-l-[3px] border-l-[#B11116] rounded-lg shadow-[0_6px_20px_rgba(15,23,42,0.08)] overflow-hidden">
+                                    <div class="px-4 py-3.5 flex items-start gap-3">
+                                        <img src="{{ asset('assets/images/tutup-botol-sosro-v2.svg') }}" alt=""
+                                            class="w-8 h-10 object-contain shrink-0 -mt-0.5 select-none">
+                                        <div class="min-w-0 flex-1">
+                                            <p id="mapActiveTitle" class="text-sm font-bold text-slate-900 leading-snug">Deli Serdang</p>
+                                            <p id="mapActiveRegion" class="mt-0.5 text-xs text-slate-500 leading-snug">Sumatera Utara</p>
+                                        </div>
+                                    </div>
+                                    <div class="px-4 py-2 bg-[#faf8f8] border-t border-slate-100">
+                                        <span id="mapActiveCategory" class="text-xs font-semibold text-[#B11116]">Pabrik Ready to Drink</span>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10 w-full">
+                                    <svg id="indonesiaMapSvg" viewBox="0 0 1000 383" class="w-full h-auto select-none" role="img"
+                                        aria-label="Peta Indonesia Lokasi Pabrik dan Kantor Penjualan PT Sinar Sosro Gunung Slamat">
+                                        <defs>
+                                            <linearGradient id="indoLandGrad" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0%" stop-color="#e2e8f0" />
+                                                <stop offset="50%" stop-color="#cbd5e1" />
+                                                <stop offset="100%" stop-color="#dbeafe" />
+                                            </linearGradient>
+                                            <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
+                                                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.12" />
+                                            </filter>
+                                            <filter id="capShadow" x="-40%" y="-40%" width="180%" height="180%">
+                                                <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.38" />
+                                            </filter>
+                                        </defs>
+
+                                        {{-- Accurate Province-Level Indonesia Archipelago Map --}}
+                                        <x-indonesia-map-paths />
+
+                                        {{-- Location Dots Layer (rendered dynamically by JS) --}}
+                                        <g id="mapDotsLayer"></g>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 max-w-4xl mx-auto mt-9 sm:mt-11">
                         @foreach ($item['gallery'] as $photo)
@@ -395,6 +528,270 @@
                 card.addEventListener('click', () => activateProgram(idx));
                 card.addEventListener('focus', () => activateProgram(idx));
             });
+
+            // ================= PETA LOKASI INDONESIA (MT) =================
+            const dotsLayer = document.getElementById('mapDotsLayer');
+            if (dotsLayer) {
+                const sosroLocations = [
+                    { id: 'rtd-deli', name: 'Deli Serdang', type: 'rtd', region: 'Sumatera Utara', x: 90.5, y: 62.3 },
+                    { id: 'rtd-palembang', name: 'Palembang', type: 'rtd', region: 'Sumatera Selatan', x: 216.2, y: 201.2 },
+                    { id: 'rtd-cakung', name: 'Cakung', type: 'rtd', region: 'DKI Jakarta', x: 262.8, y: 269.3 },
+                    { id: 'rtd-sentul', name: 'TPA Sentul', type: 'rtd', region: 'Bogor, Jawa Barat', x: 260.9, y: 277.4 },
+                    { id: 'rtd-cibitung', name: 'Cibitung', type: 'rtd', region: 'Bekasi, Jawa Barat', x: 267.7, y: 271.0 },
+                    { id: 'rtd-purbalingga', name: 'TPA Purbalingga', type: 'rtd', region: 'Jawa Tengah', x: 314.1, y: 295.0 },
+                    { id: 'rtd-ungaran', name: 'Ungaran', type: 'rtd', region: 'Semarang, Jawa Tengah', x: 336.2, y: 289.7 },
+                    { id: 'rtd-mojokerto', name: 'Mojokerto', type: 'rtd', region: 'Jawa Timur', x: 379.4, y: 296.7 },
+                    { id: 'rtd-gianyar', name: 'Gianyar', type: 'rtd', region: 'Bali', x: 440.9, y: 319.5 },
+
+                    { id: 'rts-slawi', name: 'Pabrik Slawi', type: 'rts', region: 'Tegal, Jawa Tengah', x: 309.4, y: 286.3 },
+
+                    { id: 'kpw-sumut', name: 'Sumatera Utara & NAD', type: 'kpw', region: 'KPW Wilayah Sumut & NAD', x: 82.0, y: 61.4 },
+                    { id: 'kpw-sumbagsel', name: 'Sumatera Bagian Selatan & Babel', type: 'kpw', region: 'KPW Wilayah Sumbagsel & Babel', x: 208.6, y: 197.4 },
+                    { id: 'kpw-jakarta', name: 'Jakarta & Banten', type: 'kpw', region: 'KPW Wilayah Jakarta & Banten', x: 253.3, y: 269.1 },
+                    { id: 'kpw-jabar', name: 'Jawa Barat', type: 'kpw', region: 'KPW Wilayah Jawa Barat', x: 276.9, y: 284.8 },
+                    { id: 'kpw-jateng', name: 'Jawa Tengah', type: 'kpw', region: 'KPW Wilayah Jawa Tengah', x: 336.7, y: 286.1 },
+                    { id: 'kpw-jatim', name: 'Jawa Timur', type: 'kpw', region: 'KPW Wilayah Jawa Timur', x: 386.2, y: 292.1 },
+                    { id: 'kpw-bali', name: 'Bali & Nusa Tenggara', type: 'kpw', region: 'KPW Wilayah Bali & Nusra', x: 436.2, y: 321.8 },
+                    { id: 'kpw-kalsul', name: 'Kalimantan & Sulawesi', type: 'kpw', region: 'KPW Wilayah Kalimantan & Sulawesi', x: 528.3, y: 247.2 },
+                ];
+
+                const sosroCapSvgUrl = @json(asset('assets/images/tutup-botol-sosro-v2.svg'));
+                const typeMeta = {
+                    rtd: { label: 'Pabrik Ready to Drink' },
+                    rts: { label: 'Pabrik Ready to Serve' },
+                    kpw: { label: 'Kantor Penjualan (KPW)' },
+                };
+
+                const filterBtns = Array.from(document.querySelectorAll('.map-filter-btn'));
+                const activeCardEl = document.getElementById('mapActiveCard');
+                const activeCategoryEl = document.getElementById('mapActiveCategory');
+                const activeTitleEl = document.getElementById('mapActiveTitle');
+                const activeRegionEl = document.getElementById('mapActiveRegion');
+
+                let activeFilter = 'all';
+                let activeMapId = null;
+
+                const updateActiveCard = (loc) => {
+                    if (!loc) return;
+                    const meta = typeMeta[loc.type];
+                    if (activeCategoryEl) activeCategoryEl.textContent = meta.label;
+                    if (activeTitleEl) activeTitleEl.textContent = loc.name;
+                    if (activeRegionEl) activeRegionEl.textContent = loc.region;
+                    if (activeCardEl) {
+                        activeCardEl.classList.remove('hidden', 'opacity-0');
+                        activeCardEl.classList.add('opacity-100');
+                    }
+
+                    document.querySelectorAll('[data-dir-item]').forEach((item) => {
+                        const isSelected = item.dataset.dirItem === loc.id;
+                        item.className = isSelected
+                            ? 'w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-red-50/80 border-l-2 border-[#B11116] text-[#B11116] font-semibold transition select-none'
+                            : 'w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border-l-2 border-transparent text-slate-700 hover:bg-slate-50 font-medium transition select-none';
+                    });
+                };
+
+                const hideActiveCard = () => {
+                    activeMapId = null;
+                    if (activeCardEl) {
+                        activeCardEl.classList.add('hidden', 'opacity-0');
+                        activeCardEl.classList.remove('opacity-100');
+                    }
+                    document.querySelectorAll('[data-dir-item]').forEach((item) => {
+                        item.className = 'w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border-l-2 border-transparent text-slate-700 hover:bg-slate-50 font-medium transition select-none';
+                    });
+                };
+
+                const updateFilterButtons = () => {
+                    filterBtns.forEach((btn) => {
+                        const isAct = btn.dataset.mapFilter === activeFilter;
+                        const countEl = btn.querySelector('[data-filter-count]');
+                        if (isAct) {
+                            btn.className = 'map-filter-btn cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#B11116] text-white border border-[#B11116] transition';
+                            if (countEl) countEl.className = 'text-[11px] text-white/80 font-medium';
+                        } else {
+                            btn.className = 'map-filter-btn cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#B11116]/40 hover:text-[#B11116] transition';
+                            if (countEl) countEl.className = 'text-[11px] text-slate-400 font-medium';
+                        }
+                    });
+                };
+
+                const renderDots = () => {
+                    dotsLayer.innerHTML = '';
+                    const svgNS = 'http://www.w3.org/2000/svg';
+
+                    const visible = sosroLocations.filter((l) => activeFilter === 'all' || l.type === activeFilter);
+                    visible.sort((a, b) => (a.id === activeMapId ? 1 : b.id === activeMapId ? -1 : 0));
+
+                    visible.forEach((loc, idx) => {
+                        const g = document.createElementNS(svgNS, 'g');
+                        g.setAttribute('class', 'outline-none select-none');
+                        g.style.outline = 'none';
+
+                        const pulse = document.createElementNS(svgNS, 'circle');
+                        pulse.setAttribute('cx', loc.x);
+                        pulse.setAttribute('cy', loc.y);
+                        pulse.setAttribute('r', '5.2');
+                        pulse.setAttribute('fill', '#B11116');
+                        pulse.setAttribute('class', 'map-dot-pulse');
+                        pulse.style.animationDelay = `${((idx % 6) * 0.32).toFixed(2)}s`;
+                        g.appendChild(pulse);
+
+                        const hitArea = document.createElementNS(svgNS, 'circle');
+                        hitArea.setAttribute('cx', loc.x);
+                        hitArea.setAttribute('cy', loc.y);
+                        hitArea.setAttribute('r', '9');
+                        hitArea.setAttribute('fill', 'transparent');
+                        g.appendChild(hitArea);
+
+                        const imgW = 12;
+                        const imgH = imgW * (1077.2 / 850.4);
+                        const capImg = document.createElementNS(svgNS, 'image');
+                        capImg.setAttribute('href', sosroCapSvgUrl);
+                        capImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', sosroCapSvgUrl);
+                        capImg.setAttribute('x', (loc.x - imgW / 2).toFixed(2));
+                        capImg.setAttribute('y', (loc.y - imgH * 0.46).toFixed(2));
+                        capImg.setAttribute('width', imgW.toFixed(2));
+                        capImg.setAttribute('height', imgH.toFixed(2));
+                        capImg.setAttribute('filter', 'url(#capShadow)');
+                        g.appendChild(capImg);
+
+                        g.addEventListener('mouseenter', () => {
+                            activeMapId = loc.id;
+                            updateActiveCard(loc);
+                            capImg.setAttribute('width', '17');
+                            capImg.setAttribute('height', (17 * (1077.2 / 850.4)).toFixed(2));
+                            capImg.setAttribute('x', (loc.x - 8.5).toFixed(2));
+                            capImg.setAttribute('y', (loc.y - (17 * (1077.2 / 850.4)) * 0.46).toFixed(2));
+                        });
+                        g.addEventListener('mouseleave', () => {
+                            capImg.setAttribute('width', '12');
+                            capImg.setAttribute('height', (12 * (1077.2 / 850.4)).toFixed(2));
+                            capImg.setAttribute('x', (loc.x - 6).toFixed(2));
+                            capImg.setAttribute('y', (loc.y - (12 * (1077.2 / 850.4)) * 0.46).toFixed(2));
+                            hideActiveCard();
+                        });
+
+                        dotsLayer.appendChild(g);
+                    });
+                };
+
+                const renderDirectory = () => {
+                    ['rtd', 'rts', 'kpw'].forEach((type) => {
+                        const ul = document.querySelector(`[data-dir-list="${type}"]`);
+                        if (!ul) return;
+                        ul.innerHTML = '';
+                        sosroLocations
+                            .filter((l) => l.type === type)
+                            .forEach((loc) => {
+                                const li = document.createElement('li');
+                                li.innerHTML = `
+                                    <div data-dir-item="${loc.id}"
+                                        class="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border-l-2 border-transparent text-slate-700 hover:bg-slate-50 font-medium transition select-none">
+                                        <span>${loc.name}</span>
+                                        <span class="text-[11px] text-slate-400 shrink-0">${loc.region.replace('KPW Wilayah ', '')}</span>
+                                    </div>
+                                `;
+                                const dirItem = li.querySelector('[data-dir-item]');
+                                dirItem.addEventListener('mouseenter', () => {
+                                    activeMapId = loc.id;
+                                    updateActiveCard(loc);
+                                });
+                                dirItem.addEventListener('mouseleave', () => {
+                                    hideActiveCard();
+                                });
+                                ul.appendChild(li);
+                            });
+                    });
+                };
+
+                filterBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        activeFilter = btn.dataset.mapFilter || 'all';
+                        updateFilterButtons();
+                        hideActiveCard();
+                        renderDots();
+                    });
+                });
+
+                renderDirectory();
+                renderDots();
+            }
+
+            // ================= ANIMASI SCRAMBLE COUNTER MT (1.5 DETIK) =================
+            const mtCounterBanner = document.getElementById('mtCounterBanner');
+            const scrambleCounters = Array.from(document.querySelectorAll('[data-scramble-counter]'));
+            if (mtCounterBanner && scrambleCounters.length) {
+                const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const activeScrambleFrames = new WeakMap();
+
+                const runScrambleCounter = (el) => {
+                    const targetStr = String(el.dataset.target || '0');
+                    const duration = parseInt(el.dataset.duration || '1500', 10);
+
+                    if (activeScrambleFrames.has(el)) {
+                        cancelAnimationFrame(activeScrambleFrames.get(el));
+                    }
+
+                    if (reducedMotion) {
+                        el.textContent = targetStr;
+                        return;
+                    }
+
+                    const digits = targetStr.length;
+                    const startTime = performance.now();
+                    let lastTick = 0;
+
+                    const step = (now) => {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(1, elapsed / duration);
+
+                        if (progress >= 1) {
+                            el.textContent = targetStr;
+                            el.style.transform = 'scale(1.08)';
+                            setTimeout(() => {
+                                el.style.transform = 'scale(1)';
+                            }, 180);
+                            activeScrambleFrames.delete(el);
+                            return;
+                        }
+
+                        const interval = 32 + progress * 48;
+                        if (now - lastTick >= interval) {
+                            lastTick = now;
+                            let out = '';
+                            for (let i = 0; i < digits; i++) {
+                                const lockThreshold = 0.65 + (i / digits) * 0.30;
+                                out += progress >= lockThreshold
+                                    ? targetStr[i]
+                                    : Math.floor(Math.random() * 10);
+                            }
+                            el.textContent = out;
+                        }
+
+                        const rafId = requestAnimationFrame(step);
+                        activeScrambleFrames.set(el, rafId);
+                    };
+
+                    const rafId = requestAnimationFrame(step);
+                    activeScrambleFrames.set(el, rafId);
+                };
+
+                if ('IntersectionObserver' in window) {
+                    let playedOnce = false;
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting && !playedOnce) {
+                                playedOnce = true;
+                                scrambleCounters.forEach((el) => runScrambleCounter(el));
+                                observer.disconnect();
+                            }
+                        });
+                    }, { threshold: 0.25 });
+                    observer.observe(mtCounterBanner);
+                } else {
+                    scrambleCounters.forEach((el) => runScrambleCounter(el));
+                }
+            }
         });
     </script>
 @endsection
