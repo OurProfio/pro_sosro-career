@@ -390,3 +390,42 @@ it('renders the mcu email schedule details once without duplicates', function ()
         ->and(substr_count($html, 'Jl. Jenderal Sudirman No. 1'))->toBe(1)
         ->and($html)->not->toContain('Tanggal :');
 });
+
+it('allows fresh_graduate jobs to use profesional stages cleanly', function () {
+    $office = Office::factory()->create(['name' => 'Kantor Pusat', 'type' => 'HO']);
+    $adminUser = User::factory()->admin()->create();
+    $admin = Admin::factory()->create([
+        'user_id' => $adminUser->id,
+        'office_id' => $office->id,
+        'role' => 'superadmin',
+    ]);
+
+    $freshGradJob = Job::factory()->create([
+        'admin_id' => $admin->id,
+        'office_id' => $office->id,
+        'category' => 'fresh_graduate',
+    ]);
+
+    expect($freshGradJob->stageType())->toBe('profesional');
+
+    $adminStage = Stage::factory()->create(['type' => 'profesional', 'name' => 'administration', 'step' => 1]);
+    $interviewStage = Stage::factory()->create(['type' => 'profesional', 'name' => 'interview', 'step' => 3]);
+
+    $application = Application::factory()->create([
+        'job_id' => $freshGradJob->id,
+        'stages_id' => $adminStage->id,
+        'status' => 'progress',
+    ]);
+
+    $this->actingAs($adminUser)
+        ->patch(route('application.updateStage', $application), [
+            'stages_id' => $interviewStage->id,
+            'interview_type' => 'online',
+            'interview_date' => now()->addDay()->toDateString(),
+            'interview_time' => '10:00',
+            'interview_link' => 'https://meet.google.com/fresh-grad',
+        ])
+        ->assertSessionHasNoErrors();
+
+    expect($application->fresh()->stages_id)->toBe($interviewStage->id);
+});

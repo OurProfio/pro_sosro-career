@@ -64,10 +64,14 @@ class Applicant extends Model
     protected static function booted(): void
     {
         static::saving(function (Applicant $applicant): void {
-            $applicant->bank_code = self::BANK_CODE;
+            if (filled($applicant->bank_account)) {
+                $applicant->bank_code = self::BANK_CODE;
 
-            if (filled($applicant->bank_account) && blank($applicant->account_name)) {
-                $applicant->account_name = $applicant->name;
+                if (blank($applicant->account_name)) {
+                    $applicant->account_name = $applicant->name;
+                }
+            } else {
+                $applicant->bank_code = null;
             }
         });
     }

@@ -48,7 +48,7 @@ class UpdateApplicationStageRequest extends FormRequest
         $rules = [
             'stages_id' => [
                 'required',
-                Rule::exists('stages', 'id')->where('type', $this->route('application')->job->category),
+                Rule::exists('stages', 'id')->where('type', $this->route('application')->job->stageType()),
             ],
             'notes' => ['nullable', 'string', 'max:2000'],
         ];

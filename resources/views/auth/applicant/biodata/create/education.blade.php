@@ -1272,10 +1272,15 @@
         }
 
         function openCombobox(input) {
-            closeAllComboboxes(input.closest('[data-field]'));
             const wrapper = input.closest('[data-field]');
+            closeAllComboboxes(wrapper);
             if (wrapper) {
                 syncComboboxActionButton(wrapper);
+                const type = wrapper.dataset.field;
+                const dropdown = wrapper.querySelector('.combobox-dropdown');
+                if (type && dropdown && dropdown.classList.contains('hidden') && input.value.trim() !== '' && wrapper.dataset.comboboxMode !== 'manual') {
+                    filterCombobox(input, type);
+                }
             }
         }
 
@@ -1320,6 +1325,12 @@
 
             if (!e.target.closest('[data-field]')) {
                 closeAllComboboxes();
+            }
+        });
+
+        document.addEventListener('mousedown', function(e) {
+            if (e.target.closest('.combobox-dropdown')) {
+                e.preventDefault();
             }
         });
 
@@ -1390,7 +1401,11 @@
                     const li = document.createElement('li');
                     li.className = `px-3.5 py-2 hover:bg-red-50 hover:text-[#B11116] cursor-pointer transition-colors text-xs sm:text-sm flex items-center justify-between ${isSelected ? 'bg-red-50 text-[#B11116] font-semibold' : 'text-slate-700'}`;
                     li.innerHTML = `<span>${escapeComboboxHtml(name)}</span>${isSelected ? '<svg class="w-4 h-4 text-[#B11116] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>' : ''}`;
+                    li.addEventListener('mousedown', function(e) {
+                        e.preventDefault();
+                    });
                     li.addEventListener('click', function(e) {
+                        e.preventDefault();
                         e.stopPropagation();
                         selectItemCombobox(this, name, type, itemId);
                     });
@@ -1408,7 +1423,11 @@
                     <span>Gunakan "${escapeComboboxHtml(queryRaw.toUpperCase())}" (Input Manual)</span>
                 </button>
             `;
+            manualLi.addEventListener('mousedown', function(e) {
+                e.preventDefault();
+            });
             manualLi.addEventListener('click', function(e) {
+                e.preventDefault();
                 e.stopPropagation();
                 enterComboboxManualMode(wrapper, type, queryRaw);
             });

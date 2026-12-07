@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Applicant;
 use App\Models\ApplicantFamily;
+use App\Models\ApplicantWorkExprience;
 use App\Models\Application;
 use App\Models\Hris\ThrmAppCourse;
 use App\Models\Hris\ThrmAppEducation;
@@ -164,7 +165,7 @@ class HrisTransferService
                 'EXPECTED_GRADE' => $gradeCode,
                 'APPLIED_JOBTITLE' => $gradeId !== null ? (string) $gradeId : null,
                 'EXPECTED_JOBTITLE' => $gradeId !== null ? (string) $gradeId : null,
-                'BANK_CODE' => Applicant::BANK_CODE,
+                'BANK_CODE' => filled($applicant->bank_account) ? ($applicant->bank_code ?: Applicant::BANK_CODE) : null,
                 'BANK_ACCOUNT' => filled($applicant->bank_account) ? (string) $applicant->bank_account : null,
                 'ACCOUNT_NAME' => $this->toUpper($applicant->account_name ?: $applicant->name),
                 'STATUSAPP' => 'A',
@@ -307,7 +308,9 @@ class HrisTransferService
                 'START_YEAR' => $startYear,
                 'END_YEAR' => $endYear,
                 'TYPE_SALARY' => $typeSalary,
-                'GROSS_NETTO' => $work->gross_netto,
+                'GROSS_NETTO' => ApplicantWorkExprience::isSosroCompany($work->company_name)
+                    ? 'Gross'
+                    : ($work->gross_netto ?: 'Gross'),
                 'START_CURRENCY_ID' => 'IDR',
                 'START_SALARY' => $salaryValue ?? 0.0,
                 'START_TYPE_SALARY' => $typeSalary,

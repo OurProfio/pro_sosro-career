@@ -41,6 +41,67 @@
             transform-box: fill-box;
             transform-origin: center;
             animation: sosroMapPulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            pointer-events: none;
+        }
+
+        .map-switch-track {
+            position: relative;
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4px;
+            border-radius: 9999px;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.12);
+            min-width: 268px;
+        }
+
+        .map-switch-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #c9181e 0%, #9f0e13 100%);
+            box-shadow: 0 4px 12px rgba(177, 17, 22, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .map-switch-track[data-state="kpw"] .map-switch-thumb {
+            transform: translateX(100%);
+        }
+
+        .map-switch-btn {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            transition: color 220ms ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .map-switch-led {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: #94a3b8;
+            transition: background-color 220ms ease, box-shadow 220ms ease;
+        }
+
+        .map-switch-btn[aria-pressed="true"] .map-switch-led {
+            background: #fde047;
+            box-shadow: 0 0 8px rgba(253, 224, 71, 0.9);
         }
     </style>
 
@@ -301,7 +362,7 @@
                                     </p>
                                 </div>
                                 <div class="md:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
-                                    <div class="relative rounded-2xl bg-white/12 backdrop-blur-md border border-white/25 px-5 py-6 text-center overflow-hidden shadow-lg shadow-red-950/15">
+                                    <div class="relative px-5 py-6 text-center overflow-hidden">
                                         <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                                             class="pointer-events-none select-none absolute -bottom-4 -right-4 w-20 object-contain opacity-[0.14] -rotate-12 brightness-200">
                                         <svg class="pointer-events-none select-none absolute -top-2 -left-2 w-12 h-12 text-white/[0.12] rotate-12"
@@ -317,7 +378,7 @@
                                         </div>
                                         <p class="relative z-10 mt-2 text-xs sm:text-sm font-semibold text-red-50">Total Lulusan MT</p>
                                     </div>
-                                    <div class="relative rounded-2xl bg-white/12 backdrop-blur-md border border-white/25 px-5 py-6 text-center overflow-hidden shadow-lg shadow-red-950/15">
+                                    <div class="relative px-5 py-6 text-center overflow-hidden">
                                         <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                                             class="pointer-events-none select-none absolute -bottom-4 -right-4 w-20 object-contain opacity-[0.14] rotate-12 brightness-200">
                                         <svg class="pointer-events-none select-none absolute -top-2 -left-2 w-12 h-12 text-white/[0.12] -rotate-12"
@@ -337,6 +398,21 @@
                         </div>
 
                         <div id="peta-lokasi-mt" class="mt-8 sm:mt-10">
+                            {{-- Switch Lampu Filter Peta: Pabrik vs KPW (HO tampil di keduanya) --}}
+                            <div class="flex flex-col items-center gap-2 mb-4">
+                                <div id="mapSwitchTrack" class="map-switch-track" data-state="pabrik" role="group" aria-label="Pilih tampilan peta lokasi">
+                                    <span class="map-switch-thumb" aria-hidden="true"></span>
+                                    <button type="button" data-map-filter="pabrik" aria-pressed="true"
+                                        class="map-filter-btn map-switch-btn text-white">
+                                        <span>Pabrik</span>
+                                    </button>
+                                    <button type="button" data-map-filter="kpw" aria-pressed="false"
+                                        class="map-filter-btn map-switch-btn text-slate-600">
+                                        <span>Wilayah</span>
+                                    </button>
+                                </div>
+                            </div>
+
                             {{-- Interactive Map Canvas --}}
                             <div class="relative rounded-2xl bg-[#f8fafc] border border-slate-200/90 p-2 sm:p-4 overflow-hidden">
                                 {{-- Active Selection Detail Card (Top Right — hidden until hover) --}}
@@ -344,7 +420,7 @@
                                     class="hidden opacity-0 pointer-events-none transition-opacity duration-150 relative z-20 mb-3 sm:mb-0 sm:absolute sm:top-5 sm:right-5 sm:w-72 bg-white border border-slate-200 border-l-[3px] border-l-[#B11116] rounded-lg shadow-[0_6px_20px_rgba(15,23,42,0.08)] overflow-hidden">
                                     <div class="px-4 py-3.5 flex items-start gap-3">
                                         <img src="{{ asset('assets/images/tutup-botol-sosro-v2.svg') }}" alt=""
-                                            class="w-8 h-10 object-contain shrink-0 -mt-0.5 select-none">
+                                            class="w-11 h-14 object-contain shrink-0 -mt-0.5 select-none">
                                         <div class="min-w-0 flex-1">
                                             <p id="mapActiveTitle" class="text-sm font-bold text-slate-900 leading-snug">Deli Serdang</p>
                                             <p id="mapActiveRegion" class="mt-0.5 text-xs text-slate-500 leading-snug">Sumatera Utara</p>
@@ -533,6 +609,8 @@
             const dotsLayer = document.getElementById('mapDotsLayer');
             if (dotsLayer) {
                 const sosroLocations = [
+                    { id: 'ho-jakarta', name: 'Head Office (Graha Rekso)', type: 'ho', region: 'Kelapa Gading, Jakarta Utara', x: 258.5, y: 265.2 },
+
                     { id: 'rtd-deli', name: 'Deli Serdang', type: 'rtd', region: 'Sumatera Utara', x: 90.5, y: 62.3 },
                     { id: 'rtd-palembang', name: 'Palembang', type: 'rtd', region: 'Sumatera Selatan', x: 216.2, y: 201.2 },
                     { id: 'rtd-cakung', name: 'Cakung', type: 'rtd', region: 'DKI Jakarta', x: 262.8, y: 269.3 },
@@ -557,18 +635,20 @@
 
                 const sosroCapSvgUrl = @json(asset('assets/images/tutup-botol-sosro-v2.svg'));
                 const typeMeta = {
+                    ho: { label: 'Head Office (Kantor Pusat)' },
                     rtd: { label: 'Pabrik Ready to Drink' },
                     rts: { label: 'Pabrik Ready to Serve' },
                     kpw: { label: 'Kantor Penjualan (KPW)' },
                 };
 
+                const switchTrackEl = document.getElementById('mapSwitchTrack');
                 const filterBtns = Array.from(document.querySelectorAll('.map-filter-btn'));
                 const activeCardEl = document.getElementById('mapActiveCard');
                 const activeCategoryEl = document.getElementById('mapActiveCategory');
                 const activeTitleEl = document.getElementById('mapActiveTitle');
                 const activeRegionEl = document.getElementById('mapActiveRegion');
 
-                let activeFilter = 'all';
+                let activeFilter = 'pabrik';
                 let activeMapId = null;
 
                 const updateActiveCard = (loc) => {
@@ -602,24 +682,32 @@
                 };
 
                 const updateFilterButtons = () => {
+                    if (switchTrackEl) {
+                        switchTrackEl.dataset.state = activeFilter;
+                    }
                     filterBtns.forEach((btn) => {
                         const isAct = btn.dataset.mapFilter === activeFilter;
-                        const countEl = btn.querySelector('[data-filter-count]');
-                        if (isAct) {
-                            btn.className = 'map-filter-btn cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#B11116] text-white border border-[#B11116] transition';
-                            if (countEl) countEl.className = 'text-[11px] text-white/80 font-medium';
-                        } else {
-                            btn.className = 'map-filter-btn cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#B11116]/40 hover:text-[#B11116] transition';
-                            if (countEl) countEl.className = 'text-[11px] text-slate-400 font-medium';
-                        }
+                        btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+                        btn.className = isAct
+                            ? 'map-filter-btn map-switch-btn text-white'
+                            : 'map-filter-btn map-switch-btn text-slate-600 hover:text-slate-900';
                     });
+                };
+
+                const matchesFilter = (loc) => {
+                    if (loc.type === 'ho') return true;
+                    if (activeFilter === 'pabrik') return loc.type === 'rtd' || loc.type === 'rts';
+                    return loc.type === activeFilter;
                 };
 
                 const renderDots = () => {
                     dotsLayer.innerHTML = '';
                     const svgNS = 'http://www.w3.org/2000/svg';
+                    const capRatio = 1077.2 / 850.4;
+                    const baseW = 20;
+                    const hoverW = 27;
 
-                    const visible = sosroLocations.filter((l) => activeFilter === 'all' || l.type === activeFilter);
+                    const visible = sosroLocations.filter(matchesFilter);
                     visible.sort((a, b) => (a.id === activeMapId ? 1 : b.id === activeMapId ? -1 : 0));
 
                     visible.forEach((loc, idx) => {
@@ -630,53 +718,65 @@
                         const pulse = document.createElementNS(svgNS, 'circle');
                         pulse.setAttribute('cx', loc.x);
                         pulse.setAttribute('cy', loc.y);
-                        pulse.setAttribute('r', '5.2');
+                        pulse.setAttribute('r', '8.2');
                         pulse.setAttribute('fill', '#B11116');
                         pulse.setAttribute('class', 'map-dot-pulse');
+                        pulse.style.pointerEvents = 'none';
                         pulse.style.animationDelay = `${((idx % 6) * 0.32).toFixed(2)}s`;
                         g.appendChild(pulse);
 
-                        const hitArea = document.createElementNS(svgNS, 'circle');
-                        hitArea.setAttribute('cx', loc.x);
-                        hitArea.setAttribute('cy', loc.y);
-                        hitArea.setAttribute('r', '9');
-                        hitArea.setAttribute('fill', 'transparent');
-                        g.appendChild(hitArea);
-
-                        const imgW = 12;
-                        const imgH = imgW * (1077.2 / 850.4);
+                        const baseH = baseW * capRatio;
+                        const hoverH = hoverW * capRatio;
                         const capImg = document.createElementNS(svgNS, 'image');
                         capImg.setAttribute('href', sosroCapSvgUrl);
                         capImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', sosroCapSvgUrl);
-                        capImg.setAttribute('x', (loc.x - imgW / 2).toFixed(2));
-                        capImg.setAttribute('y', (loc.y - imgH * 0.46).toFixed(2));
-                        capImg.setAttribute('width', imgW.toFixed(2));
-                        capImg.setAttribute('height', imgH.toFixed(2));
+                        capImg.setAttribute('x', (loc.x - baseW / 2).toFixed(2));
+                        capImg.setAttribute('y', (loc.y - baseH * 0.46).toFixed(2));
+                        capImg.setAttribute('width', baseW.toFixed(2));
+                        capImg.setAttribute('height', baseH.toFixed(2));
                         capImg.setAttribute('filter', 'url(#capShadow)');
+                        capImg.style.pointerEvents = 'none';
                         g.appendChild(capImg);
 
-                        g.addEventListener('mouseenter', () => {
+                        // Area hover/klik bulat presisi tepat di lingkaran logo tutup botol (bukan kotak persegi)
+                        const hitArea = document.createElementNS(svgNS, 'circle');
+                        hitArea.setAttribute('cx', loc.x);
+                        hitArea.setAttribute('cy', loc.y);
+                        hitArea.setAttribute('r', '9.5');
+                        hitArea.setAttribute('fill', 'transparent');
+                        hitArea.style.cursor = 'pointer';
+                        g.appendChild(hitArea);
+
+                        const highlightPin = () => {
                             activeMapId = loc.id;
+                            dotsLayer.appendChild(g);
                             updateActiveCard(loc);
-                            capImg.setAttribute('width', '17');
-                            capImg.setAttribute('height', (17 * (1077.2 / 850.4)).toFixed(2));
-                            capImg.setAttribute('x', (loc.x - 8.5).toFixed(2));
-                            capImg.setAttribute('y', (loc.y - (17 * (1077.2 / 850.4)) * 0.46).toFixed(2));
-                        });
-                        g.addEventListener('mouseleave', () => {
-                            capImg.setAttribute('width', '12');
-                            capImg.setAttribute('height', (12 * (1077.2 / 850.4)).toFixed(2));
-                            capImg.setAttribute('x', (loc.x - 6).toFixed(2));
-                            capImg.setAttribute('y', (loc.y - (12 * (1077.2 / 850.4)) * 0.46).toFixed(2));
+                            capImg.setAttribute('width', hoverW.toFixed(2));
+                            capImg.setAttribute('height', hoverH.toFixed(2));
+                            capImg.setAttribute('x', (loc.x - hoverW / 2).toFixed(2));
+                            capImg.setAttribute('y', (loc.y - hoverH * 0.46).toFixed(2));
+                            hitArea.setAttribute('r', '12.5');
+                        };
+
+                        const resetPin = () => {
+                            capImg.setAttribute('width', baseW.toFixed(2));
+                            capImg.setAttribute('height', baseH.toFixed(2));
+                            capImg.setAttribute('x', (loc.x - baseW / 2).toFixed(2));
+                            capImg.setAttribute('y', (loc.y - baseH * 0.46).toFixed(2));
+                            hitArea.setAttribute('r', '9.5');
                             hideActiveCard();
-                        });
+                        };
+
+                        hitArea.addEventListener('mouseenter', highlightPin);
+                        hitArea.addEventListener('click', highlightPin);
+                        hitArea.addEventListener('mouseleave', resetPin);
 
                         dotsLayer.appendChild(g);
                     });
                 };
 
                 const renderDirectory = () => {
-                    ['rtd', 'rts', 'kpw'].forEach((type) => {
+                    ['ho', 'rtd', 'rts', 'kpw'].forEach((type) => {
                         const ul = document.querySelector(`[data-dir-list="${type}"]`);
                         if (!ul) return;
                         ul.innerHTML = '';

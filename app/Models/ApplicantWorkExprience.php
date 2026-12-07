@@ -31,6 +31,28 @@ class ApplicantWorkExprience extends Model
     /** @use HasFactory<ApplicantWorkExprienceFactory> */
     use HasFactory;
 
+    public static function isSosroCompany(?string $companyName): bool
+    {
+        $normalized = strtolower(trim((string) $companyName));
+
+        if ($normalized === '') {
+            return false;
+        }
+
+        return str_contains($normalized, 'sosro')
+            || str_contains($normalized, 'gunung slamat')
+            || str_contains($normalized, 'rekso');
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (ApplicantWorkExprience $experience): void {
+            if (self::isSosroCompany($experience->company_name)) {
+                $experience->gross_netto = 'Gross';
+            }
+        });
+    }
+
     public function applicant()
     {
         return $this->belongsTo(Applicant::class);

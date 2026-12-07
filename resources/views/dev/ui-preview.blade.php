@@ -36,6 +36,57 @@
             transform-box: fill-box;
             transform-origin: center;
             animation: sosroMapPulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            pointer-events: none;
+        }
+
+        .map-switch-track {
+            position: relative;
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4px;
+            border-radius: 9999px;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.12);
+            min-width: 248px;
+        }
+
+        .map-switch-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #c9181e 0%, #9f0e13 100%);
+            box-shadow: 0 4px 12px rgba(177, 17, 22, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .map-switch-track[data-state="kpw"] .map-switch-thumb {
+            transform: translateX(100%);
+        }
+
+        .map-switch-btn {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 7px 16px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            transition: color 220ms ease;
+            cursor: pointer;
+        }
+
+        .spider-pin-group {
+            transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
         }
     </style>
 </head>
@@ -52,8 +103,12 @@
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <a href="#mt-counter"
+                <a href="#peta-jabodetabek"
                     class="px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-[#B11116] hover:bg-[#8f0d12] transition">
+                    Peta Jabodetabek
+                </a>
+                <a href="#mt-counter"
+                    class="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 hover:text-[#B11116] hover:bg-red-50 transition">
                     Counter MT
                 </a>
                 <a href="#opsi-1"
@@ -69,6 +124,166 @@
     </nav>
 
     <main>
+        {{-- ================= PREVIEW 4 OPSI PETA JABODETABEK ANTI-PADAT ================= --}}
+        <section id="peta-jabodetabek" class="relative w-full bg-white py-12 sm:py-16 border-b border-slate-200/80 overflow-hidden">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-end justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#B11116] text-xs font-bold uppercase tracking-wide">
+                            Eksperimen Peta MT — Jabodetabek Anti-Tumpuk
+                        </span>
+                        <h2 class="display-heading mt-2.5 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            4 Opsi Solusi Pin Padat Area Jakarta
+                        </h2>
+                        <p id="previewMapModeDesc" class="mt-1 text-sm text-slate-500">
+                            Arahkan kursor atau klik pin klaster <strong class="text-slate-700">Jabodetabek</strong> untuk memekarkan tutup botol secara melingkar.
+                        </p>
+                    </div>
+
+                    {{-- Switch Lampu Pabrik vs KPW --}}
+                    <div id="previewMapSwitchTrack" class="map-switch-track" data-state="pabrik" role="group" aria-label="Filter peta preview">
+                        <span class="map-switch-thumb" aria-hidden="true"></span>
+                        <button type="button" data-preview-filter="pabrik" aria-pressed="true"
+                            class="preview-filter-btn map-switch-btn text-white">
+                            <span>Pabrik</span>
+                        </button>
+                        <button type="button" data-preview-filter="kpw" aria-pressed="false"
+                            class="preview-filter-btn map-switch-btn text-slate-600">
+                            <span>Wilayah</span>
+                        </button>
+                    </div>
+                </div>
+
+                {{-- 4 Mode Selector --}}
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5" role="tablist" aria-label="Pilih opsi penanganan pin Jabodetabek">
+                    <button type="button" data-map-mode="spiderfy"
+                        class="preview-mode-btn cursor-pointer text-left px-3.5 py-2.5 rounded-xl border-2 border-[#B11116] bg-red-50/60 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-[#B11116]">Opsi 1 • Cluster Mekar</span>
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#B11116] text-white">Rekomendasi</span>
+                        </div>
+                        <p class="mt-0.5 text-[11px] text-slate-600 leading-snug">Gabung 1 badge angka, hover/klik langsung mekar melingkar.</p>
+                    </button>
+
+                    <button type="button" data-map-mode="inset"
+                        class="preview-mode-btn cursor-pointer text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-800">Opsi 2 • Kotak Inset</span>
+                        </div>
+                        <p class="mt-0.5 text-[11px] text-slate-500 leading-snug">Gaya peta atlas: kotak zoom Jabodetabek di sudut kiri bawah.</p>
+                    </button>
+
+                    <button type="button" data-map-mode="callout"
+                        class="preview-mode-btn cursor-pointer text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-800">Opsi 3 • Callout Garis</span>
+                        </div>
+                        <p class="mt-0.5 text-[11px] text-slate-500 leading-snug">Titik asli di darat, tutup botol ditarik garis ke area laut.</p>
+                    </button>
+
+                    <button type="button" data-map-mode="zoom"
+                        class="preview-mode-btn cursor-pointer text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-800">Opsi 4 • Zoom-in Peta</span>
+                        </div>
+                        <p class="mt-0.5 text-[11px] text-slate-500 leading-snug">Klik area Jakarta / tombol zoom untuk perbesar peta langsung.</p>
+                    </button>
+                </div>
+
+                {{-- Map Canvas --}}
+                <div class="relative rounded-2xl bg-[#f8fafc] border border-slate-200/90 p-2 sm:p-4 overflow-hidden">
+                    {{-- Detail Card (Top Right) --}}
+                    <div id="previewMapActiveCard"
+                        class="hidden opacity-0 pointer-events-none transition-opacity duration-150 relative z-20 mb-3 sm:mb-0 sm:absolute sm:top-5 sm:right-5 sm:w-72 bg-white border border-slate-200 border-l-[3px] border-l-[#B11116] rounded-lg shadow-[0_6px_20px_rgba(15,23,42,0.08)] overflow-hidden">
+                        <div class="px-4 py-3.5 flex items-start gap-3">
+                            <img src="{{ asset('assets/images/tutup-botol-sosro-v2.svg') }}" alt=""
+                                class="w-11 h-14 object-contain shrink-0 -mt-0.5 select-none">
+                            <div class="min-w-0 flex-1">
+                                <p id="previewMapActiveTitle" class="text-sm font-bold text-slate-900 leading-snug">Head Office (Graha Rekso)</p>
+                                <p id="previewMapActiveRegion" class="mt-0.5 text-xs text-slate-500 leading-snug">Kelapa Gading, Jakarta Utara</p>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2 bg-[#faf8f8] border-t border-slate-100">
+                            <span id="previewMapActiveCategory" class="text-xs font-semibold text-[#B11116]">Head Office (Kantor Pusat)</span>
+                        </div>
+                    </div>
+
+                    {{-- Zoom Controls (Only visible in Opsi 4) --}}
+                    <div id="previewZoomControls" class="hidden absolute bottom-4 left-4 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur border border-slate-200 rounded-xl p-1.5 shadow-md">
+                        <button type="button" id="previewZoomJktBtn"
+                            class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-[#B11116] hover:bg-[#8f0d12] text-white text-xs font-bold transition">
+                            Fokus Jabodetabek
+                        </button>
+                        <button type="button" id="previewZoomInBtn" title="Perbesar"
+                            class="cursor-pointer w-7 h-7 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center transition">+</button>
+                        <button type="button" id="previewZoomOutBtn" title="Perkecil"
+                            class="cursor-pointer w-7 h-7 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center transition">&minus;</button>
+                        <button type="button" id="previewZoomResetBtn"
+                            class="cursor-pointer px-2 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="relative z-10 w-full">
+                        <svg id="previewIndoMapSvg" viewBox="0 0 1000 383" class="w-full h-auto select-none" role="img"
+                            aria-label="Preview Peta Indonesia Solusi Pin Padat Jabodetabek">
+                            <defs>
+                                <linearGradient id="indoLandGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#e2e8f0" />
+                                    <stop offset="50%" stop-color="#cbd5e1" />
+                                    <stop offset="100%" stop-color="#dbeafe" />
+                                </linearGradient>
+                                <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
+                                    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.12" />
+                                </filter>
+                                <filter id="capShadow" x="-40%" y="-40%" width="180%" height="180%">
+                                    <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.38" />
+                                </filter>
+                                <clipPath id="jktInsetClip">
+                                    <rect x="16" y="232" width="190" height="136" rx="10" />
+                                </clipPath>
+                            </defs>
+
+                            {{-- Main Indonesia Map --}}
+                            <g id="previewBaseMapGroup">
+                                <x-indonesia-map-paths />
+                            </g>
+
+                            {{-- Inset Map Layer (Only shown in Opsi 2) --}}
+                            <g id="previewInsetLayer" style="display: none;">
+                                {{-- Highlight box on Jabodetabek --}}
+                                <rect x="247" y="256" width="29" height="29" rx="4" fill="rgba(177,17,22,0.08)" stroke="#B11116" stroke-width="1.2" stroke-dasharray="3 2" />
+                                {{-- Connector line from Jabodetabek box to Inset card --}}
+                                <line x1="247" y1="274" x2="206" y2="294" stroke="#B11116" stroke-width="1.2" stroke-dasharray="3 2" />
+
+                                {{-- Inset Card Background --}}
+                                <rect x="16" y="232" width="190" height="136" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#landShadow)" />
+
+                                {{-- Clipped Zoomed Map inside Inset --}}
+                                <g clip-path="url(#jktInsetClip)">
+                                    <rect x="16" y="232" width="190" height="136" fill="#eff6ff" />
+                                    {{-- Zoom transform: center (261, 271) -> inset center (111, 304) with scale 5.2 --}}
+                                    <g transform="translate(111, 304) scale(5.2) translate(-261, -271)">
+                                        <x-indonesia-map-paths />
+                                    </g>
+                                    {{-- Inset Title Bar --}}
+                                    <rect x="16" y="232" width="190" height="22" fill="#B11116" />
+                                    <text x="26" y="246.5" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">
+                                        ZOOM JABODETABEK
+                                    </text>
+                                </g>
+                                {{-- Inset Pins Layer --}}
+                                <g id="previewInsetPinsLayer"></g>
+                            </g>
+
+                            {{-- Main Dots / Pins Layer --}}
+                            <g id="previewMapDotsLayer"></g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         {{-- ================= PREVIEW COUNTER MANAGEMENT TRAINEE ================= --}}
         <section id="mt-counter" class="relative w-full bg-white py-16 sm:py-22 border-b border-slate-200/80 overflow-hidden">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -906,6 +1121,539 @@
                 observer.observe(mtCounterSection);
             } else {
                 triggerAllMtCounters();
+            }
+
+            // ================= PREVIEW 4 OPSI PETA JABODETABEK =================
+            const previewSvg = document.getElementById('previewIndoMapSvg');
+            const previewDotsLayer = document.getElementById('previewMapDotsLayer');
+            const previewInsetLayer = document.getElementById('previewInsetLayer');
+            const previewInsetPinsLayer = document.getElementById('previewInsetPinsLayer');
+            const previewSwitchTrack = document.getElementById('previewMapSwitchTrack');
+            const previewFilterBtns = Array.from(document.querySelectorAll('.preview-filter-btn'));
+            const previewModeBtns = Array.from(document.querySelectorAll('.preview-mode-btn'));
+            const previewModeDesc = document.getElementById('previewMapModeDesc');
+            const previewZoomControls = document.getElementById('previewZoomControls');
+            const previewActiveCard = document.getElementById('previewMapActiveCard');
+            const previewActiveTitle = document.getElementById('previewMapActiveTitle');
+            const previewActiveRegion = document.getElementById('previewMapActiveRegion');
+            const previewActiveCategory = document.getElementById('previewMapActiveCategory');
+
+            if (previewSvg && previewDotsLayer) {
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const capSvgUrl = @json(asset('assets/images/tutup-botol-sosro-v2.svg'));
+                const capRatio = 1077.2 / 850.4;
+
+                const jktIds = new Set(['ho-jakarta', 'rtd-cakung', 'rtd-cibitung', 'rtd-sentul', 'kpw-jakarta']);
+
+                const locations = [
+                    { id: 'ho-jakarta', name: 'Head Office (Graha Rekso)', type: 'ho', region: 'Kelapa Gading, Jakarta Utara', x: 258.5, y: 265.2, callout: { x: 236, y: 226 } },
+                    { id: 'rtd-deli', name: 'Deli Serdang', type: 'rtd', region: 'Sumatera Utara', x: 90.5, y: 62.3 },
+                    { id: 'rtd-palembang', name: 'Palembang', type: 'rtd', region: 'Sumatera Selatan', x: 216.2, y: 201.2 },
+                    { id: 'rtd-cakung', name: 'Cakung', type: 'rtd', region: 'DKI Jakarta', x: 262.8, y: 269.3, callout: { x: 267, y: 226 } },
+                    { id: 'rtd-sentul', name: 'TPA Sentul', type: 'rtd', region: 'Bogor, Jawa Barat', x: 260.9, y: 277.4, callout: { x: 242, y: 314 } },
+                    { id: 'rtd-cibitung', name: 'Cibitung', type: 'rtd', region: 'Bekasi, Jawa Barat', x: 267.7, y: 271.0, callout: { x: 294, y: 244 } },
+                    { id: 'rtd-purbalingga', name: 'TPA Purbalingga', type: 'rtd', region: 'Jawa Tengah', x: 314.1, y: 295.0 },
+                    { id: 'rtd-ungaran', name: 'Ungaran', type: 'rtd', region: 'Semarang, Jawa Tengah', x: 336.2, y: 289.7 },
+                    { id: 'rtd-mojokerto', name: 'Mojokerto', type: 'rtd', region: 'Jawa Timur', x: 379.4, y: 296.7 },
+                    { id: 'rtd-gianyar', name: 'Gianyar', type: 'rtd', region: 'Bali', x: 440.9, y: 319.5 },
+                    { id: 'rts-slawi', name: 'Pabrik Slawi', type: 'rts', region: 'Tegal, Jawa Tengah', x: 309.4, y: 286.3 },
+
+                    { id: 'kpw-sumut', name: 'Sumatera Utara & NAD', type: 'kpw', region: 'KPW Wilayah Sumut & NAD', x: 82.0, y: 61.4 },
+                    { id: 'kpw-sumbagsel', name: 'Sumatera Bagian Selatan & Babel', type: 'kpw', region: 'KPW Wilayah Sumbagsel & Babel', x: 208.6, y: 197.4 },
+                    { id: 'kpw-jakarta', name: 'Jakarta & Banten', type: 'kpw', region: 'KPW Wilayah Jakarta & Banten', x: 253.3, y: 269.1, callout: { x: 226, y: 298 } },
+                    { id: 'kpw-jabar', name: 'Jawa Barat', type: 'kpw', region: 'KPW Wilayah Jawa Barat', x: 276.9, y: 284.8 },
+                    { id: 'kpw-jateng', name: 'Jawa Tengah', type: 'kpw', region: 'KPW Wilayah Jawa Tengah', x: 336.7, y: 286.1 },
+                    { id: 'kpw-jatim', name: 'Jawa Timur', type: 'kpw', region: 'KPW Wilayah Jawa Timur', x: 386.2, y: 292.1 },
+                    { id: 'kpw-bali', name: 'Bali & Nusa Tenggara', type: 'kpw', region: 'KPW Wilayah Bali & Nusra', x: 436.2, y: 321.8 },
+                    { id: 'kpw-kalsul', name: 'Kalimantan & Sulawesi', type: 'kpw', region: 'KPW Wilayah Kalimantan & Sulawesi', x: 528.3, y: 247.2 },
+                ];
+
+                const typeMeta = {
+                    ho: 'Head Office (Kantor Pusat)',
+                    rtd: 'Pabrik Ready to Drink',
+                    rts: 'Pabrik Ready to Serve',
+                    kpw: 'Kantor Penjualan (KPW)',
+                };
+
+                const modeDescriptions = {
+                    spiderfy: 'Arahkan kursor atau klik pin klaster <strong class="text-slate-700">Jabodetabek</strong> (badge angka) untuk memekarkan tutup botol secara melingkar.',
+                    inset: 'Area Jabodetabek diperbesar <strong class="text-slate-700">5.2×</strong> di kotak inset sudut kiri bawah sehingga semua tutup botol tampil lega tanpa perlu klik.',
+                    callout: 'Titik lokasi asli ditandai dot merah kecil di darat, sedangkan tutup botolnya ditarik garis penunjuk ke area laut yang kosong.',
+                    zoom: 'Klik tombol <strong class="text-slate-700">Fokus Jabodetabek</strong> atau klik langsung area Jakarta pada peta untuk zoom-in mulus; ukuran pin otomatis menyesuaikan.',
+                };
+
+                let activeFilter = 'pabrik';
+                let activeMode = 'spiderfy';
+                let spiderOpen = false;
+                let spiderCloseTimer = null;
+                let currentViewBox = { x: 0, y: 0, w: 1000, h: 383 };
+                let viewBoxAnimFrame = null;
+
+                const matchesFilter = (loc) => {
+                    if (loc.type === 'ho') return true;
+                    if (activeFilter === 'pabrik') return loc.type === 'rtd' || loc.type === 'rts';
+                    return loc.type === activeFilter;
+                };
+
+                const showCard = (loc) => {
+                    if (!loc || !previewActiveCard) return;
+                    previewActiveTitle.textContent = loc.name;
+                    previewActiveRegion.textContent = loc.region;
+                    previewActiveCategory.textContent = typeMeta[loc.type] || '';
+                    previewActiveCard.classList.remove('hidden', 'opacity-0');
+                    previewActiveCard.classList.add('opacity-100');
+                };
+
+                const hideCard = () => {
+                    if (!previewActiveCard) return;
+                    previewActiveCard.classList.add('hidden', 'opacity-0');
+                    previewActiveCard.classList.remove('opacity-100');
+                };
+
+                const animateViewBox = (target, duration = 420) => {
+                    if (viewBoxAnimFrame) cancelAnimationFrame(viewBoxAnimFrame);
+                    const start = { ...currentViewBox };
+                    const t0 = performance.now();
+                    const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+                    const tick = (now) => {
+                        const p = Math.min(1, (now - t0) / duration);
+                        const e = ease(p);
+                        currentViewBox = {
+                            x: start.x + (target.x - start.x) * e,
+                            y: start.y + (target.y - start.y) * e,
+                            w: start.w + (target.w - start.w) * e,
+                            h: start.h + (target.h - start.h) * e,
+                        };
+                        previewSvg.setAttribute('viewBox', `${currentViewBox.x.toFixed(1)} ${currentViewBox.y.toFixed(1)} ${currentViewBox.w.toFixed(1)} ${currentViewBox.h.toFixed(1)}`);
+                        if (p < 1) {
+                            viewBoxAnimFrame = requestAnimationFrame(tick);
+                        } else {
+                            viewBoxAnimFrame = null;
+                            renderPreviewMap();
+                        }
+                    };
+                    viewBoxAnimFrame = requestAnimationFrame(tick);
+                };
+
+                const createBottlePin = (container, loc, px, py, scale = 1, onEnterExtra = null, onLeaveExtra = null, growOnHover = true) => {
+                    const baseW = 20 * scale;
+                    const hoverW = (growOnHover ? 27 : 20) * scale;
+                    const hitR = 9.5 * scale;
+                    const hitHoverR = (growOnHover ? 12.5 : 9.5) * scale;
+
+                    const g = document.createElementNS(svgNS, 'g');
+                    g.setAttribute('class', 'outline-none select-none');
+
+                    const pulse = document.createElementNS(svgNS, 'circle');
+                    pulse.setAttribute('cx', px);
+                    pulse.setAttribute('cy', py);
+                    pulse.setAttribute('r', (6 * scale).toFixed(2));
+                    pulse.setAttribute('fill', '#B11116');
+                    pulse.setAttribute('opacity', '0.28');
+                    pulse.setAttribute('class', 'map-dot-pulse');
+                    pulse.style.pointerEvents = 'none';
+                    g.appendChild(pulse);
+
+                    const capImg = document.createElementNS(svgNS, 'image');
+                    const h = baseW * capRatio;
+                    capImg.setAttribute('href', capSvgUrl);
+                    capImg.setAttribute('x', (px - baseW / 2).toFixed(2));
+                    capImg.setAttribute('y', (py - h / 2).toFixed(2));
+                    capImg.setAttribute('width', baseW.toFixed(2));
+                    capImg.setAttribute('height', h.toFixed(2));
+                    capImg.setAttribute('filter', 'url(#capShadow)');
+                    capImg.style.pointerEvents = 'none';
+                    capImg.style.transition = 'all 180ms cubic-bezier(0.22, 1, 0.36, 1)';
+                    g.appendChild(capImg);
+
+                    const hit = document.createElementNS(svgNS, 'circle');
+                    hit.setAttribute('cx', px);
+                    hit.setAttribute('cy', py);
+                    hit.setAttribute('r', hitR.toFixed(2));
+                    hit.setAttribute('fill', 'transparent');
+                    hit.style.cursor = 'pointer';
+                    g.appendChild(hit);
+
+                    const setHover = (isHover) => {
+                        const w = isHover ? hoverW : baseW;
+                        const ch = w * capRatio;
+                        capImg.setAttribute('x', (px - w / 2).toFixed(2));
+                        capImg.setAttribute('y', (py - ch / 2).toFixed(2));
+                        capImg.setAttribute('width', w.toFixed(2));
+                        capImg.setAttribute('height', ch.toFixed(2));
+                        hit.setAttribute('r', (isHover ? hitHoverR : hitR).toFixed(2));
+                        if (isHover && g.parentNode) {
+                            g.parentNode.appendChild(g);
+                        }
+                    };
+
+                    hit.addEventListener('mouseenter', () => {
+                        setHover(true);
+                        showCard(loc);
+                        if (onEnterExtra) onEnterExtra();
+                    });
+                    hit.addEventListener('mouseleave', () => {
+                        setHover(false);
+                        hideCard();
+                        if (onLeaveExtra) onLeaveExtra();
+                    });
+                    hit.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        setHover(true);
+                        showCard(loc);
+                    });
+
+                    container.appendChild(g);
+                    return g;
+                };
+
+                const renderPreviewMap = () => {
+                    previewDotsLayer.innerHTML = '';
+                    previewInsetPinsLayer.innerHTML = '';
+
+                    const visible = locations.filter(matchesFilter);
+                    const jktLocs = visible.filter((l) => jktIds.has(l.id));
+                    const otherLocs = visible.filter((l) => !jktIds.has(l.id));
+
+                    // Toggle Inset & Zoom UI visibility
+                    previewInsetLayer.style.display = activeMode === 'inset' ? 'block' : 'none';
+                    previewZoomControls.classList.toggle('hidden', activeMode !== 'zoom');
+
+                    // Scale pins down cleanly when zoomed in (Opsi 4)
+                    const zoomFactor = 1000 / currentViewBox.w;
+                    const pinScale = activeMode === 'zoom' ? Math.max(0.32, Math.min(1, 1 / Math.pow(zoomFactor, 0.85))) : 1;
+
+                    // Render non-Jabodetabek pins normally
+                    const shouldGrow = activeMode !== 'callout';
+                    otherLocs.forEach((loc) => {
+                        createBottlePin(previewDotsLayer, loc, loc.x, loc.y, pinScale, null, null, shouldGrow);
+                    });
+
+                    // ===== OPSI 1: CLUSTER + SPIDERFY =====
+                    if (activeMode === 'spiderfy') {
+                        const cx = jktLocs.reduce((s, l) => s + l.x, 0) / jktLocs.length;
+                        const cy = jktLocs.reduce((s, l) => s + l.y, 0) / jktLocs.length;
+
+                        if (!spiderOpen) {
+                            const cg = document.createElementNS(svgNS, 'g');
+                            cg.style.cursor = 'pointer';
+
+                            const pulse = document.createElementNS(svgNS, 'circle');
+                            pulse.setAttribute('cx', cx);
+                            pulse.setAttribute('cy', cy);
+                            pulse.setAttribute('r', '9');
+                            pulse.setAttribute('fill', '#B11116');
+                            pulse.setAttribute('opacity', '0.3');
+                            pulse.setAttribute('class', 'map-dot-pulse');
+                            cg.appendChild(pulse);
+
+                            const w = 23;
+                            const h = w * capRatio;
+                            const img = document.createElementNS(svgNS, 'image');
+                            img.setAttribute('href', capSvgUrl);
+                            img.setAttribute('x', (cx - w / 2).toFixed(2));
+                            img.setAttribute('y', (cy - h / 2).toFixed(2));
+                            img.setAttribute('width', w.toFixed(2));
+                            img.setAttribute('height', h.toFixed(2));
+                            img.setAttribute('filter', 'url(#capShadow)');
+                            img.style.pointerEvents = 'none';
+                            cg.appendChild(img);
+
+                            // Count badge
+                            const badgeG = document.createElementNS(svgNS, 'g');
+                            badgeG.style.pointerEvents = 'none';
+                            const badgeBg = document.createElementNS(svgNS, 'circle');
+                            badgeBg.setAttribute('cx', cx + 9);
+                            badgeBg.setAttribute('cy', cy - 9);
+                            badgeBg.setAttribute('r', '7.2');
+                            badgeBg.setAttribute('fill', '#0f172a');
+                            badgeBg.setAttribute('stroke', '#ffffff');
+                            badgeBg.setAttribute('stroke-width', '1.6');
+                            badgeG.appendChild(badgeBg);
+
+                            const badgeTxt = document.createElementNS(svgNS, 'text');
+                            badgeTxt.setAttribute('x', cx + 9);
+                            badgeTxt.setAttribute('y', cy - 6.3);
+                            badgeTxt.setAttribute('text-anchor', 'middle');
+                            badgeTxt.setAttribute('fill', '#ffffff');
+                            badgeTxt.setAttribute('font-size', '8.5');
+                            badgeTxt.setAttribute('font-weight', '800');
+                            badgeTxt.textContent = String(jktLocs.length);
+                            badgeG.appendChild(badgeTxt);
+                            cg.appendChild(badgeG);
+
+                            const hit = document.createElementNS(svgNS, 'circle');
+                            hit.setAttribute('cx', cx);
+                            hit.setAttribute('cy', cy);
+                            hit.setAttribute('r', '14');
+                            hit.setAttribute('fill', 'transparent');
+                            cg.appendChild(hit);
+
+                            const openSpider = () => {
+                                if (spiderCloseTimer) clearTimeout(spiderCloseTimer);
+                                spiderOpen = true;
+                                renderPreviewMap();
+                            };
+                            hit.addEventListener('mouseenter', openSpider);
+                            hit.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                openSpider();
+                            });
+
+                            previewDotsLayer.appendChild(cg);
+                        } else {
+                            // Expanded spiderfy zone
+                            const spiderGroup = document.createElementNS(svgNS, 'g');
+
+                            // Invisible hover-keeper circle so moving between expanded pins doesn't close it
+                            const keeper = document.createElementNS(svgNS, 'circle');
+                            keeper.setAttribute('cx', cx);
+                            keeper.setAttribute('cy', cy);
+                            keeper.setAttribute('r', '52');
+                            keeper.setAttribute('fill', 'rgba(255,255,255,0.68)');
+                            keeper.setAttribute('stroke', '#e2e8f0');
+                            keeper.setAttribute('stroke-width', '1');
+                            keeper.setAttribute('stroke-dasharray', '3 3');
+                            spiderGroup.appendChild(keeper);
+
+                            const scheduleClose = () => {
+                                if (spiderCloseTimer) clearTimeout(spiderCloseTimer);
+                                spiderCloseTimer = setTimeout(() => {
+                                    spiderOpen = false;
+                                    hideCard();
+                                    renderPreviewMap();
+                                }, 180);
+                            };
+                            const cancelClose = () => {
+                                if (spiderCloseTimer) clearTimeout(spiderCloseTimer);
+                            };
+
+                            keeper.addEventListener('mouseenter', cancelClose);
+                            keeper.addEventListener('mouseleave', scheduleClose);
+
+                            const radius = jktLocs.length <= 2 ? 26 : 32;
+                            const startAngle = jktLocs.length <= 2 ? -Math.PI * 0.78 : -Math.PI * 0.75;
+
+                            jktLocs.forEach((loc, i) => {
+                                const angle = startAngle + (i * 2 * Math.PI) / jktLocs.length;
+                                const sx = cx + Math.cos(angle) * radius;
+                                const sy = cy + Math.sin(angle) * radius;
+
+                                const line = document.createElementNS(svgNS, 'line');
+                                line.setAttribute('x1', loc.x);
+                                line.setAttribute('y1', loc.y);
+                                line.setAttribute('x2', sx);
+                                line.setAttribute('y2', sy);
+                                line.setAttribute('stroke', '#B11116');
+                                line.setAttribute('stroke-width', '1.2');
+                                line.setAttribute('stroke-dasharray', '2.5 2');
+                                line.setAttribute('opacity', '0.65');
+                                line.style.pointerEvents = 'none';
+                                spiderGroup.appendChild(line);
+
+                                const origDot = document.createElementNS(svgNS, 'circle');
+                                origDot.setAttribute('cx', loc.x);
+                                origDot.setAttribute('cy', loc.y);
+                                origDot.setAttribute('r', '2.5');
+                                origDot.setAttribute('fill', '#B11116');
+                                origDot.setAttribute('stroke', '#ffffff');
+                                origDot.setAttribute('stroke-width', '0.9');
+                                origDot.style.pointerEvents = 'none';
+                                spiderGroup.appendChild(origDot);
+
+                                createBottlePin(spiderGroup, loc, sx, sy, 1, cancelClose, scheduleClose);
+                            });
+
+                            previewDotsLayer.appendChild(spiderGroup);
+                        }
+                    }
+
+                    // ===== OPSI 2: INSET ATLAS =====
+                    if (activeMode === 'inset') {
+                        // Small real dots on main map
+                        jktLocs.forEach((loc) => {
+                            const dot = document.createElementNS(svgNS, 'circle');
+                            dot.setAttribute('cx', loc.x);
+                            dot.setAttribute('cy', loc.y);
+                            dot.setAttribute('r', '2.6');
+                            dot.setAttribute('fill', '#B11116');
+                            dot.setAttribute('stroke', '#ffffff');
+                            dot.setAttribute('stroke-width', '1');
+                            previewDotsLayer.appendChild(dot);
+
+                            // Mapped position inside inset (scale 5.2 centered on 261,271 -> 111,304)
+                            const ix = 111 + (loc.x - 261) * 5.2;
+                            const iy = 304 + (loc.y - 271) * 5.2;
+
+                            // Small label below pin inside inset
+                            const label = document.createElementNS(svgNS, 'text');
+                            label.setAttribute('x', ix);
+                            label.setAttribute('y', iy + 18);
+                            label.setAttribute('text-anchor', 'middle');
+                            label.setAttribute('fill', '#334155');
+                            label.setAttribute('font-size', '7.5');
+                            label.setAttribute('font-weight', '700');
+                            label.style.pointerEvents = 'none';
+                            label.textContent = loc.id === 'ho-jakarta' ? 'HO Kelapa Gading' : loc.name.replace('TPA ', '');
+                            previewInsetPinsLayer.appendChild(label);
+
+                            createBottlePin(previewInsetPinsLayer, loc, ix, iy, 0.9);
+                        });
+                    }
+
+                    // ===== OPSI 3: CALLOUT / LEADER LINES =====
+                    if (activeMode === 'callout') {
+                        jktLocs.forEach((loc) => {
+                            const tx = loc.callout ? loc.callout.x : loc.x;
+                            const ty = loc.callout ? loc.callout.y : loc.y;
+
+                            const line = document.createElementNS(svgNS, 'line');
+                            line.setAttribute('x1', loc.x);
+                            line.setAttribute('y1', loc.y);
+                            line.setAttribute('x2', tx);
+                            line.setAttribute('y2', ty);
+                            line.setAttribute('stroke', '#B11116');
+                            line.setAttribute('stroke-width', '1.15');
+                            line.setAttribute('stroke-dasharray', '2.5 2');
+                            line.setAttribute('opacity', '0.65');
+                            line.style.pointerEvents = 'none';
+                            previewDotsLayer.appendChild(line);
+
+                            const dot = document.createElementNS(svgNS, 'circle');
+                            dot.setAttribute('cx', loc.x);
+                            dot.setAttribute('cy', loc.y);
+                            dot.setAttribute('r', '2.8');
+                            dot.setAttribute('fill', '#B11116');
+                            dot.setAttribute('stroke', '#ffffff');
+                            dot.setAttribute('stroke-width', '1');
+                            dot.style.pointerEvents = 'none';
+                            previewDotsLayer.appendChild(dot);
+
+                            createBottlePin(
+                                previewDotsLayer,
+                                loc,
+                                tx,
+                                ty,
+                                0.96,
+                                () => {
+                                    line.setAttribute('opacity', '1');
+                                },
+                                () => {
+                                    line.setAttribute('opacity', '0.65');
+                                },
+                                false
+                            );
+                        });
+                    }
+
+                    // ===== OPSI 4: DIRECT ZOOM-IN =====
+                    if (activeMode === 'zoom') {
+                        // Subtle clickable ring on Jabodetabek when zoomed out
+                        if (zoomFactor < 1.8) {
+                            const zoomHint = document.createElementNS(svgNS, 'circle');
+                            zoomHint.setAttribute('cx', '261.5');
+                            zoomHint.setAttribute('cy', '270.5');
+                            zoomHint.setAttribute('r', '18');
+                            zoomHint.setAttribute('fill', 'rgba(177,17,22,0.08)');
+                            zoomHint.setAttribute('stroke', '#B11116');
+                            zoomHint.setAttribute('stroke-width', '1.2');
+                            zoomHint.setAttribute('stroke-dasharray', '3 2');
+                            zoomHint.style.cursor = 'zoom-in';
+                            zoomHint.addEventListener('click', () => {
+                                animateViewBox({ x: 208, y: 243, w: 120, h: 46 });
+                            });
+                            previewDotsLayer.appendChild(zoomHint);
+                        }
+
+                        jktLocs.forEach((loc) => {
+                            createBottlePin(previewDotsLayer, loc, loc.x, loc.y, pinScale);
+                        });
+                    }
+                };
+
+                // Filter switch (Pabrik vs KPW)
+                previewFilterBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        activeFilter = btn.dataset.previewFilter;
+                        spiderOpen = false;
+                        hideCard();
+                        if (previewSwitchTrack) previewSwitchTrack.dataset.state = activeFilter;
+                        previewFilterBtns.forEach((b) => {
+                            const isAct = b.dataset.previewFilter === activeFilter;
+                            b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+                            b.className = isAct
+                                ? 'preview-filter-btn map-switch-btn text-white'
+                                : 'preview-filter-btn map-switch-btn text-slate-600 hover:text-slate-900';
+                        });
+                        renderPreviewMap();
+                    });
+                });
+
+                // Mode tabs (1..4)
+                previewModeBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        activeMode = btn.dataset.mapMode;
+                        spiderOpen = false;
+                        hideCard();
+                        if (activeMode !== 'zoom' && currentViewBox.w !== 1000) {
+                            animateViewBox({ x: 0, y: 0, w: 1000, h: 383 }, 280);
+                        }
+                        if (previewModeDesc) {
+                            previewModeDesc.innerHTML = modeDescriptions[activeMode] || '';
+                        }
+                        previewModeBtns.forEach((b) => {
+                            const isAct = b.dataset.mapMode === activeMode;
+                            b.classList.toggle('border-2', isAct);
+                            b.classList.toggle('border-[#B11116]', isAct);
+                            b.classList.toggle('bg-red-50/60', isAct);
+                            b.classList.toggle('border', !isAct);
+                            b.classList.toggle('border-slate-200', !isAct);
+                            b.classList.toggle('bg-white', !isAct);
+                            const title = b.querySelector('span');
+                            if (title) {
+                                title.classList.toggle('text-[#B11116]', isAct);
+                                title.classList.toggle('text-slate-800', !isAct);
+                            }
+                        });
+                        renderPreviewMap();
+                    });
+                });
+
+                // Zoom controls (Opsi 4)
+                document.getElementById('previewZoomJktBtn')?.addEventListener('click', () => {
+                    animateViewBox({ x: 208, y: 243, w: 120, h: 46 });
+                });
+                document.getElementById('previewZoomResetBtn')?.addEventListener('click', () => {
+                    animateViewBox({ x: 0, y: 0, w: 1000, h: 383 });
+                });
+                document.getElementById('previewZoomInBtn')?.addEventListener('click', () => {
+                    const nw = Math.max(100, currentViewBox.w * 0.65);
+                    const nh = nw * 0.383;
+                    const cx = currentViewBox.w === 1000 ? 261 : currentViewBox.x + currentViewBox.w / 2;
+                    const cy = currentViewBox.w === 1000 ? 270 : currentViewBox.y + currentViewBox.h / 2;
+                    animateViewBox({ x: Math.max(0, cx - nw / 2), y: Math.max(0, cy - nh / 2), w: nw, h: nh });
+                });
+                document.getElementById('previewZoomOutBtn')?.addEventListener('click', () => {
+                    const nw = Math.min(1000, currentViewBox.w * 1.5);
+                    const nh = nw * 0.383;
+                    const cx = currentViewBox.x + currentViewBox.w / 2;
+                    const cy = currentViewBox.y + currentViewBox.h / 2;
+                    const nx = nw >= 1000 ? 0 : Math.max(0, Math.min(1000 - nw, cx - nw / 2));
+                    const ny = nh >= 383 ? 0 : Math.max(0, Math.min(383 - nh, cy - nh / 2));
+                    animateViewBox({ x: nx, y: ny, w: nw, h: nh });
+                });
+
+                // Click outside spiderfy to close
+                previewSvg.addEventListener('click', () => {
+                    if (activeMode === 'spiderfy' && spiderOpen) {
+                        spiderOpen = false;
+                        hideCard();
+                        renderPreviewMap();
+                    }
+                });
+
+                renderPreviewMap();
             }
         });
     </script>

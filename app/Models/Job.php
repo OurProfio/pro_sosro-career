@@ -23,6 +23,7 @@ class Job extends Model
      */
     public const CATEGORIES = [
         'profesional' => 'Profesional',
+        'fresh_graduate' => 'Fresh Graduate',
         'management_trainee' => 'Management Trainee',
         'internship' => 'Internship / PKL',
         'magang' => 'Magang',
@@ -220,9 +221,14 @@ class Job extends Model
         return $this->hasMany(PsikotesLink::class);
     }
 
+    public function stageType(): string
+    {
+        return $this->category === 'fresh_graduate' ? 'profesional' : (string) $this->category;
+    }
+
     public function psikotesStage(): ?Stage
     {
-        return Stage::where('type', $this->category)->where('name', 'psikotes')->first();
+        return Stage::where('type', $this->stageType())->where('name', 'psikotes')->first();
     }
 
     public function isManageableBy(?Admin $admin): bool

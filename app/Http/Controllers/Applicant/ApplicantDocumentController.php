@@ -76,12 +76,16 @@ class ApplicantDocumentController extends Controller
 
         DB::transaction(function () use ($applicant, $validated, $files, $hasBankUpdate, $request, &$uploadedCount): void {
             if ($hasBankUpdate) {
+                $bankAccount = $request->has('bank_account')
+                    ? ($validated['bank_account'] ?? null)
+                    : $applicant->bank_account;
+
                 $bankUpdates = [
-                    'bank_code' => Applicant::BANK_CODE,
+                    'bank_code' => filled($bankAccount) ? Applicant::BANK_CODE : null,
                 ];
 
                 if ($request->has('bank_account')) {
-                    $bankUpdates['bank_account'] = $validated['bank_account'] ?? null;
+                    $bankUpdates['bank_account'] = $bankAccount;
                 }
 
                 if ($request->has('account_name')) {

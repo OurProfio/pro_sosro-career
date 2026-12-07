@@ -50,7 +50,7 @@ class StoreJobRequest extends FormRequest
                 Rule::exists('admins', 'office_id')->where('is_active', true),
             ],
             'title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'in:profesional,management_trainee,internship,magang'],
+            'category' => ['required', Rule::in(array_keys(Job::CATEGORIES))],
             'occupation' => ['required', 'string', 'max:255'],
             'type' => ['required', 'string', 'max:255'],
             'location' => $isSuperAdmin

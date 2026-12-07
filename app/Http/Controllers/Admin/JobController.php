@@ -114,7 +114,7 @@ class JobController extends Controller
             'applications.psikotesLink',
         ]);
 
-        $stages = Stage::where('type', $job->category)
+        $stages = Stage::where('type', $job->stageType())
             ->orderBy('step')
             ->get();
 

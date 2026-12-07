@@ -505,6 +505,9 @@
                                                 <option value="profesional"
                                                     {{ old('category') == 'profesional' ? 'selected' : '' }}>Profesional
                                                 </option>
+                                                <option value="fresh_graduate"
+                                                    {{ old('category') == 'fresh_graduate' ? 'selected' : '' }}>Fresh
+                                                    Graduate</option>
                                                 <option value="management_trainee"
                                                     {{ old('category') == 'management_trainee' ? 'selected' : '' }}>
                                                     Management Trainee</option>

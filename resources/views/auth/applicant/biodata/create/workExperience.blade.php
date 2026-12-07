@@ -72,7 +72,7 @@
                                     <input id="previous_applied_position" name="previous_applied_position" type="text"
                                         value="{{ old('previous_applied_position', $applicant?->previous_applied_position ?? '') }}"
                                         placeholder="Contoh: Staff HRD / Sales Officer"
-                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('previous_applied_position') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('previous_applied_position') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                     @error('previous_applied_position')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -81,13 +81,15 @@
                                     <label for="previous_applied_year" class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                         Kapan (Tahun)? <span class="text-[#B11116]">*</span>
                                     </label>
-                                    <input id="previous_applied_year" name="previous_applied_year" type="number" inputmode="numeric"
-                                        min="1970" max="{{ date('Y') }}"
+                                    <input id="previous_applied_year" name="previous_applied_year" type="text" inputmode="numeric"
+                                        maxlength="4" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4);"
                                         value="{{ old('previous_applied_year', $applicant?->previous_applied_year ?? '') }}"
                                         placeholder="Contoh: {{ date('Y') - 1 }}"
                                         class="w-full px-4 py-2.5 bg-white rounded-xl border @error('previous_applied_year') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                     @error('previous_applied_year')
-                                        <x-input-error :message="$message" />
+                                        <x-input-error id="msg_previous_applied_year" :message="$message" />
+                                    @else
+                                        <span id="msg_previous_applied_year" class="text-xs text-slate-500 block transition-colors">4 digit tahun (1970 - {{ date('Y') }}).</span>
                                     @enderror
                                 </div>
                             </div>
@@ -138,25 +140,13 @@
                                         class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                         Nama Perusahaan / Unit Kerja <span class="text-[#B11116]">*</span>
                                     </label>
+                                    <input type="hidden" id="previous_sosro_gross_netto" name="experiences[0][gross_netto]" value="Gross"
+                                        {{ $selectedWorkedSosro == '1' ? '' : 'disabled' }}>
                                     <input id="previous_sosro_company" name="experiences[0][company_name]" type="text"
                                         value="{{ old('experiences.0.company_name', $sosroExp?->company_name ?? 'PT SINAR SOSRO GUNUNG SLAMAT') }}"
                                         placeholder="Contoh: PT SINAR SOSRO GUNUNG SLAMAT - KBT Jakarta"
                                         class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.company_name') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                     @error('experiences.0.company_name')
-                                        <x-input-error :message="$message" />
-                                    @enderror
-                                </div>
-
-                                <div class="space-y-1.5 md:col-span-2">
-                                    <label for="previous_sosro_company_address"
-                                        class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
-                                        Alamat Perusahaan / Unit Kerja
-                                    </label>
-                                    <input id="previous_sosro_company_address" name="experiences[0][company_address]" type="text"
-                                        value="{{ old('experiences.0.company_address', '') }}"
-                                        placeholder="Contoh: Jl. Raya Bogor KM 28, Jakarta Timur"
-                                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.company_address') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
-                                    @error('experiences.0.company_address')
                                         <x-input-error :message="$message" />
                                     @enderror
                                 </div>
@@ -167,13 +157,14 @@
                                         No. Telepon Perusahaan / Kantor
                                     </label>
                                     <input id="previous_sosro_company_phone" name="experiences[0][company_phone]" type="tel"
-                                        inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="20"
+                                        inputmode="numeric" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '');"
                                         value="{{ old('experiences.0.company_phone', $sosroExp?->company_phone ?? '') }}"
-                                        placeholder="Contoh: 0211234567 atau 0812345678"
-                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.company_phone') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        placeholder="Contoh: 0211234567 atau 081234567890"
+                                        class="work-phone-input w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.company_phone') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                     @error('experiences.0.company_phone')
                                         <x-input-error :message="$message" />
                                     @enderror
+                                    <span data-work-phone-msg class="text-xs text-slate-500 block transition-colors">Opsional — jika diisi harus 10-15 digit angka.</span>
                                 </div>
 
                                 <div class="space-y-1.5 md:col-span-2">
@@ -184,7 +175,7 @@
                                     <input id="previous_sosro_company_address" name="experiences[0][company_address]" type="text"
                                         value="{{ old('experiences.0.company_address', $sosroExp?->company_address ?? '') }}"
                                         placeholder="Contoh: Jl. Raya Sultan Agung KM 28, Bekasi"
-                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.company_address') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.company_address') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                     @error('experiences.0.company_address')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -210,9 +201,9 @@
                                         Tanggal Mulai Bekerja <span class="text-[#B11116]">*</span>
                                     </label>
                                     <input id="previous_sosro_start_date" name="experiences[0][start_date]"
-                                        type="date"
+                                        type="date" max="{{ date('Y-m-d') }}"
                                         value="{{ old('experiences.0.start_date', $sosroExp?->start_date ? \Carbon\Carbon::parse($sosroExp->start_date)->format('Y-m-d') : '') }}"
-                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.start_date') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        class="start-date-input w-full px-4 py-2.5 bg-white rounded-xl border @error('experiences.0.start_date') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                     @error('experiences.0.start_date')
                                         <x-input-error :message="$message" />
                                     @enderror
@@ -278,14 +269,15 @@
                                                 No. Telepon / WA Referensi
                                             </label>
                                             <input id="previous_sosro_reference_phone" name="experiences[0][reference_phone]"
-                                                type="tel" inputmode="numeric"
+                                                type="tel" inputmode="numeric" maxlength="15"
                                                 oninput="this.value = this.value.replace(/[^0-9]/g, '');"
                                                 value="{{ old('experiences.0.reference_phone', $sosroExp?->reference_phone ?? '') }}"
                                                 placeholder="Contoh: 081234567890"
-                                                class="w-full px-3 py-2 bg-white rounded-xl border @error('experiences.0.reference_phone') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-xs transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                class="work-phone-input w-full px-3 py-2 bg-white rounded-xl border @error('experiences.0.reference_phone') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-xs transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                             @error('experiences.0.reference_phone')
                                                 <x-input-error :message="$message" />
                                             @enderror
+                                            <span data-work-phone-msg class="text-xs text-slate-500 block transition-colors">Opsional — 10-15 digit angka.</span>
                                         </div>
                                     </div>
                                 </div>
@@ -390,7 +382,7 @@
                                         <input type="text" name="experiences[{{ $index }}][company_name]"
                                             value="{{ $exp['company_name'] ?? '' }}"
                                             placeholder="Contoh: PT. Maju Bersama"
-                                            class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.company_name") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            class="company-name-input uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.company_name") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                         @error("experiences.{$index}.company_name")
                                             <x-input-error :message="$message" />
                                         @enderror
@@ -430,13 +422,14 @@
                                             No. Telepon Perusahaan
                                         </label>
                                         <input type="tel" name="experiences[{{ $index }}][company_phone]"
-                                            inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="20"
+                                            inputmode="numeric" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '');"
                                             value="{{ $exp['company_phone'] ?? '' }}"
-                                            placeholder="Contoh: 0211234567 atau 0812345678"
-                                            class="w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.company_phone") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            placeholder="Contoh: 0211234567 atau 081234567890"
+                                            class="work-phone-input w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.company_phone") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                         @error("experiences.{$index}.company_phone")
                                             <x-input-error :message="$message" />
                                         @enderror
+                                        <span data-work-phone-msg class="text-xs text-slate-500 block transition-colors">Opsional — jika diisi harus 10-15 digit angka.</span>
                                     </div>
 
                                     <div class="space-y-1.5">
@@ -482,12 +475,12 @@
                                         @enderror
                                     </div>
 
-                                    <div class="space-y-1.5">
+                                    <div class="gross-netto-wrapper space-y-1.5">
                                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                             Jenis Gaji (Gross / Netto) <span class="text-[#B11116]">*</span>
                                         </label>
                                         <select name="experiences[{{ $index }}][gross_netto]"
-                                            class="w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.gross_netto") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            class="gross-netto-select w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.gross_netto") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                             <option value="">Pilih Jenis Gaji</option>
                                             <option value="Gross" {{ ($exp['gross_netto'] ?? '') === 'Gross' ? 'selected' : '' }}>Gross</option>
                                             <option value="Netto" {{ ($exp['gross_netto'] ?? '') === 'Netto' ? 'selected' : '' }}>Netto</option>
@@ -502,8 +495,9 @@
                                             Tanggal Mulai Bekerja
                                         </label>
                                         <input type="date" name="experiences[{{ $index }}][start_date]"
+                                            max="{{ date('Y-m-d') }}"
                                             value="{{ $exp['start_date'] ?? '' }}"
-                                            class="w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.start_date") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                            class="start-date-input w-full px-4 py-2.5 bg-white rounded-xl border @error("experiences.{$index}.start_date") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                         @error("experiences.{$index}.start_date")
                                             <x-input-error :message="$message" />
                                         @enderror
@@ -590,13 +584,14 @@
                                                 <label class="block text-[11px] font-semibold text-gray-600">
                                                     No. Telepon / WA Referensi
                                                 </label>
-                                                <input type="tel" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" name="experiences[{{ $index }}][reference_phone]"
+                                                <input type="tel" inputmode="numeric" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '');" name="experiences[{{ $index }}][reference_phone]"
                                                     value="{{ $exp['reference_phone'] ?? '' }}"
                                                     placeholder="Contoh: 081234567890"
-                                                    class="w-full px-3 py-2 bg-white rounded-xl border @error("experiences.{$index}.reference_phone") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-xs transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                                    class="work-phone-input w-full px-3 py-2 bg-white rounded-xl border @error("experiences.{$index}.reference_phone") border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-xs transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                                                 @error("experiences.{$index}.reference_phone")
                                                     <x-input-error :message="$message" />
                                                 @enderror
+                                                <span data-work-phone-msg class="text-xs text-slate-500 block transition-colors">Opsional — 10-15 digit angka.</span>
                                             </div>
                                         </div>
                                     </div>
@@ -694,7 +689,7 @@
                 <div class="space-y-1.5">
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Nama Perusahaan</label>
                     <input type="text" name="experiences[{INDEX}][company_name]" placeholder="Contoh: PT Sinar Sosro Gunung Slamat"
-                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                        class="company-name-input uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                 </div>
 
                 <div class="space-y-1.5">
@@ -710,8 +705,9 @@
 
                 <div class="space-y-1.5">
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">No. Telepon Perusahaan</label>
-                    <input type="tel" name="experiences[{INDEX}][company_phone]" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="20" placeholder="Contoh: 0211234567 atau 0812345678"
-                        class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                    <input type="tel" name="experiences[{INDEX}][company_phone]" inputmode="numeric" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="Contoh: 0211234567 atau 081234567890"
+                        class="work-phone-input w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                    <span data-work-phone-msg class="text-xs text-slate-500 block transition-colors">Opsional — jika diisi harus 10-15 digit angka.</span>
                 </div>
 
                 <div class="space-y-1.5 md:col-span-2">
@@ -746,11 +742,11 @@
                     </div>
                 </div>
 
-                <div class="space-y-1.5">
+                <div class="gross-netto-wrapper space-y-1.5">
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Jenis Gaji (Gross /
                         Netto) <span class="text-[#B11116]">*</span></label>
                     <select name="experiences[{INDEX}][gross_netto]"
-                        class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                        class="gross-netto-select w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                         <option value="">Pilih Jenis Gaji</option>
                         <option value="Gross">Gross</option>
                         <option value="Netto">Netto</option>
@@ -760,8 +756,8 @@
                 <div class="space-y-1.5">
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Tanggal Mulai
                         Bekerja</label>
-                    <input type="date" name="experiences[{INDEX}][start_date]"
-                        class="w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                    <input type="date" name="experiences[{INDEX}][start_date]" max="{{ date('Y-m-d') }}"
+                        class="start-date-input w-full px-4 py-2.5 bg-white rounded-xl border border-gray-300 text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
                 </div>
 
                 <div class="space-y-1.5 md:col-span-2">
@@ -820,9 +816,10 @@
                             <label class="block text-[11px] font-semibold text-gray-600">
                                 No. Telepon / WA Referensi
                             </label>
-                            <input type="tel" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '');" name="experiences[{INDEX}][reference_phone]"
+                            <input type="tel" inputmode="numeric" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '');" name="experiences[{INDEX}][reference_phone]"
                                 placeholder="Contoh: 081234567890"
-                                class="w-full px-3 py-2 bg-white rounded-xl border border-gray-300 text-gray-900 text-xs transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                class="work-phone-input w-full px-3 py-2 bg-white rounded-xl border border-gray-300 text-gray-900 text-xs transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <span data-work-phone-msg class="text-xs text-slate-500 block transition-colors">Opsional — 10-15 digit angka.</span>
                         </div>
                     </div>
                 </div>
@@ -967,9 +964,29 @@
                 .replace(/{NUMBER}/g, totalDisplayNumber);
 
             container.insertAdjacentHTML('beforeend', newCardHtml);
+            const addedCard = container.lastElementChild;
+            if (addedCard) {
+                syncCardGrossNetto(addedCard);
+            }
             reindexExperienceCards();
             updateGlobalCurrentJobCheckboxes();
             updateAddButtonVisibility();
+        }
+
+        function syncCardGrossNetto(card) {
+            if (!card) return;
+            const companyInput = card.querySelector('.company-name-input');
+            const wrapper = card.querySelector('.gross-netto-wrapper');
+            const select = card.querySelector('.gross-netto-select');
+            if (!companyInput || !wrapper || !select) return;
+
+            const isSosro = /sosro|gunung\s+slamat|rekso/i.test(companyInput.value || '');
+            if (isSosro) {
+                wrapper.classList.add('hidden');
+                select.value = 'Gross';
+            } else {
+                wrapper.classList.remove('hidden');
+            }
         }
 
         /* Hapus Card Pengalaman */
@@ -1020,6 +1037,193 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            // ================= REAL-TIME HCI VALIDATION (STEP 1 & 2 DESIGN) =================
+            const hciIconOk = '<svg class="w-3.5 h-3.5 shrink-0 mt-0.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+            const hciIconErr = '<svg class="w-3.5 h-3.5 shrink-0 mt-0.5 text-red-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>';
+            const todayStr = '{{ date('Y-m-d') }}';
+            const currentYear = {{ (int) date('Y') }};
+
+            function setFieldStatus(input, msgEl, isValid, message, isNeutral = false) {
+                if (!input || !msgEl) return;
+                input.classList.remove('border-gray-300', 'border-red-500', 'ring-1', 'ring-red-500', 'ring-2', 'ring-red-100', 'border-emerald-500', 'ring-emerald-100', 'ring-emerald-500');
+
+                if (isNeutral) {
+                    input.classList.add('border-gray-300');
+                    input.removeAttribute('aria-invalid');
+                    msgEl.className = 'text-xs text-slate-500 block transition-colors';
+                    msgEl.textContent = message;
+                } else if (isValid) {
+                    input.classList.add('border-emerald-500', 'ring-2', 'ring-emerald-100');
+                    input.removeAttribute('aria-invalid');
+                    msgEl.className = 'text-xs text-emerald-700 font-medium flex items-start gap-1.5 leading-snug transition-colors';
+                    msgEl.innerHTML = `${hciIconOk}<span>${message}</span>`;
+                } else {
+                    input.classList.add('border-red-500', 'ring-2', 'ring-red-100');
+                    input.setAttribute('aria-invalid', 'true');
+                    msgEl.className = 'text-xs text-red-600 font-medium flex items-start gap-1.5 leading-snug transition-colors';
+                    msgEl.innerHTML = `${hciIconErr}<span>${message}</span>`;
+                }
+            }
+
+            function getOrCreateFeedbackSlot(input, attrName, defaultMsg = '') {
+                const container = input.closest('.space-y-1, .space-y-1\\.5') || input.parentElement;
+                let msgEl = container ? container.querySelector(`[${attrName}]`) : null;
+                if (!msgEl) {
+                    msgEl = document.createElement('span');
+                    msgEl.setAttribute(attrName, '1');
+                    msgEl.className = 'text-xs text-slate-500 block transition-colors';
+                    msgEl.textContent = defaultMsg;
+                    input.insertAdjacentElement('afterend', msgEl);
+                }
+                return msgEl;
+            }
+
+            function validateWorkPhone(input, showError = false) {
+                if (!input || input.disabled) return true;
+                input.setAttribute('maxlength', '15');
+                input.value = input.value.replace(/[^0-9]/g, '').slice(0, 15);
+
+                const msgEl = getOrCreateFeedbackSlot(input, 'data-work-phone-msg', 'Opsional — jika diisi harus 10-15 digit angka.');
+                const len = input.value.length;
+
+                if (len === 0) {
+                    setFieldStatus(input, msgEl, true, 'Opsional — jika diisi harus 10-15 digit angka.', true);
+                    return true;
+                }
+                if (len >= 10 && len <= 15) {
+                    setFieldStatus(input, msgEl, true, `Nomor telepon valid (${len} digit).`);
+                    return true;
+                }
+                if (len > 15) {
+                    setFieldStatus(input, msgEl, false, `Nomor terlalu panjang (maksimal 15 digit, saat ini ${len}).`);
+                    return false;
+                }
+                if (showError) {
+                    setFieldStatus(input, msgEl, false, `Masih kurang ${10 - len} digit lagi (minimal 10 digit, saat ini ${len}).`);
+                    return false;
+                }
+
+                setFieldStatus(input, msgEl, true, `Sedang mengetik: ${len} digit (minimal 10 digit).`, true);
+                return false;
+            }
+
+            function validateAppliedYear(showError = false) {
+                const input = document.getElementById('previous_applied_year');
+                const msgEl = document.getElementById('msg_previous_applied_year');
+                const appliedYes = document.getElementById('applied_sosro_yes');
+                if (!input || !msgEl) return true;
+
+                if (!appliedYes || !appliedYes.checked) {
+                    setFieldStatus(input, msgEl, true, `4 digit tahun (1970 - ${currentYear}).`, true);
+                    return true;
+                }
+
+                input.value = input.value.replace(/[^0-9]/g, '').slice(0, 4);
+                const val = input.value.trim();
+
+                if (val === '') {
+                    if (showError) {
+                        setFieldStatus(input, msgEl, false, 'Tahun melamar wajib diisi (4 digit angka).');
+                        return false;
+                    }
+                    setFieldStatus(input, msgEl, true, `4 digit tahun (1970 - ${currentYear}).`, true);
+                    return false;
+                }
+
+                const yr = parseInt(val, 10);
+                if (val.length === 4 && yr >= 1970 && yr <= currentYear) {
+                    setFieldStatus(input, msgEl, true, `Tahun valid (${yr}).`);
+                    return true;
+                }
+
+                if (val.length === 4 || showError) {
+                    setFieldStatus(input, msgEl, false, `Tahun harus 4 digit antara 1970 sampai ${currentYear}.`);
+                    return false;
+                }
+
+                setFieldStatus(input, msgEl, true, `Sedang mengetik: ${val.length}/4 digit tahun.`, true);
+                return false;
+            }
+
+            function validateRequiredText(input, message, showError = false) {
+                if (!input || input.disabled) return true;
+                const msgEl = getOrCreateFeedbackSlot(input, 'data-work-field-msg', '');
+                const val = input.value.trim();
+                if (val !== '') {
+                    setFieldStatus(input, msgEl, true, 'Terisi.');
+                    return true;
+                }
+                if (showError) {
+                    setFieldStatus(input, msgEl, false, message);
+                    return false;
+                }
+                setFieldStatus(input, msgEl, true, '', true);
+                return false;
+            }
+
+            function validateDatePair(container, isRequired = false, showError = false) {
+                if (!container) return { valid: true, firstInvalid: null, message: '' };
+                const startInput = container.querySelector('.start-date-input');
+                const endInput = container.querySelector('.end-date-input');
+                const currentCb = container.querySelector('.is-current-job-checkbox');
+
+                let firstInvalid = null;
+                let firstMsg = '';
+
+                if (startInput && !startInput.disabled) {
+                    const startMsg = getOrCreateFeedbackSlot(startInput, 'data-work-date-msg', '');
+                    const startVal = startInput.value;
+                    if (!startVal) {
+                        if (isRequired && showError) {
+                            firstMsg = 'Tanggal mulai bekerja wajib diisi.';
+                            setFieldStatus(startInput, startMsg, false, firstMsg);
+                            firstInvalid = firstInvalid || startInput;
+                        } else {
+                            setFieldStatus(startInput, startMsg, true, '', true);
+                        }
+                    } else if (startVal > todayStr) {
+                        firstMsg = 'Tanggal mulai bekerja tidak boleh melebihi hari ini.';
+                        setFieldStatus(startInput, startMsg, false, firstMsg);
+                        firstInvalid = firstInvalid || startInput;
+                    } else {
+                        setFieldStatus(startInput, startMsg, true, 'Tanggal mulai valid.');
+                    }
+                }
+
+                if (endInput) {
+                    const endMsg = getOrCreateFeedbackSlot(endInput, 'data-work-date-msg', '');
+                    const isCurrent = (currentCb && currentCb.checked) || endInput.disabled;
+                    const endVal = endInput.value;
+                    const startVal = startInput ? startInput.value : '';
+
+                    if (isCurrent) {
+                        setFieldStatus(endInput, endMsg, true, '', true);
+                    } else if (!endVal) {
+                        if (isRequired && showError) {
+                            const msg = 'Tanggal selesai bekerja wajib diisi (atau centang Masih Bekerja Saat Ini).';
+                            setFieldStatus(endInput, endMsg, false, msg);
+                            if (!firstInvalid) {
+                                firstInvalid = endInput;
+                                firstMsg = msg;
+                            }
+                        } else {
+                            setFieldStatus(endInput, endMsg, true, '', true);
+                        }
+                    } else if (startVal && endVal < startVal) {
+                        const msg = 'Tanggal selesai harus sama atau setelah tanggal mulai bekerja.';
+                        setFieldStatus(endInput, endMsg, false, msg);
+                        if (!firstInvalid) {
+                            firstInvalid = endInput;
+                            firstMsg = msg;
+                        }
+                    } else {
+                        setFieldStatus(endInput, endMsg, true, 'Tanggal selesai valid.');
+                    }
+                }
+
+                return { valid: !firstInvalid, firstInvalid, message: firstMsg };
+            }
+
             // TOGGLE PENGALAMAN KERJA DI SOSRO
             const workedSosroYes = document.getElementById('worked_sosro_yes');
             const workedSosroNo = document.getElementById('worked_sosro_no');
@@ -1028,33 +1232,66 @@
             const previousSosroPosition = document.getElementById('previous_sosro_position');
             const previousSosroStartDate = document.getElementById('previous_sosro_start_date');
             const previousSosroEndDate = document.getElementById('previous_sosro_end_date');
+            const previousSosroGrossNetto = document.getElementById('previous_sosro_gross_netto');
 
             function toggleSosroDetails() {
-                if (workedSosroYes && workedSosroYes.checked) {
+                const isYes = workedSosroYes && workedSosroYes.checked;
+                if (isYes) {
                     sosroCard.classList.remove('hidden');
+                    sosroCard.querySelectorAll('input, select, textarea').forEach(el => {
+                        el.disabled = false;
+                    });
+                    if (previousSosroCompany && !previousSosroCompany.value.trim()) {
+                        previousSosroCompany.value = 'PT SINAR SOSRO GUNUNG SLAMAT';
+                    }
                     previousSosroCompany.setAttribute('required', 'required');
                     previousSosroPosition.setAttribute('required', 'required');
                     previousSosroStartDate.setAttribute('required', 'required');
                     previousSosroEndDate.setAttribute('required', 'required');
+                    if (previousSosroGrossNetto) {
+                        previousSosroGrossNetto.disabled = false;
+                        previousSosroGrossNetto.value = 'Gross';
+                    }
+                    const sosroCurrentCb = document.getElementById('sosro_is_current_job');
+                    if (sosroCurrentCb && sosroCurrentCb.checked) {
+                        toggleCurrentJob(sosroCurrentCb);
+                    }
                 } else {
                     sosroCard.classList.add('hidden');
                     previousSosroCompany.removeAttribute('required');
                     previousSosroPosition.removeAttribute('required');
                     previousSosroStartDate.removeAttribute('required');
                     previousSosroEndDate.removeAttribute('required');
-                    previousSosroCompany.value = '';
-                    previousSosroPosition.value = '';
-                    previousSosroStartDate.value = '';
-                    previousSosroEndDate.value = '';
 
                     const sosroCurrentCb = document.getElementById('sosro_is_current_job');
                     if (sosroCurrentCb && sosroCurrentCb.checked) {
                         sosroCurrentCb.checked = false;
                         toggleCurrentJob(sosroCurrentCb);
                     }
+
+                    sosroCard.querySelectorAll('input, select, textarea').forEach(el => {
+                        if (el.id !== 'previous_sosro_gross_netto') {
+                            if (el.type === 'checkbox') {
+                                el.checked = false;
+                            } else {
+                                el.value = '';
+                            }
+                        }
+                        el.disabled = true;
+                        el.classList.remove('border-red-500', 'ring-2', 'ring-red-100', 'border-emerald-500', 'ring-emerald-100');
+                        el.classList.add('border-gray-300');
+                        el.removeAttribute('aria-invalid');
+                    });
+                    sosroCard.querySelectorAll('[data-work-phone-msg], [data-work-field-msg], [data-work-date-msg]').forEach(el => {
+                        el.textContent = el.hasAttribute('data-work-phone-msg')
+                            ? 'Opsional — jika diisi harus 10-15 digit angka.'
+                            : '';
+                        el.className = 'text-xs text-slate-500 block transition-colors';
+                    });
                 }
+
                 // Jika user memilih Sosro dan kartu dinamis melebihi kuota (maks 2), hapus kartu berlebih dari belakang
-                if (workedSosroYes && workedSosroYes.checked) {
+                if (isYes) {
                     let dynamicCards = document.querySelectorAll('#experienceContainer .experience-card');
                     while (dynamicCards.length > 2) {
                         dynamicCards[dynamicCards.length - 1].remove();
@@ -1088,10 +1325,13 @@
                     if (prevAppliedPosition) {
                         prevAppliedPosition.removeAttribute('required');
                         prevAppliedPosition.value = '';
+                        const posMsg = getOrCreateFeedbackSlot(prevAppliedPosition, 'data-work-field-msg', '');
+                        setFieldStatus(prevAppliedPosition, posMsg, true, '', true);
                     }
                     if (prevAppliedYear) {
                         prevAppliedYear.removeAttribute('required');
                         prevAppliedYear.value = '';
+                        validateAppliedYear(false);
                     }
                 }
             }
@@ -1119,15 +1359,174 @@
             });
             updateGlobalCurrentJobCheckboxes();
 
-            // SUBMIT FORM HANDLING
+            // Sembunyikan & paksa Gross jika nama perusahaan Sosro/Gunung Slamat/Rekso
+            const experienceContainer = document.getElementById('experienceContainer');
+            if (experienceContainer) {
+                experienceContainer.addEventListener('input', function(e) {
+                    if (e.target.classList.contains('company-name-input')) {
+                        syncCardGrossNetto(e.target.closest('.experience-card'));
+                    }
+                });
+                experienceContainer.querySelectorAll('.experience-card').forEach(card => {
+                    syncCardGrossNetto(card);
+                });
+            }
+
+            // Event delegation validasi real-time Step 4 (selaras dengan Step 1 & Step 2)
             const experienceForm = document.getElementById('experienceForm');
+            if (experienceForm) {
+                experienceForm.querySelectorAll('.work-phone-input').forEach(input => {
+                    if (!input.disabled && input.value.trim().length > 0) {
+                        validateWorkPhone(input, false);
+                    }
+                });
+
+                if (prevAppliedYear && prevAppliedYear.value.trim().length === 4) {
+                    validateAppliedYear(false);
+                }
+
+                experienceForm.addEventListener('input', function(e) {
+                    const phoneInput = e.target.closest('.work-phone-input');
+                    if (phoneInput) {
+                        validateWorkPhone(phoneInput, phoneInput.dataset.phoneTouched === '1');
+                        return;
+                    }
+
+                    if (e.target.id === 'previous_applied_year') {
+                        validateAppliedYear(e.target.dataset.yearTouched === '1');
+                        return;
+                    }
+
+                    if (e.target.id === 'previous_applied_position') {
+                        validateRequiredText(e.target, 'Jabatan posisi yang pernah dilamar wajib diisi.', false);
+                        return;
+                    }
+
+                    if (e.target.id === 'previous_sosro_company') {
+                        validateRequiredText(e.target, 'Nama perusahaan / unit kerja wajib diisi.', false);
+                        return;
+                    }
+
+                    if (e.target.id === 'previous_sosro_position') {
+                        validateRequiredText(e.target, 'Jabatan terakhir wajib diisi.', false);
+                    }
+                });
+
+                experienceForm.addEventListener('change', function(e) {
+                    if (e.target.classList.contains('start-date-input') || e.target.classList.contains('end-date-input') || e.target.classList.contains('is-current-job-checkbox')) {
+                        const card = e.target.closest('#sosroWorkDetailCard, .experience-card');
+                        if (card) {
+                            validateDatePair(card, card.id === 'sosroWorkDetailCard', true);
+                        }
+                        return;
+                    }
+
+                    if (e.target.classList.contains('gross-netto-select')) {
+                        const msgEl = getOrCreateFeedbackSlot(e.target, 'data-work-field-msg', '');
+                        if (e.target.value) {
+                            setFieldStatus(e.target, msgEl, true, 'Jenis gaji dipilih.');
+                        } else {
+                            setFieldStatus(e.target, msgEl, true, '', true);
+                        }
+                    }
+                });
+
+                experienceForm.addEventListener('focusout', function(e) {
+                    const phoneInput = e.target.closest('.work-phone-input');
+                    if (phoneInput && !phoneInput.disabled) {
+                        if (phoneInput.value.length > 0 && phoneInput.value.length < 10) {
+                            phoneInput.dataset.phoneTouched = '1';
+                            validateWorkPhone(phoneInput, true);
+                        }
+                        return;
+                    }
+
+                    if (e.target.id === 'previous_applied_year' && appliedSosroYes && appliedSosroYes.checked) {
+                        e.target.dataset.yearTouched = '1';
+                        validateAppliedYear(true);
+                    }
+                });
+            }
+
+            // SUBMIT FORM HANDLING
             const btnSubmit = document.getElementById('btnSubmit');
             const btnText = document.getElementById('btnText');
             const btnLoadingText = document.getElementById('btnLoadingText');
             const btnArrow = document.getElementById('btnArrow');
 
             if (experienceForm && btnSubmit) {
-                experienceForm.addEventListener('submit', function() {
+                experienceForm.addEventListener('submit', function(e) {
+                    let firstInvalid = null;
+                    let firstErrorMessage = '';
+                    const recordInvalid = (el, msg) => {
+                        if (!firstInvalid) {
+                            firstInvalid = el;
+                            firstErrorMessage = msg;
+                        }
+                    };
+
+                    if (appliedSosroYes && appliedSosroYes.checked) {
+                        if (!validateRequiredText(prevAppliedPosition, 'Jabatan posisi wajib diisi jika pernah melamar di PT Sinar Sosro Gunung Slamat / Group.', true)) {
+                            recordInvalid(prevAppliedPosition, 'Jabatan posisi yang pernah dilamar wajib diisi.');
+                        }
+                        if (!validateAppliedYear(true)) {
+                            recordInvalid(prevAppliedYear, `Tahun melamar harus 4 digit antara 1970 sampai ${currentYear}.`);
+                        }
+                    }
+
+                    if (workedSosroYes && workedSosroNo && !workedSosroYes.checked && !workedSosroNo.checked) {
+                        recordInvalid(workedSosroYes, 'Pilih apakah Anda pernah bekerja di PT Sinar Sosro Gunung Slamat.');
+                    }
+
+                    if (workedSosroYes && workedSosroYes.checked) {
+                        if (!validateRequiredText(previousSosroCompany, 'Nama perusahaan / unit kerja wajib diisi.', true)) {
+                            recordInvalid(previousSosroCompany, 'Nama perusahaan / unit kerja di Sosro wajib diisi.');
+                        }
+                        if (!validateRequiredText(previousSosroPosition, 'Jabatan terakhir wajib diisi.', true)) {
+                            recordInvalid(previousSosroPosition, 'Jabatan terakhir di Sosro wajib diisi.');
+                        }
+                        const sosroDates = validateDatePair(sosroCard, true, true);
+                        if (!sosroDates.valid) {
+                            recordInvalid(sosroDates.firstInvalid, sosroDates.message);
+                        }
+                    }
+
+                    experienceForm.querySelectorAll('.work-phone-input').forEach(input => {
+                        if (!input.disabled && !validateWorkPhone(input, true)) {
+                            input.dataset.phoneTouched = '1';
+                            recordInvalid(input, 'Nomor telepon harus terdiri dari 10 sampai 15 digit angka.');
+                        }
+                    });
+
+                    document.querySelectorAll('#experienceContainer .experience-card').forEach(card => {
+                        const dateCheck = validateDatePair(card, false, true);
+                        if (!dateCheck.valid) {
+                            recordInvalid(dateCheck.firstInvalid, dateCheck.message);
+                        }
+
+                        const companyVal = card.querySelector('.company-name-input')?.value.trim() || '';
+                        const positionVal = card.querySelector('input[name$="[position]"]')?.value.trim() || '';
+                        const grossWrapper = card.querySelector('.gross-netto-wrapper');
+                        const grossSelect = card.querySelector('.gross-netto-select');
+                        const isHiddenSosro = grossWrapper && grossWrapper.classList.contains('hidden');
+
+                        if ((companyVal !== '' || positionVal !== '') && grossSelect && !isHiddenSosro && !grossSelect.value) {
+                            const msgEl = getOrCreateFeedbackSlot(grossSelect, 'data-work-field-msg', '');
+                            setFieldStatus(grossSelect, msgEl, false, 'Jenis gaji (Gross / Netto) wajib dipilih.');
+                            recordInvalid(grossSelect, 'Jenis gaji (Gross / Netto) wajib dipilih.');
+                        }
+                    });
+
+                    if (firstInvalid) {
+                        e.preventDefault();
+                        firstInvalid.focus();
+                        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (typeof showToast === 'function') {
+                            showToast('warning', 'Validasi Gagal', firstErrorMessage);
+                        }
+                        return false;
+                    }
+
                     // Clean format Rupiah menjadi integer murni sebelum disubmit ke backend
                     document.querySelectorAll('.salary-input').forEach(input => {
                         input.value = input.value.replace(/[^0-9]/g, '');

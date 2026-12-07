@@ -92,6 +92,7 @@ class ApplicantController extends Controller
                     'applicant_id' => $applicant->id,
                     'company_name' => $request['previous_sosro_company'],
                     'position' => $request['previous_sosro_position'],
+                    'gross_netto' => 'Gross',
                 ]);
             }
         });

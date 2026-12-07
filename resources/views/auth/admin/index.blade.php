@@ -176,6 +176,7 @@
                                         $jobTitle = $application->job?->title ?? 'Lowongan tidak tersedia';
                                         $jobCategory = match (strtolower((string) ($application->job?->category ?? ''))) {
                                             'profesional', 'professional' => 'Profesional',
+                                            'fresh_graduate', 'fresh graduate' => 'Fresh Graduate',
                                             'mt', 'management_trainee', 'management trainee' => 'Management Trainee',
                                             'internship', 'magang' => 'Internship',
                                             default => $application->job?->category ? ucfirst($application->job->category) : 'Profesional',

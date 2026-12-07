@@ -19,10 +19,9 @@
             @yield('content')
         </main>
         @include('guest.layouts.footer')
-        {{-- @include('guest.layouts.notification') --}}
     </div>
 
-    <x-notification required-warning-title="Perlu Masuk Akun"
+    <x-notification :show-scam-alert="true" required-warning-title="Perlu Masuk Akun"
         required-warning-message="Silakan masuk (login) terlebih dahulu untuk dapat melamar lowongan pekerjaan." />
 </body>
 

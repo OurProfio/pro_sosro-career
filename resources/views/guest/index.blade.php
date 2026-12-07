@@ -117,6 +117,32 @@
             filter: blur(0.3px) saturate(0.95);
         }
 
+        .portal-coverflow-card[data-pos="hidden"] {
+            transform: translate(-50%, calc(-50% + 28px)) scale(0.66);
+            opacity: 0;
+            filter: blur(2px) saturate(0.7);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .portal-coverflow-stage {
+            position: relative;
+            width: 100%;
+            height: 270px;
+        }
+
+        @media (min-width: 640px) {
+            .portal-coverflow-stage {
+                height: 350px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .portal-coverflow-stage {
+                height: 395px;
+            }
+        }
+
         @media (max-width: 639px) {
             .portal-coverflow-card[data-pos="left"] {
                 transform: translate(calc(-50% - 34%), calc(-50% + 18px)) scale(0.78);
@@ -1165,7 +1191,7 @@
                         'key' => 'jobstreet',
                         'name' => 'JobStreet',
                         'url' => 'https://id.jobstreet.com/',
-                        'image' => asset('assets/images/portal-jobstreet.jpg') . '?v=2',
+                        'image' => asset('assets/images/portal-jobstreet.png') . '?v=3',
                         'summary' => 'Lowongan posisi staf profesional, teknik pabrik, hingga Management Trainee.',
                         'cta' => 'Buka profil JobStreet',
                     ],
@@ -1173,7 +1199,7 @@
                         'key' => 'linkedin',
                         'name' => 'LinkedIn',
                         'url' => 'https://www.linkedin.com/company/pt-sinar-sosro-gunung-slamat/',
-                        'image' => asset('assets/images/portal-linkedin.jpg'),
+                        'image' => asset('assets/images/portal-linkedin.jpg') . '?v=3',
                         'summary' => 'Informasi karier korporat, aktivitas tim, dan pembaruan rekrutmen resmi.',
                         'cta' => 'Buka halaman LinkedIn',
                     ],
@@ -1181,9 +1207,17 @@
                         'key' => 'kitalulus',
                         'name' => 'KitaLulus',
                         'url' => 'https://www.kitalulus.com/',
-                        'image' => asset('assets/images/portal-kitalulus.jpg'),
+                        'image' => asset('assets/images/portal-kitalulus.png') . '?v=3',
                         'summary' => 'Lowongan operasional pabrik, distribusi, dan penempatan cabang wilayah.',
                         'cta' => 'Buka profil KitaLulus',
+                    ],
+                    [
+                        'key' => 'instagram',
+                        'name' => 'Instagram @sosrocareer',
+                        'url' => 'https://www.instagram.com/sosrocareer/',
+                        'image' => asset('assets/images/portal-instagram.jpg') . '?v=4',
+                        'summary' => 'Update lowongan terbaru, info job fair, magang, dan budaya kerja PT Sinar Sosro Gunung Slamat.',
+                        'cta' => 'Buka Instagram @sosrocareer',
                     ],
                 ];
             @endphp
@@ -1230,7 +1264,7 @@
                         KANAL LOWONGAN RESMI KAMI
                     </h2>
                     <p class="mt-4 text-sm sm:text-[15px] text-white/85 leading-relaxed">
-                        Selain melalui situs ini, lowongan resmi PT Sinar Sosro Gunung Slamat juga dipublikasikan di JobStreet, LinkedIn, dan KitaLulus.
+                        Selain melalui situs ini, lowongan resmi PT Sinar Sosro Gunung Slamat juga dipublikasikan di JobStreet, LinkedIn, KitaLulus, dan Instagram @sosrocareer.
                     </p>
                 </div>
 
@@ -1249,12 +1283,20 @@
                         </svg>
                     </button>
 
-                    <div class="relative w-full h-[270px] sm:h-[350px] md:h-[395px]">
+                    <div class="portal-coverflow-stage">
                         @foreach ($berandaPortals as $idx => $portal)
+                            @php
+                                $initialPos = match ($idx) {
+                                    1 => 'center',
+                                    0 => 'left',
+                                    2 => 'right',
+                                    default => 'hidden',
+                                };
+                            @endphp
                             <article
                                 class="portal-coverflow-card w-[86%] sm:w-[70%] md:w-[60%] max-w-[580px]"
                                 data-beranda-portal-card="{{ $idx }}"
-                                data-pos="{{ $idx === 1 ? 'center' : ($idx === 0 ? 'left' : 'right') }}"
+                                data-pos="{{ $initialPos }}"
                                 data-title="{{ $portal['name'] }}"
                                 data-summary="{{ $portal['summary'] }}"
                                 data-url="{{ $portal['url'] }}"
@@ -2748,14 +2790,17 @@
                 const total = cards.length;
                 if (!total) return;
                 const leftIdx = (activeIdx - 1 + total) % total;
+                const rightIdx = (activeIdx + 1) % total;
 
                 cards.forEach((card, idx) => {
                     if (idx === activeIdx) {
                         card.dataset.pos = 'center';
                     } else if (idx === leftIdx) {
                         card.dataset.pos = 'left';
-                    } else {
+                    } else if (idx === rightIdx) {
                         card.dataset.pos = 'right';
+                    } else {
+                        card.dataset.pos = 'hidden';
                     }
                 });
 

@@ -51,13 +51,22 @@ it('seeds lengkapi dokumen stage for all job categories and sends DocumentCollec
     });
 });
 
-it('always enforces BCA bank_code on applicant and transfers bank and grade fields to THRMAPPPERSONALDATA', function () {
+it('keeps bank_code null until bank_account is filled, then enforces BCA and transfers bank and grade fields to THRMAPPPERSONALDATA', function () {
     $this->seed(ThrmListGradeSeeder::class);
 
     $office = Office::factory()->create(['name' => 'Kantor Pusat', 'type' => 'HO']);
     $adminUser = User::factory()->admin()->create();
     $admin = Admin::factory()->create(['user_id' => $adminUser->id, 'office_id' => $office->id, 'role' => 'superadmin']);
     $job = Job::factory()->create(['office_id' => $office->id, 'admin_id' => $admin->id]);
+
+    $freshApplicant = Applicant::factory()->create([
+        'name' => 'BUDI BARU',
+        'bank_code' => null,
+        'bank_account' => null,
+        'account_name' => null,
+    ]);
+
+    expect($freshApplicant->fresh()->bank_code)->toBeNull();
 
     $applicant = Applicant::factory()->create([
         'name' => 'ANDI WIJAYA',

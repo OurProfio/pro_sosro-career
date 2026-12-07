@@ -127,7 +127,7 @@ class ApplicantController extends Controller
 
         $latestApplication = $applicant->applications->sortByDesc('created_at')->first();
         $stages = $latestApplication?->job?->category
-            ? Stage::where('type', $latestApplication->job->category)->orderBy('step')->get()
+            ? Stage::where('type', $latestApplication->job->stageType())->orderBy('step')->get()
             : collect();
 
         return view('auth.admin.applicant.show', compact('applicant', 'interestNames', 'latestApplication', 'stages'));

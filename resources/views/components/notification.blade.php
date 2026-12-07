@@ -1,6 +1,7 @@
 @props([
     'requiredWarningTitle' => 'Lengkapi Biodata',
     'requiredWarningMessage' => 'Silakan lengkapi biodata Anda terlebih dahulu sebelum melamar pekerjaan.',
+    'showScamAlert' => false,
 ])
 
 @php
@@ -77,6 +78,42 @@
         ],
     ];
 @endphp
+
+@if ($showScamAlert)
+    <div x-data="{ open: true }" x-show="open" x-cloak @click.self="open = false"
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-[60] px-3"
+        style="background-color: rgba(0, 0, 0, 0.4); z-index: 60;">
+        <div class="bg-white max-w-lg mx-auto max-md:p-3 md:p-6 rounded-xl shadow-xl border-l-8 border-red-700 relative"
+            style="border-left: 8px solid #b91c1c;">
+
+            <button type="button" @click="open = false"
+                class="absolute right-3 top-3 text-gray-500 hover:text-gray-700 text-xl font-bold cursor-pointer">
+                &times;
+            </button>
+
+            <h2 class="text-2xl font-bold text-red-700 mb-3">⚠ Waspada Penipuan!</h2>
+
+            <p class="text-gray-700 leading-relaxed">
+                <strong>HATI-HATI TERHADAP PENIPUAN LOWONGAN PEKERJAAN!</strong>
+                <br><br>
+            <p class="text-justify">Waspadalah terhadap pihak yang mengatasnamakan
+                <strong>PT Sinar Sosro Gunung Slamat</strong>.
+                Kami <strong>tidak pernah</strong> meminta pelamar membayar biaya apapun selama proses rekrutmen.
+            </p>
+            <br><br>
+            Pastikan hanya mengikuti prosedur resmi melalui:
+            <br>
+            • LinkedIn: <strong>PT Sinar Sosro Gunung Slamat</strong>
+            <br>
+            • Instagram: <strong>@sosrocareer</strong>
+            <br>
+            • Tiktok: <strong>@lifeatsosro</strong>
+            <br><br>
+            Jika Anda menerima tawaran mencurigakan, segera laporkan!
+            </p>
+        </div>
+    </div>
+@endif
 
 <div id="global-toast-container" aria-live="polite"
     class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none font-sans">

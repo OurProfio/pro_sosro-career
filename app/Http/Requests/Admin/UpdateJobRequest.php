@@ -46,7 +46,7 @@ class UpdateJobRequest extends FormRequest
         return [
             'office_id' => ['required', 'exists:offices,id'],
             'title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'string', 'max:255'],
+            'category' => ['required', 'string', Rule::in(array_keys(Job::CATEGORIES))],
             'occupation' => ['required', 'string', 'max:255'],
             'type' => ['required', 'string', 'max:255'],
             'location' => $isSuperAdmin

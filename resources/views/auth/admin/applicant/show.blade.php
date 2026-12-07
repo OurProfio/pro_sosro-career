@@ -774,7 +774,9 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                         <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
                             <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Bank Payroll</span>
-                            <span class="text-xs font-bold text-slate-900">{{ $applicant->bank_code ?: 'BCA' }}</span>
+                            <span class="text-xs font-bold {{ filled($applicant->bank_code) ? 'text-slate-900' : 'text-slate-400' }}">
+                                {{ $applicant->bank_code ?: 'Belum diisi' }}
+                            </span>
                         </div>
                         <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100">
                             <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Nomor Rekening BCA</span>

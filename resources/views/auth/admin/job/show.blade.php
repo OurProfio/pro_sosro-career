@@ -987,6 +987,9 @@
                                                 <option value="profesional"
                                                     {{ old('category', $job->category) == 'profesional' ? 'selected' : '' }}>
                                                     Profesional</option>
+                                                <option value="fresh_graduate"
+                                                    {{ old('category', $job->category) == 'fresh_graduate' ? 'selected' : '' }}>
+                                                    Fresh Graduate</option>
                                                 <option value="management_trainee"
                                                     {{ old('category', $job->category) == 'management_trainee' ? 'selected' : '' }}>
                                                     Management Trainee</option>

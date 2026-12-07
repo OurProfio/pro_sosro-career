@@ -137,10 +137,18 @@
                                     Terkunci
                                 </span>
                             </div>
-                            <input id="email" name="email" type="email" required readonly
-                                value="{{ old('email', $applicant->email) }}"
-                                placeholder="nama@email.com"
-                                class="w-full px-4 py-2.5 bg-gray-100 rounded-xl border @error('email') border-red-500 ring-2 ring-red-100 @else border-gray-300 @enderror text-gray-600 text-sm transition-all outline-none shadow-sm cursor-not-allowed">
+                            <div class="relative">
+                                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </span>
+                                <input id="email" name="email" type="email" required readonly
+                                    value="{{ old('email', $applicant->email) }}"
+                                    placeholder="nama@email.com"
+                                    class="w-full pl-10 pr-4 py-2.5 bg-gray-100 rounded-xl border @error('email') border-red-500 ring-2 ring-red-100 @else border-gray-300 @enderror text-gray-600 text-sm transition-all outline-none shadow-sm cursor-not-allowed">
+                            </div>
                             @error('email')
                                 <x-input-error id="msg_email" :message="$message" />
                             @else
@@ -470,10 +478,17 @@
                             <label for="linkedin" class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                 Nama di LinkedIn
                             </label>
-                            <input id="linkedin" name="linkedin" type="text" maxlength="100"
-                                value="{{ old('linkedin', $applicant->linkedin) }}"
-                                placeholder="Contoh: Budi Santoso"
-                                class="w-full px-4 py-2.5 bg-white rounded-xl border @error('linkedin') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            <div class="relative">
+                                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#0A66C2]">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                    </svg>
+                                </span>
+                                <input id="linkedin" name="linkedin" type="text" maxlength="100"
+                                    value="{{ old('linkedin', $applicant->linkedin) }}"
+                                    placeholder="Contoh: Budi Santoso"
+                                    class="w-full pl-10 pr-4 py-2.5 bg-white rounded-xl border @error('linkedin') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                            </div>
                             <span class="text-xs text-slate-500 block">Tulis nama akun Anda di LinkedIn (jangan gunakan link/URL).</span>
                             @error('linkedin')
                                 <x-input-error :message="$message" />
@@ -564,10 +579,27 @@
                                     <label for="emergency_contact_state" class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                         Provinsi Kontak Darurat <span class="text-[#B11116]">*</span>
                                     </label>
-                                    <input id="emergency_contact_state" name="emergency_contact_state" type="text" required
-                                        value="{{ old('emergency_contact_state', $applicant->emergency_contact_state ?? '') }}"
-                                        placeholder="Contoh: DKI Jakarta, Jawa Barat"
-                                        class="uppercase placeholder:normal-case w-full px-4 py-2.5 bg-white rounded-xl border @error('emergency_contact_state') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                    @php
+                                        $emergencyProvinces = array_values(array_filter(
+                                            config('indonesia_provinces', []),
+                                            fn (string $province): bool => $province !== 'Luar Negeri'
+                                        ));
+                                        $emergencyProvinces[] = 'Lainnya / Luar Negeri';
+                                        $selectedEmergencyState = strtoupper(trim((string) old('emergency_contact_state', $applicant->emergency_contact_state ?? '')));
+                                        $emergencyProvinceValuesUpper = array_map('strtoupper', $emergencyProvinces);
+                                    @endphp
+                                    <select id="emergency_contact_state" name="emergency_contact_state" required
+                                        class="w-full px-4 py-2.5 bg-white rounded-xl border @error('emergency_contact_state') border-red-500 ring-1 ring-red-500 @else border-gray-300 @enderror text-gray-900 text-sm transition-all focus:border-[#B11116] focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+                                        <option value="" disabled {{ $selectedEmergencyState === '' ? 'selected' : '' }}>Pilih Provinsi</option>
+                                        @if ($selectedEmergencyState !== '' && ! in_array($selectedEmergencyState, $emergencyProvinceValuesUpper, true))
+                                            <option value="{{ $selectedEmergencyState }}" selected>{{ $selectedEmergencyState }}</option>
+                                        @endif
+                                        @foreach ($emergencyProvinces as $province)
+                                            <option value="{{ strtoupper($province) }}" {{ $selectedEmergencyState === strtoupper($province) ? 'selected' : '' }}>
+                                                {{ $province }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                     @error('emergency_contact_state')
                                         <x-input-error :message="$message" />
                                     @enderror
