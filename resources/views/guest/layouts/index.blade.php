@@ -21,7 +21,7 @@
         @include('guest.layouts.footer')
     </div>
 
-    <x-notification :show-scam-alert="true" required-warning-title="Perlu Masuk Akun"
+    <x-notification :show-scam-alert="request()->routeIs('guest.lowongan')" required-warning-title="Perlu Masuk Akun"
         required-warning-message="Silakan masuk (login) terlebih dahulu untuk dapat melamar lowongan pekerjaan." />
 </body>
 

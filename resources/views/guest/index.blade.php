@@ -1117,7 +1117,7 @@
                             <img src="{{ asset('assets/images/nilai-niat-baik.png') }}" alt="Niat Baik Hasil Baik"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 style="font-weight: 800;"
+                        <h3 data-no-translate="1" style="font-weight: 800;"
                             class="font-display-title text-[2.4rem] sm:text-[2.75rem] font-extrabold text-[#9e1b24] leading-[1.03] mt-3 mb-4 uppercase tracking-[-0.03em]">
                             NIAT BAIK<br>HASIL BAIK
                         </h3>
@@ -1134,7 +1134,7 @@
                             <img src="{{ asset('assets/images/nilai-acc.png') }}" alt="Accountability Care Credibility"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 style="font-weight: 800;"
+                        <h3 data-no-translate="1" style="font-weight: 800;"
                             class="font-display-title text-[#9e1b24] uppercase tracking-[-0.03em] flex flex-col items-center gap-0.5 mt-3 mb-4">
                             <span
                                 class="text-[1.55rem] sm:text-[1.7rem] font-extrabold leading-[1.06]">ACCOUNTABILITY</span>
@@ -1156,7 +1156,7 @@
                             <img src="{{ asset('assets/images/nilai-teruji-baru.png') }}" alt="Tekad Rencana Ulet Jeli Iman"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 style="font-weight: 800;"
+                        <h3 data-no-translate="1" style="font-weight: 800;"
                             class="font-display-title text-[2.05rem] sm:text-[2.3rem] font-extrabold text-[#9e1b24] leading-[1.03] mt-2 mb-4 uppercase tracking-[-0.03em]">
                             TEKAD<br>RENCANA<br>ULET JELI<br>IMAN
                         </h3>
@@ -1173,7 +1173,7 @@
                             <img src="{{ asset('assets/images/nilai-3h-baru.png') }}" alt="Humble Humility Humanity"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 style="font-weight: 800;"
+                        <h3 data-no-translate="1" style="font-weight: 800;"
                             class="font-display-title text-[2.2rem] sm:text-[2.55rem] font-extrabold text-[#9e1b24] leading-[1.03] mt-2 mb-4 uppercase tracking-[-0.03em]">
                             HUMBLE<br>HUMILITY<br>HUMANITY
                         </h3>
@@ -2813,14 +2813,17 @@
 
                 const current = cards[activeIdx];
                 if (current) {
+                    const tr = (txt) => (typeof window.translateSosroPhrase === 'function' ? window.translateSosroPhrase(txt) : txt);
                     if (titleEl) titleEl.textContent = current.dataset.title || '';
-                    if (summaryEl) summaryEl.textContent = current.dataset.summary || '';
+                    if (summaryEl) summaryEl.textContent = tr(current.dataset.summary || '');
                     if (linkEl) {
-                        linkEl.textContent = current.dataset.cta || 'Kunjungi';
+                        linkEl.textContent = tr(current.dataset.cta || 'Kunjungi');
                         linkEl.href = current.dataset.url || '#';
                     }
                 }
             };
+
+            window.addEventListener('sosro:language-changed', render);
 
             cards.forEach((card, idx) => {
                 card.addEventListener('click', () => {

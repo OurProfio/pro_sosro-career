@@ -384,7 +384,7 @@
             act_6: 'Proud Products of Sinar Sosro Gunung Slamat',
             program_hero_title: 'OPPORTUNITIES AWAIT, LET\'S GROW TOGETHER',
             program_hero_desc: 'Join our activities and programs at PT Sinar Sosro Gunung Slamat to grow, expand your network, and achieve success together.',
-            niat_baik_title: 'GOOD<br>INTENT<br>GOOD<br>RESULTS.',
+            niat_baik_title: 'NIAT<br>BAIK<br>HASIL<br>BAIK.',
             prog_mt_title: 'MANAGEMENT TRAINEE',
             prog_gm_title: 'TEACHER APPRENTICESHIP',
             prog_ps_title: 'SALES APPRENTICESHIP',
@@ -420,13 +420,12 @@
 
     const dropdownDefaultMapEn = {
         'Semua Lokasi': 'All Locations',
+        'Semua Wilayah': 'All Regions',
         'Semua Kategori': 'All Categories',
         'Semua Bidang': 'All Fields'
     };
 
     const htmlBlockMapEn = {
-        'NIAT BAIK HASIL BAIK': 'GOOD INTENT<br>GOOD RESULTS',
-        'TEKAD RENCANA ULET JELI IMAN': 'RESOLVE<br>PLAN<br>DILIGENCE<br>FAITH',
         'IKUTI PERJALANAN KARIER KAMI': 'FOLLOW<br>OUR CAREER<br>JOURNEY',
         'Program Management Trainee PT Sinar Sosro Gunung Slamat merupakan jalur percepatan karier bagi fresh graduate dari berbagai jurusan melalui pelatihan terstruktur dan penugasan lintas unit kerja, guna menyiapkan talenta muda menjadi pemimpin masa depan perusahaan.': 'The <strong class="font-semibold text-slate-900">PT Sinar Sosro Gunung Slamat Management Trainee Program</strong> is a career acceleration track for fresh graduates from diverse majors through structured training and cross-unit assignments, preparing young talent to become future company leaders.',
         'Program Guru Magang PT Sinar Sosro Gunung Slamat mendukung peningkatan kompetensi guru produktif SMK melalui pengalaman industri dan praktik kerja langsung, sekaligus membuka peluang PKL bagi siswa SMK yang selaras dengan kebutuhan dunia kerja.': 'The <strong class="font-semibold text-slate-900">PT Sinar Sosro Gunung Slamat Teacher Apprenticeship Program</strong> supports vocational school teachers\' competency through direct industry experience and hands-on practice, while creating internship opportunities for vocational students aligned with industry needs.',
@@ -434,7 +433,11 @@
         'Program Internship PT Sinar Sosro Gunung Slamat memberikan kesempatan bagi mahasiswa aktif dan lulusan baru untuk terlibat langsung dalam proyek nyata lintas departemen bersama para mentor profesional.': 'The <strong class="font-semibold text-slate-900">PT Sinar Sosro Gunung Slamat Internship Program</strong> gives active university students and fresh graduates the opportunity to engage directly in real cross-department projects alongside professional mentors.',
         'Masuk ke Akun Anda': 'Sign In to <span class="text-red-600">Your Account</span>',
         'Masuk sebagai Admin': 'Sign In as <span class="text-[#d97706]">Admin</span>',
-        'Buat Akun Baru': 'Create a <span class="text-red-600">New Account</span>'
+        'Buat Akun Baru': 'Create a <span class="text-red-600">New Account</span>',
+        'Verifikasi Email Anda': 'Verify <span class="text-red-600">Your Email</span>',
+        'Link Verifikasi Kedaluwarsa': 'Verification Link <span class="text-red-600">Expired</span>',
+        'Link Verifikasi Tidak Valid': 'Verification Link <span class="text-red-600">Invalid</span>',
+        'Waspadalah terhadap pihak yang mengatasnamakan PT Sinar Sosro Gunung Slamat. Kami tidak pernah meminta pelamar membayar biaya apapun selama proses rekrutmen.': 'Be cautious of parties claiming to represent <strong>PT Sinar Sosro Gunung Slamat</strong>. We <strong>never</strong> ask applicants to pay any fee during the recruitment process.'
     };
 
     const phraseMapEn = {
@@ -454,6 +457,7 @@
         // Beranda & Lowongan search / filter / listing
         'Cari lowongan': 'Search vacancies',
         'Semua Lokasi': 'All Locations',
+        'Semua Wilayah': 'All Regions',
         'Semua Kategori': 'All Categories',
         'Semua Bidang': 'All Fields',
         'Cari': 'Search',
@@ -504,14 +508,31 @@
         'Pusat Pelatihan & Pengembangan': 'Training & Development Center',
 
         // Beranda Nilai Perusahaan
+        'FILOSOFI DAN NILAI PERUSAHAAN': 'COMPANY PHILOSOPHY AND VALUES',
         'Nilai Perusahaan': 'Company Values',
         'Menjunjung ketulusan niat dan integritas moral dalam setiap keputusan bisnis dan interaksi profesional': 'Upholding sincere intent and moral integrity in every business decision and professional interaction.',
         'Kepedulian terhadap mutu produk, akuntabilitas tugas, serta kredibilitas tinggi di mata konsumen.': 'Caring for product quality, task accountability, and high credibility in the eyes of consumers.',
         'Kesiapan menghadapi tantangan industri lewat perencanaan matang, kejelian, dan standar keselamatan ketat': 'Readiness to face industry challenges through thorough planning, sharp focus, and strict safety standards.',
 
+        // Beranda Kanal Lowongan Resmi
+        'KANAL LOWONGAN RESMI KAMI': 'OUR OFFICIAL VACANCY CHANNELS',
+        'Selain melalui situs ini, lowongan resmi PT Sinar Sosro Gunung Slamat juga dipublikasikan di JobStreet, LinkedIn, KitaLulus, dan Instagram @sosrocareer.': 'In addition to this website, official vacancies at PT Sinar Sosro Gunung Slamat are also published on JobStreet, LinkedIn, KitaLulus, and Instagram @sosrocareer.',
+        'Lowongan posisi staf profesional, teknik pabrik, hingga Management Trainee.': 'Openings for professional staff, plant engineering, up to Management Trainee.',
+        'Buka profil JobStreet': 'Open JobStreet profile',
+        'Informasi karier korporat, aktivitas tim, dan pembaruan rekrutmen resmi.': 'Corporate career insights, team activities, and official recruitment updates.',
+        'Buka halaman LinkedIn': 'Open LinkedIn page',
+        'Lowongan operasional pabrik, distribusi, dan penempatan cabang wilayah.': 'Vacancies in factory operations, distribution, and regional branch placements.',
+        'Buka profil KitaLulus': 'Open KitaLulus profile',
+        'Update lowongan terbaru, info job fair, magang, dan budaya kerja PT Sinar Sosro Gunung Slamat.': 'Latest vacancy updates, job fair info, internships, and work culture at PT Sinar Sosro Gunung Slamat.',
+        'Buka Instagram @sosrocareer': 'Open Instagram @sosrocareer',
+
         // Beranda Program Kami Flip Cards
         'PROGRAM KAMI': 'OUR PROGRAMS',
+        'Pilih jalur pengembangan karier terbaik sesuai tahap perjalanan profesional Anda.': 'Choose the best career development track tailored to your professional journey.',
         'Jalur percepatan kepemimpinan intensif untuk fresh graduate terbaik.': 'Intensive leadership acceleration track for top fresh graduates.',
+        'Pelatihan terstruktur & penugasan lintas unit pabrik maupun cabang': 'Structured training & cross-unit assignments across factories and branches',
+        'Mentoring langsung dari pemimpin berpengalaman di industri FMCG': 'Direct mentoring from experienced leaders in the FMCG industry',
+        'Jalur percepatan karier menuju posisi kepemimpinan masa depan': 'Accelerated career track toward future leadership roles',
         'Lihat Manfaat & Rotasi': 'View Benefits & Rotation',
         'Lihat Benefit & Rotasi': 'View Benefits & Rotation',
         'Balik Kartu': 'Flip Card',
@@ -521,12 +542,23 @@
         'Jalur promosi kepemimpinan dipercepat': 'Accelerated leadership promotion track',
         'MAGANG': 'INTERNSHIP',
         'Pengalaman kerja nyata dan pembimbingan langsung bagi mahasiswa & SMK.': 'Real work experience and direct mentoring for university & vocational students.',
+        'Pengalaman kerja nyata bagi mahasiswa, Guru Magang & SMK, hingga Pemagangan Sales.': 'Real work experience for university students, Teacher & Vocational Apprenticeships, and Sales Apprenticeships.',
+        'Mencakup Internship mahasiswa, Guru Magang & PKL SMK, hingga Pemagangan Sales': 'Covers university internships, Teacher & Vocational Apprenticeships, and Sales Apprenticeships',
+        'Terlibat langsung pada proyek nyata lintas departemen & operasional lapangan': 'Direct involvement in real cross-department projects & field operations',
+        'Pendampingan mentor profesional & evaluasi berkala untuk kesiapan kerja': 'Professional mentor guidance & regular evaluations for work readiness',
         'Lihat Manfaat & Pembimbingan': 'View Benefits & Mentoring',
         'Lihat Benefit & Pembimbingan': 'View Benefits & Mentoring',
         'PROFESIONAL': 'PROFESSIONAL',
         'Kembangkan keahlian strategis bersama brand minuman kebanggaan Indonesia.': 'Develop strategic expertise with Indonesia\'s proud beverage brand.',
+        'Jalur Pro-Hire lintas fungsi: Manufaktur, Supply Chain, Sales, IT & Korporat': 'Cross-functional Pro-Hire track: Manufacturing, Supply Chain, Sales, IT & Corporate',
+        'Jenjang karier terstruktur Entry, Mid, hingga Senior Level dengan pelatihan internal': 'Structured Entry, Mid, to Senior Level career path with internal training',
+        'Lingkungan kerja kolaboratif berlandaskan filosofi Niat Baik Hasil Baik': 'Collaborative work environment grounded in the Niat Baik Hasil Baik philosophy',
         'Lihat Manfaat & Kolaborasi': 'View Benefits & Collaboration',
         'Lihat Benefit & Kolaborasi': 'View Benefits & Collaboration',
+
+        // Tentang Career Path
+        '3 tingkat pengembangan': '3 development levels',
+        '3 tingkat kepemimpinan': '3 leadership levels',
 
         // Beranda Budaya Kekeluargaan
         'Bekerja dengan hati,': 'Working with heart,',
@@ -539,20 +571,41 @@
         '“Bangga menjadi bagian dari PT Sinar Sosro Gunung Slamat (SGS) dimana PT Sinar Sosro Gunung Slamat salah satu perusahaan pelopor teh nomor satu di Indonesia.”': '“Proud to be part of PT Sinar Sosro Gunung Slamat (SGS), Indonesia\'s number one pioneering tea company.”',
         '“Budaya kerja kekeluargaan yang hangat serta kesempatan kolaborasi lintas divisi membuat saya terus bertumbuh dan bangga berkarya bersama PT Sinar Sosro Gunung Slamat.”': '“A warm family-like work culture and cross-division collaboration opportunities keep me growing and proud to work at PT Sinar Sosro Gunung Slamat.”',
 
-        // Program Page Accordion & Testimoni
+        // Program Page Banner, Map, Accordion & Testimoni
+        'Mencetak Pemimpin Masa Depan Sosro': 'Shaping Sosro\'s Future Leaders',
+        'Program akselerasi kepemimpinan lintas fungsi PT Sinar Sosro Gunung Slamat.': 'Cross-functional leadership acceleration program at PT Sinar Sosro Gunung Slamat.',
+        'Total Lulusan MT': 'Total MT Graduates',
+        'Total Batch MT': 'Total MT Batches',
+        'Pabrik': 'Factory',
+        'Wilayah': 'Region',
+        'Head Office (Kantor Pusat)': 'Head Office',
+        'Pabrik Ready to Drink': 'Ready to Drink Factory',
+        'Pabrik Ready to Serve': 'Ready to Serve Factory',
+        'Kantor Penjualan Wilayah': 'Regional Sales Office',
         'Guru Magang': 'Teacher\nApprentice',
         'Pemagangan Sales': 'Sales\nApprentice',
         'SMK MITRA INDUSTRI': 'PARTNER VOCATIONAL SCHOOL',
         'TEKNIK OTOMASI': 'AUTOMATION ENGINEERING',
         'TEKNIK PEMESINAN': 'MACHINING ENGINEERING',
-        '"Bergabung di SGS dengan filosofi \\"Niat Baik Hasil Baik\\" membantu saya menerapkan prinsip ini di dunia FMCG. Budaya kekeluargaan di SGS membuat proses belajar sangat bermakna."': '"Joining SGS with the \\"Good Intent Good Results\\" philosophy helps me apply this principle in the FMCG world. The family culture at SGS makes the learning process truly meaningful."',
+        'Program MT di PT Sinar Sosro Gunung Slamat itu paket lengkap! Mulai dari training intensif, sampai diberi kepercayaan langsung untuk bertanggung jawab terhadap aksi nyata di lapangan. Tantangannya seru, ilmunya bermanfaat, dan support system-nya luar biasa! MT Sinar Sosro Gunung Slamat worth it banget!': 'The MT Program at PT Sinar Sosro Gunung Slamat is the complete package! From intensive training to being directly trusted with real responsibilities in the field. The challenges are exciting, the knowledge is valuable, and the support system is amazing! MT Sinar Sosro Gunung Slamat is truly worth it!',
+        'Selama mengikuti program MT di PT Sinar Sosro Gunung Slamat, kita memperoleh kesempatan diberikan insight langsung dari seluruh Direksi dari setiap divisi. Pengalaman ini juga memberikan banyak ilmu serta perspektif baru. Selain itu, program ini juga memberikan kita peluang yang besar untuk dapat ditempatkan di mana saja.': 'During the MT program at PT Sinar Sosro Gunung Slamat, we had the opportunity to gain direct insights from the Board of Directors across every division. This experience gave us tremendous knowledge and fresh perspectives, along with great opportunities to be placed anywhere nationwide.',
+        'Menjadi bagian dari PT Sinar Sosro Gunung Slamat sebagai Management Trainee Batch 10 merupakan sebuah kehormatan dan pengalaman yang sangat berarti. Setiap proses memberikan pembelajaran, wawasan, dan pengalaman berharga untuk terus berkembang, baik secara profesional maupun personal. Sebuah perjalanan berharga untuk terus belajar, bertumbuh, dan memberikan kontribusi terbaik.': 'Being part of PT Sinar Sosro Gunung Slamat as Management Trainee Batch 10 is an honor and a deeply meaningful experience. Every step brings valuable lessons, insights, and experiences to keep growing both professionally and personally—a rewarding journey to keep learning, growing, and giving our best contribution.',
+        'Program Management Trainee di PT Sinar Sosro Gunung Slamat menjadi pengalaman belajar yang sangat berharga bagi saya, karena saya berkesempatan mendapatkan insight langsung dari direksi yang memperluas wawasan dan memperdalam pemahaman saya. Serta didampingi oleh mentor yang selalu memberikan dukungan dan arahan. Selain itu, saya dipercaya untuk menjalankan project yang menantang untuk melatih kemampuan critical thinking saya.': 'The Management Trainee Program at PT Sinar Sosro Gunung Slamat has been a truly valuable learning experience for me, giving me direct insights from the Board of Directors that broadened my perspective and deepened my understanding, accompanied by supportive mentors. Beyond that, I was trusted to lead challenging projects that sharpened my critical thinking skills.',
+        '"Bergabung di SGS dengan filosofi \\"Niat Baik Hasil Baik\\" membantu saya menerapkan prinsip ini di dunia FMCG. Budaya kekeluargaan di SGS membuat proses belajar sangat bermakna."': '"Joining SGS with the \\"Niat Baik Hasil Baik\\" philosophy helps me apply this principle in the FMCG world. The family culture at SGS makes the learning process truly meaningful."',
         '"Rotasi lintas pabrik dan cabang membuka wawasan saya secara menyeluruh tentang operasional industri minuman berskala nasional."': '"Rotations across factories and branches gave me comprehensive insight into national-scale beverage industry operations."',
         '"Mentoring langsung dari para pemimpin berpengalaman memberi saya kepercayaan diri untuk mengambil tanggung jawab strategis sejak awal karier."': '"Direct mentoring from experienced leaders gave me the confidence to take on strategic responsibilities early in my career."',
         '"Program terstruktur ini menantang saya bertumbuh cepat sekaligus menanamkan nilai integritas dan kolaborasi tim."': '"This structured program challenged me to grow rapidly while instilling the values of integrity and teamwork."',
+        'Kesan': 'Impression',
+        'Saat mengikuti Guru Magang di Sosro sangat menyenangkan dan banyak ilmu yang saya dapat. Saya jadi lebih tahu jenis-jenis teh dan juga diajak berkeliling di Pabrik Sosro Cibitung dengan fasilitas dan teknologi yang sangat canggih.': 'Joining the Teacher Apprenticeship at Sosro was truly enjoyable and full of valuable insights. I learned more about tea varieties and got to tour the Sosro Cibitung Factory with its advanced facilities and technology.',
+        'Semoga program Guru Magang bisa diadakan lagi. Terima kasih.': 'Hopefully the Teacher Apprenticeship program will be held again. Thank you.',
+        'Selama kami magang di Sosro, banyak informasi yang saya dapat—mulai dari bagaimana awal mula Sosro berdiri, bahan-bahan yang digunakan, hingga proses produksi menjadi minuman kemasan botol maupun kotak.': 'During our apprenticeship at Sosro, I gained so much knowledge—from how Sosro was founded, the ingredients used, to the production process of bottled and carton beverages.',
+        'Jaga mutu dan bahan-bahan yang digunakan agar kesegaran dan kualitas tetap menjadi nomor 1 di Indonesia.': 'Keep maintaining the quality and ingredients so that freshness and excellence remain number 1 in Indonesia.',
         '"Pengalaman praktik langsung di fasilitas produksi Sosro memberi wawasan standar industri terkini untuk kami bawa kembali ke ruang kelas."': '"Hands-on practice at Sosro\'s production facilities provided up-to-date industry standard insights to bring back to our classrooms."',
         '"Tim mentor sangat terbuka membagikan standar keselamatan kerja dan teknologi otomasi yang dibutuhkan lulusan SMK saat ini."': '"The mentor team openly shared workplace safety standards and automation technologies needed by today\'s vocational graduates."',
         '"Sinergi antara PT Sinar Sosro Gunung Slamat dan sekolah vokasi sangat membantu menjembatani kurikulum dengan kebutuhan dunia kerja nyata."': '"The synergy between PT Sinar Sosro Gunung Slamat and vocational schools greatly helps bridge school curricula with real industry needs."',
         '"Program ini memperkuat kompetensi praktis guru sekaligus membuka jalur pemagangan berkualitas bagi siswa kami."': '"This program strengthens teachers\' practical competencies while opening quality apprenticeship pathways for our students."',
+        'Bekerja bukan hanya tentang mencapai target, tetapi tentang tumbuh bersama orang-orang hebat. Suasana yang positif, komunikasi yang terbuka, dan dukungan yang nyata menjadikan setiap tantangan sebagai peluang untuk berkembang.': 'Working here is not just about hitting targets, but about growing alongside great people. A positive atmosphere, open communication, and genuine support turn every challenge into an opportunity to grow.',
+        'Program Sales Magang mengasah kemampuan kinerja saya menjadi lebih baik dan efisien. Ditambah lingkungan dan rekan kerja yang mau saling membantu satu sama lain, serta atasan yang selalu membimbing dari yang tidak bisa menjadi bisa.': 'The Sales Apprenticeship program honed my performance to be better and more efficient—supported by colleagues who always help one another and supervisors who patiently guide us from not knowing to mastering the work.',
         '"Terjun langsung ke pasar membuat saya paham teknik negosiasi, pengelolaan outlet, dan ritme distribusi FMCG yang sesungguhnya."': '"Going directly into the market helped me understand negotiation techniques, outlet management, and real FMCG distribution rhythms."',
         '"Pendampingan supervisor lapangan sangat membantu saya berkembang dari nol hingga percaya diri mencapai target tim."': '"Guidance from field supervisors helped me grow from scratch into confidently achieving team targets."',
         '"Setiap hari selalu ada tantangan baru dan kesempatan belajar cara membangun relasi jangka panjang dengan mitra."': '"Every day brings new challenges and opportunities to learn how to build long-term relationships with partners."',
@@ -606,6 +659,18 @@
         'Media Sosial': 'Social Media',
         'Hak cipta dilindungi undang-undang.': 'All Rights Reserved.',
 
+        // Scam Alert Modal (Lowongan)
+        '⚠ Waspada Penipuan!': '⚠ Beware of Fraud!',
+        'HATI-HATI TERHADAP PENIPUAN LOWONGAN PEKERJAAN!': 'BEWARE OF JOB VACANCY SCAMS!',
+        'Pastikan hanya mengikuti prosedur resmi melalui:': 'Please make sure to follow only our official channels:',
+        'Jika Anda menerima tawaran mencurigakan, segera laporkan!': 'If you receive any suspicious offers, please report them immediately!',
+
+        // Verify Email Pages
+        'Kirim Ulang Link Verifikasi': 'Resend Verification Link',
+        'Masuk ke Dashboard': 'Go to Dashboard',
+        'Kembali ke Beranda': 'Back to Home',
+        'Masuk untuk Kirim Ulang Link': 'Sign In to Resend Link',
+
         // Login & Register
         'Selamat datang kembali! Silakan masuk untuk melanjutkan.': 'Welcome back! Please sign in to continue.',
         'Masuk': 'Sign In',
@@ -629,6 +694,13 @@
 
     const normalizeText = (str) => (str || '').replace(/\s+/g, ' ').trim();
 
+    window.translateSosroPhrase = (text) => {
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+        if (lang !== 'en') return text;
+        const key = normalizeText(text);
+        return phraseMapEn[key] !== undefined ? phraseMapEn[key] : text;
+    };
+
     function applyTextNodeTranslation(rootNode, lang) {
         if (!rootNode) return;
         const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT);
@@ -636,7 +708,7 @@
         while ((node = walker.nextNode())) {
             const parent = node.parentElement;
             if (!parent) continue;
-            if (parent.closest('script, style, [data-i18n-key], [data-i18n-html-locked="1"]')) continue;
+            if (parent.closest('script, style, [data-i18n-key], [data-i18n-html-locked="1"], [data-no-translate="1"]')) continue;
 
             if (node.__origText === undefined) {
                 node.__origText = node.nodeValue;
@@ -746,8 +818,8 @@
             }
         });
 
-        document.querySelectorAll('header h1, header h2, header h3, header p, main h1, main h2, main h3, main p, footer h1, footer h2, footer h3, footer h4, footer p').forEach((el) => {
-            if (el.hasAttribute('data-i18n-key') || el.querySelector('[data-i18n-key]')) return;
+        document.querySelectorAll('header h1, header h2, header h3, header p, main h1, main h2, main h3, main p, footer h1, footer h2, footer h3, footer h4, footer p, [data-scam-alert] h2, [data-scam-alert] p').forEach((el) => {
+            if (el.hasAttribute('data-i18n-key') || el.querySelector('[data-i18n-key]') || el.closest('[data-no-translate="1"]')) return;
 
             if (el.dataset.origHtml === undefined) {
                 const norm = normalizeText(el.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ''));
@@ -765,7 +837,7 @@
             }
         });
 
-        document.querySelectorAll('header, main, footer').forEach((sectionEl) => {
+        document.querySelectorAll('header, main, footer, [data-scam-alert]').forEach((sectionEl) => {
             applyTextNodeTranslation(sectionEl, normalizedLang);
         });
 

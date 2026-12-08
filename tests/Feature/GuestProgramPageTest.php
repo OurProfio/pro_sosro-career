@@ -14,7 +14,14 @@ it('renders the program page jumbotron and all 3 interactive program sections', 
         ->assertSee('APA KATA GURU MAGANG KAMI?')
         ->assertSee('APA KATA PEMAGANGAN SALES KAMI?')
         ->assertSee('APA KATA INTERNSHIP KAMI?')
-        ->assertSee('Ahmad Dhani')
+        ->assertSee('Hary Yantaro')
+        ->assertSee('Bagas Dwi Putera')
+        ->assertSee('Akbar Putra Andika')
+        ->assertSee('Apta Bagas')
+        ->assertSee('Risandy Arfisyaputra')
+        ->assertSee('Moh. Arif Rahmatulloh')
+        ->assertSee('Aji Tresna')
+        ->assertSee('Lalu Rusli')
         ->assertSee('const isTransparentNav = true', false)
         ->assertSee(route('guest.program'));
 });

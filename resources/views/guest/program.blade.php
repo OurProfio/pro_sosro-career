@@ -103,6 +103,24 @@
             background: #fde047;
             box-shadow: 0 0 8px rgba(253, 224, 71, 0.9);
         }
+
+        @keyframes mtTestiProgress {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .mt-testi-progress-bar {
+            transform-origin: left center;
+            transform: scaleX(0);
+        }
+
+        .mt-testi-progress-bar.is-running {
+            animation: mtTestiProgress 8000ms linear forwards;
+        }
     </style>
 
     <section id="beranda-program"
@@ -176,10 +194,39 @@
                 'testi_heading' => 'APA KATA MANAGEMENT TRAINEE KAMI?',
                 'testi_heading_i18n' => 'prog_mt_testi_title',
                 'testimonials' => [
-                    ['name' => 'Ahmad Dhani', 'role' => 'MARKETING', 'image' => 'karyawan-4.png', 'quote' => '"Bergabung di SGS dengan filosofi \"Niat Baik Hasil Baik\" membantu saya menerapkan prinsip ini di dunia FMCG. Budaya kekeluargaan di SGS membuat proses belajar sangat bermakna."'],
-                    ['name' => 'Rizky Pratama', 'role' => 'SUPPLY CHAIN', 'image' => 'karyawan-3.png', 'quote' => '"Rotasi lintas pabrik dan cabang membuka wawasan saya secara menyeluruh tentang operasional industri minuman berskala nasional."'],
-                    ['name' => 'April Riya E.', 'role' => 'PRODUCT PORTFOLIO', 'image' => 'karyawan-1.png', 'quote' => '"Mentoring langsung dari para pemimpin berpengalaman memberi saya kepercayaan diri untuk mengambil tanggung jawab strategis sejak awal karier."'],
-                    ['name' => 'Adeline C.', 'role' => 'FINANCE & ACCOUNTING', 'image' => 'karyawan-2.png', 'quote' => '"Program terstruktur ini menantang saya bertumbuh cepat sekaligus menanamkan nilai integritas dan kolaborasi tim."'],
+                    [
+                        'name' => 'Hary Yantaro',
+                        'role' => 'MT Batch 11',
+                        'image' => 'karyawan-4.webp',
+                        'paragraphs' => [
+                            'Program MT di PT Sinar Sosro Gunung Slamat itu paket lengkap! Mulai dari training intensif, sampai diberi kepercayaan langsung untuk bertanggung jawab terhadap aksi nyata di lapangan. Tantangannya seru, ilmunya bermanfaat, dan support system-nya luar biasa! MT Sinar Sosro Gunung Slamat worth it banget!',
+                        ],
+                    ],
+                    [
+                        'name' => 'Bagas Dwi Putera',
+                        'role' => 'MT Batch 9',
+                        'image' => 'testimoni-bagas.jpg',
+                        'paragraphs' => [
+                            'Selama mengikuti program MT di PT Sinar Sosro Gunung Slamat, kita memperoleh kesempatan diberikan insight langsung dari seluruh Direksi dari setiap divisi. Pengalaman ini juga memberikan banyak ilmu serta perspektif baru. Selain itu, program ini juga memberikan kita peluang yang besar untuk dapat ditempatkan di mana saja.',
+                        ],
+                    ],
+                    [
+                        'name' => 'Akbar Putra Andika',
+                        'role' => 'MT Batch 10',
+                        'image' => 'karyawan-1.webp',
+                        'paragraphs' => [
+                            'Menjadi bagian dari PT Sinar Sosro Gunung Slamat sebagai Management Trainee Batch 10 merupakan sebuah kehormatan dan pengalaman yang sangat berarti. Setiap proses memberikan pembelajaran, wawasan, dan pengalaman berharga untuk terus berkembang, baik secara profesional maupun personal. Sebuah perjalanan berharga untuk terus belajar, bertumbuh, dan memberikan kontribusi terbaik.',
+                            'This is more than just a career journey, this is a journey of growth, learning, and becoming better. #SosroAhlinyaTeh',
+                        ],
+                    ],
+                    [
+                        'name' => 'Apta Bagas',
+                        'role' => 'MT Batch 8',
+                        'image' => 'karyawan-2.webp',
+                        'paragraphs' => [
+                            'Program Management Trainee di PT Sinar Sosro Gunung Slamat menjadi pengalaman belajar yang sangat berharga bagi saya, karena saya berkesempatan mendapatkan insight langsung dari direksi yang memperluas wawasan dan memperdalam pemahaman saya. Serta didampingi oleh mentor yang selalu memberikan dukungan dan arahan. Selain itu, saya dipercaya untuk menjalankan project yang menantang untuk melatih kemampuan critical thinking saya.',
+                        ],
+                    ],
                 ],
             ],
             [
@@ -201,10 +248,26 @@
                 'testi_heading' => 'APA KATA GURU MAGANG KAMI?',
                 'testi_heading_i18n' => 'prog_gm_testi_title',
                 'testimonials' => [
-                    ['name' => 'Suko Drajat', 'role' => 'SMK MITRA INDUSTRI', 'image' => 'karyawan-3.png', 'quote' => '"Pengalaman praktik langsung di fasilitas produksi Sosro memberi wawasan standar industri terkini untuk kami bawa kembali ke ruang kelas."'],
-                    ['name' => 'Nadia Putri', 'role' => 'TEKNIK OTOMASI', 'image' => 'karyawan-1.png', 'quote' => '"Tim mentor sangat terbuka membagikan standar keselamatan kerja dan teknologi otomasi yang dibutuhkan lulusan SMK saat ini."'],
-                    ['name' => 'Bagas Prakoso', 'role' => 'TEKNIK PEMESINAN', 'image' => 'karyawan-4.png', 'quote' => '"Sinergi antara PT Sinar Sosro Gunung Slamat dan sekolah vokasi sangat membantu menjembatani kurikulum dengan kebutuhan dunia kerja nyata."'],
-                    ['name' => 'Rina Kartika', 'role' => 'QUALITY ASSURANCE', 'image' => 'karyawan-2.png', 'quote' => '"Program ini memperkuat kompetensi praktis guru sekaligus membuka jalur pemagangan berkualitas bagi siswa kami."'],
+                    [
+                        'name' => 'Risandy Arfisyaputra',
+                        'role' => 'Guru / Staff Sarana Prasarana',
+                        'school' => 'SMK Islam AA Jakarta Barat',
+                        'initials' => 'RA',
+                        'school_photo' => 'cukul/cukul-briefing-pabrik.jpg',
+                        'school_photo_alt' => 'Kunjungan Guru Magang SMK Islam AA Jakarta Barat di Pabrik Sosro',
+                        'kesan' => 'Saat mengikuti Guru Magang di Sosro sangat menyenangkan dan banyak ilmu yang saya dapat. Saya jadi lebih tahu jenis-jenis teh dan juga diajak berkeliling di Pabrik Sosro Cibitung dengan fasilitas dan teknologi yang sangat canggih.',
+                        'pesan' => 'Semoga program Guru Magang bisa diadakan lagi. Terima kasih.',
+                    ],
+                    [
+                        'name' => 'Moh. Arif Rahmatulloh',
+                        'role' => 'Guru DKV',
+                        'school' => 'SMK Tanjung Priok 1',
+                        'initials' => 'MA',
+                        'school_photo' => 'cukul/cukul-tim-jas-lab.jpg',
+                        'school_photo_alt' => 'Kegiatan Guru Magang SMK Tanjung Priok 1 di PT Sinar Sosro Gunung Slamat',
+                        'kesan' => 'Selama kami magang di Sosro, banyak informasi yang saya dapat—mulai dari bagaimana awal mula Sosro berdiri, bahan-bahan yang digunakan, hingga proses produksi menjadi minuman kemasan botol maupun kotak.',
+                        'pesan' => 'Jaga mutu dan bahan-bahan yang digunakan agar kesegaran dan kualitas tetap menjadi nomor 1 di Indonesia.',
+                    ],
                 ],
             ],
             [
@@ -226,10 +289,22 @@
                 'testi_heading' => 'APA KATA PEMAGANGAN SALES KAMI?',
                 'testi_heading_i18n' => 'prog_ps_testi_title',
                 'testimonials' => [
-                    ['name' => 'Dimas Saputra', 'role' => 'SALES & DISTRIBUTION', 'image' => 'karyawan-4.png', 'quote' => '"Terjun langsung ke pasar membuat saya paham teknik negosiasi, pengelolaan outlet, dan ritme distribusi FMCG yang sesungguhnya."'],
-                    ['name' => 'Fajar Nugroho', 'role' => 'GENERAL TRADE', 'image' => 'karyawan-3.png', 'quote' => '"Pendampingan supervisor lapangan sangat membantu saya berkembang dari nol hingga percaya diri mencapai target tim."'],
-                    ['name' => 'Clara Wijaya', 'role' => 'MODERN TRADE', 'image' => 'karyawan-1.png', 'quote' => '"Setiap hari selalu ada tantangan baru dan kesempatan belajar cara membangun relasi jangka panjang dengan mitra."'],
-                    ['name' => 'Melati Kusuma', 'role' => 'AREA PROMOTION', 'image' => 'karyawan-2.png', 'quote' => '"Budaya kerja yang suportif membuat saya menikmati proses belajar strategi pemasaran langsung di lapangan."'],
+                    [
+                        'name' => 'Aji Tresna',
+                        'role' => 'Sales Jakarta & Banten',
+                        'image' => 'karyawan-4.webp',
+                        'paragraphs' => [
+                            'Bekerja bukan hanya tentang mencapai target, tetapi tentang tumbuh bersama orang-orang hebat. Suasana yang positif, komunikasi yang terbuka, dan dukungan yang nyata menjadikan setiap tantangan sebagai peluang untuk berkembang.',
+                        ],
+                    ],
+                    [
+                        'name' => 'Lalu Rusli',
+                        'role' => 'Motoris',
+                        'image' => 'testimoni-rusli.jpg',
+                        'paragraphs' => [
+                            'Program Sales Magang mengasah kemampuan kinerja saya menjadi lebih baik dan efisien. Ditambah lingkungan dan rekan kerja yang mau saling membantu satu sama lain, serta atasan yang selalu membimbing dari yang tidak bisa menjadi bisa.',
+                        ],
+                    ],
                 ],
             ],
             [
@@ -329,69 +404,61 @@
                     </div>
 
                     @if ($idx === 0)
-                        {{-- Pencapaian Management Trainee (Gaya 2 — Banner Merah Sosro + Ornamen & Daun Teh) --}}
+                        {{-- Pencapaian Management Trainee (Banner Merah Sosro + Ornamen & Daun Teh) --}}
                         <div id="mtCounterBanner"
-                            class="max-w-5xl mx-auto mt-9 sm:mt-11 relative rounded-3xl bg-gradient-to-r from-[#8f0c11] via-[#B11116] to-[#cf1b22] text-white p-7 sm:p-10 shadow-[0_20px_50px_rgba(177,17,22,0.28)] overflow-hidden">
-                            <div class="pointer-events-none absolute inset-0 opacity-15"
-                                style="background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px); background-size: 22px 22px;">
+                            class="max-w-5xl mx-auto mt-9 sm:mt-11 relative rounded-3xl bg-gradient-to-r from-[#8f0c11] via-[#B11116] to-[#cf1b22] text-white px-7 py-8 sm:px-10 sm:py-10 shadow-[0_20px_50px_rgba(177,17,22,0.28)] overflow-hidden">
+                            {{-- Subtle dot texture --}}
+                            <div class="pointer-events-none absolute inset-0 opacity-[0.12]"
+                                style="background-image: radial-gradient(#ffffff 1.1px, transparent 1.1px); background-size: 22px 22px;">
                             </div>
-                            <div class="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
-                            <div class="pointer-events-none absolute -bottom-20 -right-12 w-64 h-64 rounded-full bg-black/15 blur-2xl"></div>
+                            {{-- Soft ambient glows --}}
+                            <div class="pointer-events-none absolute -top-20 -left-16 w-60 h-60 rounded-full bg-white/10 blur-3xl"></div>
+                            <div class="pointer-events-none absolute -bottom-24 -right-14 w-64 h-64 rounded-full bg-black/20 blur-3xl"></div>
 
+                            {{-- Ornamen Sosro di sudut kiri bawah & kanan atas --}}
                             <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                class="pointer-events-none select-none absolute -bottom-8 -left-6 w-40 sm:w-48 object-contain opacity-[0.14] -rotate-12 brightness-200">
+                                class="pointer-events-none select-none absolute -bottom-10 -left-8 w-40 sm:w-48 object-contain opacity-[0.13] -rotate-12 brightness-200">
                             <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                class="pointer-events-none select-none absolute -top-8 -right-6 w-36 sm:w-44 object-contain opacity-[0.12] rotate-12 brightness-200">
+                                class="pointer-events-none select-none absolute -top-10 -right-8 w-36 sm:w-44 object-contain opacity-[0.11] rotate-12 brightness-200">
 
-                            <svg class="pointer-events-none select-none absolute top-3 left-1/3 w-20 h-20 text-white/[0.10] -rotate-12"
+                            {{-- Aksen daun teh halus (tidak menabrak teks/angka) --}}
+                            <svg class="pointer-events-none select-none absolute top-2 left-[40%] w-16 h-16 text-white/[0.08] -rotate-12"
                                 viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                                 <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40zM16 48c6-10 16-20 28-28-10 10-20 20-26 30l-2-2z" />
                             </svg>
-                            <svg class="pointer-events-none select-none absolute -bottom-3 right-1/3 w-24 h-24 text-white/[0.09] rotate-45"
+                            <svg class="pointer-events-none select-none absolute -bottom-4 right-[22%] w-20 h-20 text-white/[0.08] rotate-45"
                                 viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
                                 <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40zM16 48c6-10 16-20 28-28-10 10-20 20-26 30l-2-2z" />
                             </svg>
 
-                            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 items-center">
                                 <div class="md:col-span-5 text-center md:text-left">
-                                    <h3 class="mt-3 text-2xl sm:text-3xl font-extrabold leading-tight drop-shadow-xs">
+                                    <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight drop-shadow-xs">
                                         Mencetak Pemimpin Masa Depan Sosro
                                     </h3>
-                                    <p class="mt-2 text-xs sm:text-sm text-red-100/90 leading-relaxed">
+                                    <p class="mt-2.5 text-xs sm:text-sm text-red-100/90 leading-relaxed">
                                         Program akselerasi kepemimpinan lintas fungsi PT Sinar Sosro Gunung Slamat.
                                     </p>
                                 </div>
-                                <div class="md:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
-                                    <div class="relative px-5 py-6 text-center overflow-hidden">
-                                        <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                            class="pointer-events-none select-none absolute -bottom-4 -right-4 w-20 object-contain opacity-[0.14] -rotate-12 brightness-200">
-                                        <svg class="pointer-events-none select-none absolute -top-2 -left-2 w-12 h-12 text-white/[0.12] rotate-12"
-                                            viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-                                            <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40z" />
-                                        </svg>
-                                        <div class="relative z-10 flex items-baseline justify-center gap-1">
+                                <div class="md:col-span-7 grid grid-cols-2 divide-x divide-white/20">
+                                    <div class="px-4 sm:px-6 py-2 text-center">
+                                        <div class="flex items-baseline justify-center gap-1">
                                             <span data-scramble-counter data-target="116" data-duration="1500"
                                                 class="tabular-nums text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-none transition-transform duration-200">
                                                 000
                                             </span>
                                             <span class="text-xl sm:text-2xl font-extrabold text-red-200">+</span>
                                         </div>
-                                        <p class="relative z-10 mt-2 text-xs sm:text-sm font-semibold text-red-50">Total Lulusan MT</p>
+                                        <p class="mt-2.5 text-xs sm:text-sm font-semibold text-red-50/95">Total Lulusan MT</p>
                                     </div>
-                                    <div class="relative px-5 py-6 text-center overflow-hidden">
-                                        <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
-                                            class="pointer-events-none select-none absolute -bottom-4 -right-4 w-20 object-contain opacity-[0.14] rotate-12 brightness-200">
-                                        <svg class="pointer-events-none select-none absolute -top-2 -left-2 w-12 h-12 text-white/[0.12] -rotate-12"
-                                            viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-                                            <path d="M52 10C34 10 18 20 12 38c-1.5 4.5-2 9-2 14 5 0 9.5-.5 14-2 18-6 28-22 28-40z" />
-                                        </svg>
-                                        <div class="relative z-10 flex items-baseline justify-center gap-1.5">
+                                    <div class="px-4 sm:px-6 py-2 text-center">
+                                        <div class="flex items-baseline justify-center gap-1.5">
                                             <span data-scramble-counter data-target="14" data-duration="1500"
                                                 class="tabular-nums text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-none transition-transform duration-200">
                                                 00
                                             </span>
                                         </div>
-                                        <p class="relative z-10 mt-2 text-xs sm:text-sm font-semibold text-red-50">Total Batch MT</p>
+                                        <p class="mt-2.5 text-xs sm:text-sm font-semibold text-red-50/95">Total Batch MT</p>
                                     </div>
                                 </div>
                             </div>
@@ -483,33 +550,215 @@
                         {{ $item['testi_heading'] }}
                     </h2>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                        @foreach ($item['testimonials'] as $testi)
-                            <div
-                                class="group relative bg-white rounded-2xl border border-red-200/80 hover:border-[#B11116] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-                                <div
-                                    class="bg-[#B11116] text-white text-center font-extrabold text-xs uppercase tracking-wide overflow-hidden max-h-0 opacity-0 group-hover:max-h-10 group-hover:py-2 group-hover:opacity-100 transition-all duration-300 px-3">
-                                    {{ $testi['name'] }}
-                                </div>
+                    @if ($idx === 0 || $idx === 2)
+                        {{-- Testimoni Panggung Fokus (Master–Detail, Menu Bawah + Auto-Rotate 8s) --}}
+                        <div data-focus-testi-stage="{{ $idx }}" class="max-w-4xl mx-auto space-y-5">
+                            <div class="relative rounded-3xl bg-[#faf9f9] border border-slate-200/90 p-7 sm:p-10 flex flex-col justify-between min-h-[280px]">
+                                <svg class="w-9 h-9 text-[#B11116]/20 mb-4 shrink-0" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+                                    <path d="M14.5 16.5H8.5C8.7 12.1 10.9 9.5 14.8 8.3L13.5 5.2C7.4 7.1 4.5 11.7 4.5 19V29.5H14.5V16.5ZM31.5 16.5H25.5C25.7 12.1 27.9 9.5 31.8 8.3L30.5 5.2C24.4 7.1 21.5 11.7 21.5 19V29.5H31.5V16.5Z" />
+                                </svg>
 
-                                <div class="px-4 pt-6 pb-6 text-center flex-1 flex flex-col items-center">
-                                    <div class="w-20 h-20 rounded-full overflow-hidden bg-slate-200 border-2 border-slate-100 shadow-xs shrink-0">
-                                        <img src="{{ asset('assets/images/' . $testi['image']) }}"
-                                            alt="{{ $testi['name'] }}"
-                                            class="w-full h-full object-cover object-top">
+                                @foreach ($item['testimonials'] as $tIdx => $testi)
+                                    <div id="focus-testi-{{ $idx }}-panel-{{ $tIdx }}"
+                                        role="tabpanel"
+                                        aria-labelledby="focus-testi-{{ $idx }}-tab-{{ $tIdx }}"
+                                        data-focus-testi-panel="{{ $tIdx }}"
+                                        class="{{ $tIdx === 0 ? 'block' : 'hidden' }} flex-1 flex flex-col justify-between">
+                                        <div class="max-w-[66ch] space-y-4">
+                                            @foreach ($testi['paragraphs'] as $pIdx => $paragraph)
+                                                <p class="{{ $pIdx === 0 ? 'text-base sm:text-[17px] text-slate-800 leading-[1.75] font-normal' : 'text-sm sm:text-base text-[#B11116] font-semibold italic leading-relaxed' }}">
+                                                    {{ $paragraph }}
+                                                </p>
+                                            @endforeach
+                                        </div>
+
+                                        <div class="mt-7 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+                                            <div class="flex items-center gap-3">
+                                                <img src="{{ asset('assets/images/' . $testi['image']) }}" alt="{{ $testi['name'] }}"
+                                                    class="w-11 h-11 rounded-full object-cover object-top border border-slate-200">
+                                                <div>
+                                                    <p class="text-sm font-bold text-slate-950">{{ $testi['name'] }}</p>
+                                                    <p class="text-xs font-semibold text-[#B11116]">{{ $testi['role'] }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button type="button" data-focus-testi-prev aria-label="Testimoni sebelumnya"
+                                                    class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                                    </svg>
+                                                </button>
+                                                <button type="button" data-focus-testi-next aria-label="Testimoni berikutnya"
+                                                    class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="grid grid-cols-1 {{ count($item['testimonials']) > 2 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2' }} gap-3.5"
+                                role="tablist" aria-label="Pilih testimoni {{ $item['title'] }}">
+                                @foreach ($item['testimonials'] as $tIdx => $testi)
+                                    <button type="button"
+                                        role="tab"
+                                        id="focus-testi-{{ $idx }}-tab-{{ $tIdx }}"
+                                        aria-controls="focus-testi-{{ $idx }}-panel-{{ $tIdx }}"
+                                        aria-selected="{{ $tIdx === 0 ? 'true' : 'false' }}"
+                                        data-focus-testi-tab="{{ $tIdx }}"
+                                        class="mt-testi-tab relative overflow-hidden cursor-pointer text-left w-full rounded-2xl p-4 border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2 {{ $tIdx === 0 ? 'bg-[#B11116] border-[#B11116] text-white shadow-[0_12px_30px_rgba(177,17,22,0.22)]' : 'bg-white border-slate-200 text-slate-800 hover:border-red-200 hover:bg-red-50/40' }}">
+                                        <div class="flex items-center gap-3.5">
+                                            <img src="{{ asset('assets/images/' . $testi['image']) }}" alt="{{ $testi['name'] }}"
+                                                class="w-12 h-12 rounded-full object-cover object-top shrink-0 ring-2 {{ $tIdx === 0 ? 'ring-white/60' : 'ring-slate-100' }}">
+                                            <div class="min-w-0">
+                                                <p class="mt-testi-tab-name text-sm font-bold truncate {{ $tIdx === 0 ? 'text-white' : 'text-slate-900' }}">
+                                                    {{ $testi['name'] }}
+                                                </p>
+                                                <p class="mt-testi-tab-role text-xs font-medium mt-0.5 truncate {{ $tIdx === 0 ? 'text-red-100' : 'text-slate-500' }}">
+                                                    {{ $testi['role'] }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <span aria-hidden="true"
+                                            class="mt-testi-progress-bar pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-white/75 {{ $tIdx === 0 ? 'opacity-100' : 'opacity-0' }}"></span>
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @elseif ($idx === 1)
+                        {{-- Testimoni Guru Magang — Opsi A: Panggung Split (Foto Sekolah Kiri + Kesan & Pesan Kanan + Tab Bawah) --}}
+                        <div id="gmTestimoniStage" class="max-w-4xl mx-auto space-y-5">
+                            <div class="relative rounded-3xl bg-[#faf9f9] border border-slate-200/90 overflow-hidden shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+                                @foreach ($item['testimonials'] as $gIdx => $s)
+                                    <div id="gm-testi-panel-{{ $gIdx }}"
+                                        role="tabpanel"
+                                        aria-labelledby="gm-testi-tab-{{ $gIdx }}"
+                                        data-gm-testi-panel="{{ $gIdx }}"
+                                        class="{{ $gIdx === 0 ? 'grid' : 'hidden' }} grid-cols-1 md:grid-cols-12">
+                                        {{-- Foto Sekolah (Kiri 5 Kolom) --}}
+                                        <div class="md:col-span-5 relative min-h-[230px] sm:min-h-[280px] md:min-h-[340px] bg-slate-200 overflow-hidden">
+                                            <img src="{{ asset('assets/images/' . $s['school_photo']) }}" alt="{{ $s['school_photo_alt'] }}"
+                                                class="w-full h-full object-cover">
+                                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent"></div>
+                                            <div class="absolute bottom-4 left-4 right-4">
+                                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[#B11116] text-xs font-bold shadow-sm">
+                                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
+                                                    </svg>
+                                                    <span>{{ $s['school'] }}</span>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {{-- Konten Kesan & Pesan (Kanan 7 Kolom) --}}
+                                        <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                                            <div class="space-y-4">
+                                                <div>
+                                                    <p class="text-xs font-bold text-[#B11116] mb-1.5">Kesan</p>
+                                                    <p class="text-sm sm:text-[15.5px] text-slate-800 leading-[1.75]">
+                                                        {{ $s['kesan'] }}
+                                                    </p>
+                                                </div>
+
+                                                <div class="rounded-2xl bg-white border border-red-100 px-4 py-3">
+                                                    <p class="text-xs font-bold text-[#B11116] mb-1">Pesan</p>
+                                                    <p class="text-sm text-slate-700 leading-relaxed font-medium">
+                                                        {{ $s['pesan'] }}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-3">
+                                                <div class="flex items-center gap-3 min-w-0">
+                                                    <div class="w-10 h-10 rounded-full bg-[#B11116] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                                                        {{ $s['initials'] }}
+                                                    </div>
+                                                    <div class="min-w-0">
+                                                        <p class="text-sm font-bold text-slate-950 truncate">{{ $s['name'] }}</p>
+                                                        <p class="text-xs text-slate-500 truncate">{{ $s['role'] }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-1.5 shrink-0">
+                                                    <button type="button" data-gm-testi-prev aria-label="Sekolah sebelumnya"
+                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                                        </svg>
+                                                    </button>
+                                                    <button type="button" data-gm-testi-next aria-label="Sekolah berikutnya"
+                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="grid grid-cols-1 {{ count($item['testimonials']) > 2 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2' }} gap-3.5"
+                                role="tablist" aria-label="Pilih sekolah Guru Magang">
+                                @foreach ($item['testimonials'] as $gIdx => $s)
+                                    <button type="button"
+                                        role="tab"
+                                        id="gm-testi-tab-{{ $gIdx }}"
+                                        aria-controls="gm-testi-panel-{{ $gIdx }}"
+                                        aria-selected="{{ $gIdx === 0 ? 'true' : 'false' }}"
+                                        data-gm-testi-tab="{{ $gIdx }}"
+                                        class="gm-testi-tab relative overflow-hidden cursor-pointer text-left w-full rounded-2xl p-3.5 border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2 {{ $gIdx === 0 ? 'bg-[#B11116] border-[#B11116] text-white shadow-[0_12px_30px_rgba(177,17,22,0.22)]' : 'bg-white border-slate-200 text-slate-800 hover:border-red-200 hover:bg-red-50/40' }}">
+                                        <div class="flex items-center gap-3.5">
+                                            <img src="{{ asset('assets/images/' . $s['school_photo']) }}" alt="{{ $s['school'] }}"
+                                                class="w-14 h-11 rounded-xl object-cover shrink-0 ring-2 {{ $gIdx === 0 ? 'ring-white/50' : 'ring-slate-100' }}">
+                                            <div class="min-w-0">
+                                                <p class="gm-testi-tab-school text-sm font-bold truncate {{ $gIdx === 0 ? 'text-white' : 'text-slate-900' }}">
+                                                    {{ $s['school'] }}
+                                                </p>
+                                                <p class="gm-testi-tab-teacher text-xs font-medium mt-0.5 truncate {{ $gIdx === 0 ? 'text-red-100' : 'text-slate-500' }}">
+                                                    {{ $s['name'] }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <span aria-hidden="true"
+                                            class="mt-testi-progress-bar pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-white/75 {{ $gIdx === 0 ? 'opacity-100' : 'opacity-0' }}"></span>
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @else
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                            @foreach ($item['testimonials'] as $testi)
+                                <div
+                                    class="group relative bg-white rounded-2xl border border-red-200/80 hover:border-[#B11116] shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+                                    <div
+                                        class="bg-[#B11116] text-white text-center font-extrabold text-xs uppercase tracking-wide overflow-hidden max-h-0 opacity-0 group-hover:max-h-10 group-hover:py-2 group-hover:opacity-100 transition-all duration-300 px-3">
+                                        {{ $testi['name'] }}
                                     </div>
 
-                                    <p class="mt-4 text-[#B11116] font-extrabold text-sm uppercase tracking-tight">
-                                        {{ $testi['role'] }}
-                                    </p>
+                                    <div class="px-4 pt-6 pb-6 text-center flex-1 flex flex-col items-center">
+                                        <div class="w-20 h-20 rounded-full overflow-hidden bg-slate-200 border-2 border-slate-100 shadow-xs shrink-0">
+                                            <img src="{{ asset('assets/images/' . $testi['image']) }}"
+                                                alt="{{ $testi['name'] }}"
+                                                class="w-full h-full object-cover object-top">
+                                        </div>
 
-                                    <p class="mt-2 text-slate-600 text-xs leading-relaxed">
-                                        {{ $testi['quote'] }}
-                                    </p>
+                                        <p class="mt-4 text-[#B11116] font-extrabold text-sm uppercase tracking-tight">
+                                            {{ $testi['role'] }}
+                                        </p>
+
+                                        <p class="mt-2 text-slate-600 text-xs leading-relaxed">
+                                            {{ $testi['quote'] }}
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
-                        @endforeach
-                    </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             @endforeach
         </div>
@@ -605,17 +854,281 @@
                 card.addEventListener('focus', () => activateProgram(idx));
             });
 
+            // ================= TESTIMONI PANGGUNG FOKUS (MT & PEMAGANGAN SALES + AUTO-ROTATE 8s) =================
+            document.querySelectorAll('[data-focus-testi-stage]').forEach((stage) => {
+                const stageTabs = Array.from(stage.querySelectorAll('[data-focus-testi-tab]'));
+                const stagePanels = Array.from(stage.querySelectorAll('[data-focus-testi-panel]'));
+                if (!stageTabs.length || !stagePanels.length) return;
+
+                const AUTO_MS = 8000;
+                const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let activeIdxLocal = 0;
+                let autoTimer = null;
+                let remainingMs = AUTO_MS;
+                let cycleStartedAt = 0;
+                let isPaused = false;
+
+                const restartBars = () => {
+                    stageTabs.forEach((tab, idx) => {
+                        const bar = tab.querySelector('.mt-testi-progress-bar');
+                        if (!bar) return;
+                        bar.classList.remove('is-running');
+                        bar.style.animationPlayState = 'running';
+                        if (idx === activeIdxLocal && !prefersReducedMotion) {
+                            bar.classList.remove('opacity-0');
+                            bar.classList.add('opacity-100');
+                            void bar.offsetWidth;
+                            bar.classList.add('is-running');
+                            if (isPaused) {
+                                bar.style.animationPlayState = 'paused';
+                            }
+                        } else {
+                            bar.classList.remove('opacity-100');
+                            bar.classList.add('opacity-0');
+                        }
+                    });
+                };
+
+                const scheduleAuto = (delayMs = AUTO_MS) => {
+                    if (autoTimer) {
+                        clearTimeout(autoTimer);
+                        autoTimer = null;
+                    }
+                    if (prefersReducedMotion || isPaused) return;
+                    remainingMs = delayMs;
+                    cycleStartedAt = Date.now();
+                    autoTimer = setTimeout(() => {
+                        setStageTesti(activeIdxLocal + 1);
+                    }, delayMs);
+                };
+
+                const pauseAuto = () => {
+                    if (isPaused || prefersReducedMotion) return;
+                    isPaused = true;
+                    if (autoTimer) {
+                        clearTimeout(autoTimer);
+                        autoTimer = null;
+                        remainingMs = Math.max(400, remainingMs - (Date.now() - cycleStartedAt));
+                    }
+                    const activeBar = stageTabs[activeIdxLocal]?.querySelector('.mt-testi-progress-bar');
+                    if (activeBar) activeBar.style.animationPlayState = 'paused';
+                };
+
+                const resumeAuto = () => {
+                    if (!isPaused || prefersReducedMotion) return;
+                    isPaused = false;
+                    const activeBar = stageTabs[activeIdxLocal]?.querySelector('.mt-testi-progress-bar');
+                    if (activeBar) activeBar.style.animationPlayState = 'running';
+                    scheduleAuto(remainingMs);
+                };
+
+                const setStageTesti = (targetIdx) => {
+                    const count = stageTabs.length;
+                    activeIdxLocal = ((targetIdx % count) + count) % count;
+
+                    stageTabs.forEach((tab, idx) => {
+                        const isAct = idx === activeIdxLocal;
+                        tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+                        tab.className = 'mt-testi-tab relative overflow-hidden cursor-pointer text-left w-full rounded-2xl p-4 border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2 ' + (
+                            isAct
+                                ? 'bg-[#B11116] border-[#B11116] text-white shadow-[0_12px_30px_rgba(177,17,22,0.22)]'
+                                : 'bg-white border-slate-200 text-slate-800 hover:border-red-200 hover:bg-red-50/40'
+                        );
+
+                        const img = tab.querySelector('img');
+                        if (img) {
+                            img.className = 'w-12 h-12 rounded-full object-cover object-top shrink-0 ring-2 ' + (isAct ? 'ring-white/60' : 'ring-slate-100');
+                        }
+                        const nameEl = tab.querySelector('.mt-testi-tab-name');
+                        if (nameEl) {
+                            nameEl.className = 'mt-testi-tab-name text-sm font-bold truncate ' + (isAct ? 'text-white' : 'text-slate-900');
+                        }
+                        const roleEl = tab.querySelector('.mt-testi-tab-role');
+                        if (roleEl) {
+                            roleEl.className = 'mt-testi-tab-role text-xs font-medium mt-0.5 truncate ' + (isAct ? 'text-red-100' : 'text-slate-500');
+                        }
+                    });
+
+                    stagePanels.forEach((panel, idx) => {
+                        panel.classList.toggle('hidden', idx !== activeIdxLocal);
+                        panel.classList.toggle('block', idx === activeIdxLocal);
+                    });
+
+                    remainingMs = AUTO_MS;
+                    restartBars();
+                    scheduleAuto(AUTO_MS);
+                };
+
+                stageTabs.forEach((tab) => {
+                    const idx = Number(tab.dataset.focusTestiTab);
+                    tab.addEventListener('click', () => setStageTesti(idx));
+                    tab.addEventListener('keydown', (e) => {
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            setStageTesti(activeIdxLocal + 1);
+                            stageTabs[activeIdxLocal]?.focus();
+                        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            setStageTesti(activeIdxLocal - 1);
+                            stageTabs[activeIdxLocal]?.focus();
+                        }
+                    });
+                });
+
+                stage.querySelectorAll('[data-focus-testi-prev]').forEach((btn) => {
+                    btn.addEventListener('click', () => setStageTesti(activeIdxLocal - 1));
+                });
+                stage.querySelectorAll('[data-focus-testi-next]').forEach((btn) => {
+                    btn.addEventListener('click', () => setStageTesti(activeIdxLocal + 1));
+                });
+
+                stage.addEventListener('mouseenter', pauseAuto);
+                stage.addEventListener('mouseleave', resumeAuto);
+                stage.addEventListener('focusin', pauseAuto);
+                stage.addEventListener('focusout', (e) => {
+                    if (!stage.contains(e.relatedTarget)) {
+                        resumeAuto();
+                    }
+                });
+
+                restartBars();
+                scheduleAuto(AUTO_MS);
+            });
+
+            // ================= TESTIMONI GURU MAGANG (SPLIT SHOWCASE + AUTO-ROTATE 8s) =================
+            const gmTestiStage = document.getElementById('gmTestimoniStage');
+            const gmTestiTabs = Array.from(document.querySelectorAll('[data-gm-testi-tab]'));
+            const gmTestiPanels = Array.from(document.querySelectorAll('[data-gm-testi-panel]'));
+            if (gmTestiStage && gmTestiTabs.length && gmTestiPanels.length) {
+                const GM_AUTO_MS = 8000;
+                const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let gmActive = 0;
+                let gmTimer = null;
+                let gmRemaining = GM_AUTO_MS;
+                let gmStartedAt = 0;
+                let gmPaused = false;
+
+                const restartGmBars = () => {
+                    gmTestiTabs.forEach((tab, idx) => {
+                        const bar = tab.querySelector('.mt-testi-progress-bar');
+                        if (!bar) return;
+                        bar.classList.remove('is-running');
+                        bar.style.animationPlayState = 'running';
+                        if (idx === gmActive && !prefersReducedMotion) {
+                            bar.classList.remove('opacity-0');
+                            bar.classList.add('opacity-100');
+                            void bar.offsetWidth;
+                            bar.classList.add('is-running');
+                            if (gmPaused) bar.style.animationPlayState = 'paused';
+                        } else {
+                            bar.classList.remove('opacity-100');
+                            bar.classList.add('opacity-0');
+                        }
+                    });
+                };
+
+                const scheduleGm = (delay = GM_AUTO_MS) => {
+                    if (gmTimer) {
+                        clearTimeout(gmTimer);
+                        gmTimer = null;
+                    }
+                    if (prefersReducedMotion || gmPaused) return;
+                    gmRemaining = delay;
+                    gmStartedAt = Date.now();
+                    gmTimer = setTimeout(() => setGmTesti(gmActive + 1), delay);
+                };
+
+                const pauseGm = () => {
+                    if (gmPaused || prefersReducedMotion) return;
+                    gmPaused = true;
+                    if (gmTimer) {
+                        clearTimeout(gmTimer);
+                        gmTimer = null;
+                        gmRemaining = Math.max(400, gmRemaining - (Date.now() - gmStartedAt));
+                    }
+                    const bar = gmTestiTabs[gmActive]?.querySelector('.mt-testi-progress-bar');
+                    if (bar) bar.style.animationPlayState = 'paused';
+                };
+
+                const resumeGm = () => {
+                    if (!gmPaused || prefersReducedMotion) return;
+                    gmPaused = false;
+                    const bar = gmTestiTabs[gmActive]?.querySelector('.mt-testi-progress-bar');
+                    if (bar) bar.style.animationPlayState = 'running';
+                    scheduleGm(gmRemaining);
+                };
+
+                const setGmTesti = (targetIdx) => {
+                    const count = gmTestiTabs.length;
+                    gmActive = ((targetIdx % count) + count) % count;
+
+                    gmTestiTabs.forEach((tab, idx) => {
+                        const isAct = idx === gmActive;
+                        tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+                        tab.className = 'gm-testi-tab relative overflow-hidden cursor-pointer text-left w-full rounded-2xl p-3.5 border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2 ' + (
+                            isAct
+                                ? 'bg-[#B11116] border-[#B11116] text-white shadow-[0_12px_30px_rgba(177,17,22,0.22)]'
+                                : 'bg-white border-slate-200 text-slate-800 hover:border-red-200 hover:bg-red-50/40'
+                        );
+                        const img = tab.querySelector('img');
+                        if (img) img.className = 'w-14 h-11 rounded-xl object-cover shrink-0 ring-2 ' + (isAct ? 'ring-white/50' : 'ring-slate-100');
+                        const schoolEl = tab.querySelector('.gm-testi-tab-school');
+                        if (schoolEl) schoolEl.className = 'gm-testi-tab-school text-sm font-bold truncate ' + (isAct ? 'text-white' : 'text-slate-900');
+                        const teacherEl = tab.querySelector('.gm-testi-tab-teacher');
+                        if (teacherEl) teacherEl.className = 'gm-testi-tab-teacher text-xs font-medium mt-0.5 truncate ' + (isAct ? 'text-red-100' : 'text-slate-500');
+                    });
+
+                    gmTestiPanels.forEach((panel, idx) => {
+                        panel.classList.toggle('hidden', idx !== gmActive);
+                        panel.classList.toggle('grid', idx === gmActive);
+                    });
+
+                    gmRemaining = GM_AUTO_MS;
+                    restartGmBars();
+                    scheduleGm(GM_AUTO_MS);
+                };
+
+                gmTestiTabs.forEach((tab) => {
+                    const idx = Number(tab.dataset.gmTestiTab);
+                    tab.addEventListener('click', () => setGmTesti(idx));
+                    tab.addEventListener('keydown', (e) => {
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            setGmTesti(gmActive + 1);
+                            gmTestiTabs[gmActive]?.focus();
+                        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            setGmTesti(gmActive - 1);
+                            gmTestiTabs[gmActive]?.focus();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('[data-gm-testi-prev]').forEach((btn) => btn.addEventListener('click', () => setGmTesti(gmActive - 1)));
+                document.querySelectorAll('[data-gm-testi-next]').forEach((btn) => btn.addEventListener('click', () => setGmTesti(gmActive + 1)));
+
+                gmTestiStage.addEventListener('mouseenter', pauseGm);
+                gmTestiStage.addEventListener('mouseleave', resumeGm);
+                gmTestiStage.addEventListener('focusin', pauseGm);
+                gmTestiStage.addEventListener('focusout', (e) => {
+                    if (!gmTestiStage.contains(e.relatedTarget)) resumeGm();
+                });
+
+                restartGmBars();
+                scheduleGm(GM_AUTO_MS);
+            }
+
             // ================= PETA LOKASI INDONESIA (MT) =================
             const dotsLayer = document.getElementById('mapDotsLayer');
             if (dotsLayer) {
                 const sosroLocations = [
-                    { id: 'ho-jakarta', name: 'Head Office (Graha Rekso)', type: 'ho', region: 'Kelapa Gading, Jakarta Utara', x: 258.5, y: 265.2 },
+                    { id: 'ho-jakarta', name: 'Head Office (Graha Rekso)', type: 'ho', region: 'Kelapa Gading, Jakarta Utara', x: 258.5, y: 265.2, callout: { x: 236, y: 226 } },
 
                     { id: 'rtd-deli', name: 'Deli Serdang', type: 'rtd', region: 'Sumatera Utara', x: 90.5, y: 62.3 },
                     { id: 'rtd-palembang', name: 'Palembang', type: 'rtd', region: 'Sumatera Selatan', x: 216.2, y: 201.2 },
-                    { id: 'rtd-cakung', name: 'Cakung', type: 'rtd', region: 'DKI Jakarta', x: 262.8, y: 269.3 },
-                    { id: 'rtd-sentul', name: 'TPA Sentul', type: 'rtd', region: 'Bogor, Jawa Barat', x: 260.9, y: 277.4 },
-                    { id: 'rtd-cibitung', name: 'Cibitung', type: 'rtd', region: 'Bekasi, Jawa Barat', x: 267.7, y: 271.0 },
+                    { id: 'rtd-cakung', name: 'Cakung', type: 'rtd', region: 'DKI Jakarta', x: 262.8, y: 269.3, callout: { x: 267, y: 226 } },
+                    { id: 'rtd-sentul', name: 'TPA Sentul', type: 'rtd', region: 'Bogor, Jawa Barat', x: 260.9, y: 277.4, callout: { x: 242, y: 314 } },
+                    { id: 'rtd-cibitung', name: 'Cibitung', type: 'rtd', region: 'Bekasi, Jawa Barat', x: 267.7, y: 271.0, callout: { x: 294, y: 244 } },
                     { id: 'rtd-purbalingga', name: 'TPA Purbalingga', type: 'rtd', region: 'Jawa Tengah', x: 314.1, y: 295.0 },
                     { id: 'rtd-ungaran', name: 'Ungaran', type: 'rtd', region: 'Semarang, Jawa Tengah', x: 336.2, y: 289.7 },
                     { id: 'rtd-mojokerto', name: 'Mojokerto', type: 'rtd', region: 'Jawa Timur', x: 379.4, y: 296.7 },
@@ -623,14 +1136,14 @@
 
                     { id: 'rts-slawi', name: 'Pabrik Slawi', type: 'rts', region: 'Tegal, Jawa Tengah', x: 309.4, y: 286.3 },
 
-                    { id: 'kpw-sumut', name: 'Sumatera Utara & NAD', type: 'kpw', region: 'KPW Wilayah Sumut & NAD', x: 82.0, y: 61.4 },
-                    { id: 'kpw-sumbagsel', name: 'Sumatera Bagian Selatan & Babel', type: 'kpw', region: 'KPW Wilayah Sumbagsel & Babel', x: 208.6, y: 197.4 },
-                    { id: 'kpw-jakarta', name: 'Jakarta & Banten', type: 'kpw', region: 'KPW Wilayah Jakarta & Banten', x: 253.3, y: 269.1 },
-                    { id: 'kpw-jabar', name: 'Jawa Barat', type: 'kpw', region: 'KPW Wilayah Jawa Barat', x: 276.9, y: 284.8 },
-                    { id: 'kpw-jateng', name: 'Jawa Tengah', type: 'kpw', region: 'KPW Wilayah Jawa Tengah', x: 336.7, y: 286.1 },
-                    { id: 'kpw-jatim', name: 'Jawa Timur', type: 'kpw', region: 'KPW Wilayah Jawa Timur', x: 386.2, y: 292.1 },
-                    { id: 'kpw-bali', name: 'Bali & Nusa Tenggara', type: 'kpw', region: 'KPW Wilayah Bali & Nusra', x: 436.2, y: 321.8 },
-                    { id: 'kpw-kalsul', name: 'Kalimantan & Sulawesi', type: 'kpw', region: 'KPW Wilayah Kalimantan & Sulawesi', x: 528.3, y: 247.2 },
+                    { id: 'kpw-sumut', name: 'Sumatera Utara & NAD', type: 'kpw', region: 'Wilayah Sumut & NAD', x: 82.0, y: 61.4 },
+                    { id: 'kpw-sumbagsel', name: 'Sumatera Bagian Selatan & Babel', type: 'kpw', region: 'Wilayah Sumbagsel & Babel', x: 208.6, y: 197.4 },
+                    { id: 'kpw-jakarta', name: 'Jakarta & Banten', type: 'kpw', region: 'Wilayah Jakarta & Banten', x: 253.3, y: 269.1, callout: { x: 226, y: 298 } },
+                    { id: 'kpw-jabar', name: 'Jawa Barat', type: 'kpw', region: 'Wilayah Jawa Barat', x: 276.9, y: 284.8 },
+                    { id: 'kpw-jateng', name: 'Jawa Tengah', type: 'kpw', region: 'Wilayah Jawa Tengah', x: 336.7, y: 286.1 },
+                    { id: 'kpw-jatim', name: 'Jawa Timur', type: 'kpw', region: 'Wilayah Jawa Timur', x: 386.2, y: 292.1 },
+                    { id: 'kpw-bali', name: 'Bali & Nusa Tenggara', type: 'kpw', region: 'Wilayah Bali & Nusra', x: 436.2, y: 321.8 },
+                    { id: 'kpw-kalsul', name: 'Kalimantan & Sulawesi', type: 'kpw', region: 'Wilayah Kalimantan & Sulawesi', x: 528.3, y: 247.2 },
                 ];
 
                 const sosroCapSvgUrl = @json(asset('assets/images/tutup-botol-sosro-v2.svg'));
@@ -638,7 +1151,7 @@
                     ho: { label: 'Head Office (Kantor Pusat)' },
                     rtd: { label: 'Pabrik Ready to Drink' },
                     rts: { label: 'Pabrik Ready to Serve' },
-                    kpw: { label: 'Kantor Penjualan (KPW)' },
+                    kpw: { label: 'Kantor Penjualan Wilayah' },
                 };
 
                 const switchTrackEl = document.getElementById('mapSwitchTrack');
@@ -654,7 +1167,8 @@
                 const updateActiveCard = (loc) => {
                     if (!loc) return;
                     const meta = typeMeta[loc.type];
-                    if (activeCategoryEl) activeCategoryEl.textContent = meta.label;
+                    const tr = (txt) => (typeof window.translateSosroPhrase === 'function' ? window.translateSosroPhrase(txt) : txt);
+                    if (activeCategoryEl) activeCategoryEl.textContent = tr(meta.label);
                     if (activeTitleEl) activeTitleEl.textContent = loc.name;
                     if (activeRegionEl) activeRegionEl.textContent = loc.region;
                     if (activeCardEl) {
@@ -704,45 +1218,74 @@
                     dotsLayer.innerHTML = '';
                     const svgNS = 'http://www.w3.org/2000/svg';
                     const capRatio = 1077.2 / 850.4;
-                    const baseW = 20;
-                    const hoverW = 27;
 
                     const visible = sosroLocations.filter(matchesFilter);
                     visible.sort((a, b) => (a.id === activeMapId ? 1 : b.id === activeMapId ? -1 : 0));
 
                     visible.forEach((loc, idx) => {
+                        const hasCallout = Boolean(loc.callout);
+                        const px = hasCallout ? loc.callout.x : loc.x;
+                        const py = hasCallout ? loc.callout.y : loc.y;
+                        const pinScale = hasCallout ? 0.96 : 1;
+                        const baseW = 20 * pinScale;
+                        const baseH = baseW * capRatio;
+
+                        let calloutLine = null;
+                        if (hasCallout) {
+                            calloutLine = document.createElementNS(svgNS, 'line');
+                            calloutLine.setAttribute('x1', loc.x);
+                            calloutLine.setAttribute('y1', loc.y);
+                            calloutLine.setAttribute('x2', px);
+                            calloutLine.setAttribute('y2', py);
+                            calloutLine.setAttribute('stroke', '#B11116');
+                            calloutLine.setAttribute('stroke-width', '1.15');
+                            calloutLine.setAttribute('stroke-dasharray', '2.5 2');
+                            calloutLine.setAttribute('opacity', '0.65');
+                            calloutLine.style.pointerEvents = 'none';
+                            dotsLayer.appendChild(calloutLine);
+
+                            const anchorDot = document.createElementNS(svgNS, 'circle');
+                            anchorDot.setAttribute('cx', loc.x);
+                            anchorDot.setAttribute('cy', loc.y);
+                            anchorDot.setAttribute('r', '2.8');
+                            anchorDot.setAttribute('fill', '#B11116');
+                            anchorDot.setAttribute('stroke', '#ffffff');
+                            anchorDot.setAttribute('stroke-width', '1');
+                            anchorDot.style.pointerEvents = 'none';
+                            dotsLayer.appendChild(anchorDot);
+                        }
+
                         const g = document.createElementNS(svgNS, 'g');
                         g.setAttribute('class', 'outline-none select-none');
                         g.style.outline = 'none';
 
                         const pulse = document.createElementNS(svgNS, 'circle');
-                        pulse.setAttribute('cx', loc.x);
-                        pulse.setAttribute('cy', loc.y);
-                        pulse.setAttribute('r', '8.2');
+                        pulse.setAttribute('cx', px);
+                        pulse.setAttribute('cy', py);
+                        pulse.setAttribute('r', (6 * pinScale).toFixed(2));
                         pulse.setAttribute('fill', '#B11116');
+                        pulse.setAttribute('opacity', '0.28');
                         pulse.setAttribute('class', 'map-dot-pulse');
                         pulse.style.pointerEvents = 'none';
                         pulse.style.animationDelay = `${((idx % 6) * 0.32).toFixed(2)}s`;
                         g.appendChild(pulse);
 
-                        const baseH = baseW * capRatio;
-                        const hoverH = hoverW * capRatio;
                         const capImg = document.createElementNS(svgNS, 'image');
                         capImg.setAttribute('href', sosroCapSvgUrl);
                         capImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', sosroCapSvgUrl);
-                        capImg.setAttribute('x', (loc.x - baseW / 2).toFixed(2));
-                        capImg.setAttribute('y', (loc.y - baseH * 0.46).toFixed(2));
+                        capImg.setAttribute('x', (px - baseW / 2).toFixed(2));
+                        capImg.setAttribute('y', (py - baseH / 2).toFixed(2));
                         capImg.setAttribute('width', baseW.toFixed(2));
                         capImg.setAttribute('height', baseH.toFixed(2));
                         capImg.setAttribute('filter', 'url(#capShadow)');
                         capImg.style.pointerEvents = 'none';
                         g.appendChild(capImg);
 
-                        // Area hover/klik bulat presisi tepat di lingkaran logo tutup botol (bukan kotak persegi)
+                        // Area hover/klik bulat presisi tepat di lingkaran logo tutup botol (tidak membesar saat hover)
                         const hitArea = document.createElementNS(svgNS, 'circle');
-                        hitArea.setAttribute('cx', loc.x);
-                        hitArea.setAttribute('cy', loc.y);
-                        hitArea.setAttribute('r', '9.5');
+                        hitArea.setAttribute('cx', px);
+                        hitArea.setAttribute('cy', py);
+                        hitArea.setAttribute('r', (9.5 * pinScale).toFixed(2));
                         hitArea.setAttribute('fill', 'transparent');
                         hitArea.style.cursor = 'pointer';
                         g.appendChild(hitArea);
@@ -750,20 +1293,16 @@
                         const highlightPin = () => {
                             activeMapId = loc.id;
                             dotsLayer.appendChild(g);
+                            if (calloutLine) {
+                                calloutLine.setAttribute('opacity', '1');
+                            }
                             updateActiveCard(loc);
-                            capImg.setAttribute('width', hoverW.toFixed(2));
-                            capImg.setAttribute('height', hoverH.toFixed(2));
-                            capImg.setAttribute('x', (loc.x - hoverW / 2).toFixed(2));
-                            capImg.setAttribute('y', (loc.y - hoverH * 0.46).toFixed(2));
-                            hitArea.setAttribute('r', '12.5');
                         };
 
                         const resetPin = () => {
-                            capImg.setAttribute('width', baseW.toFixed(2));
-                            capImg.setAttribute('height', baseH.toFixed(2));
-                            capImg.setAttribute('x', (loc.x - baseW / 2).toFixed(2));
-                            capImg.setAttribute('y', (loc.y - baseH * 0.46).toFixed(2));
-                            hitArea.setAttribute('r', '9.5');
+                            if (calloutLine) {
+                                calloutLine.setAttribute('opacity', '0.65');
+                            }
                             hideActiveCard();
                         };
 
@@ -788,7 +1327,7 @@
                                     <div data-dir-item="${loc.id}"
                                         class="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border-l-2 border-transparent text-slate-700 hover:bg-slate-50 font-medium transition select-none">
                                         <span>${loc.name}</span>
-                                        <span class="text-[11px] text-slate-400 shrink-0">${loc.region.replace('KPW Wilayah ', '')}</span>
+                                        <span class="text-[11px] text-slate-400 shrink-0">${loc.region.replace('Wilayah ', '')}</span>
                                     </div>
                                 `;
                                 const dirItem = li.querySelector('[data-dir-item]');

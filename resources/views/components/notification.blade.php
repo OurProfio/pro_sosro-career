@@ -80,7 +80,7 @@
 @endphp
 
 @if ($showScamAlert)
-    <div x-data="{ open: true }" x-show="open" x-cloak @click.self="open = false"
+    <div data-scam-alert="1" x-data="{ open: true }" x-show="open" x-cloak @click.self="open = false"
         class="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-[60] px-3"
         style="background-color: rgba(0, 0, 0, 0.4); z-index: 60;">
         <div class="bg-white max-w-lg mx-auto max-md:p-3 md:p-6 rounded-xl shadow-xl border-l-8 border-red-700 relative"
