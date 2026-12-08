@@ -113,6 +113,9 @@ class ApplicantController extends Controller
      */
     public function edit(Applicant $applicant)
     {
+        $ownApplicant = auth()->user()->applicant;
+        abort_unless($ownApplicant && $applicant->is($ownApplicant), 403);
+
         $divisions = Division::all();
         $religions = DB::table('treligion')->select('RELIGION_ID', 'RELIGION_NAME_ID', 'RELIGION_NAME_EN')->get();
         $familyConnections = DB::table('thrm_family_connection')
