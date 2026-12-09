@@ -121,6 +121,32 @@
         .mt-testi-progress-bar.is-running {
             animation: mtTestiProgress 8000ms linear forwards;
         }
+
+        @media (min-width: 768px) {
+            .program-gallery-strip {
+                display: flex;
+                gap: 0.85rem;
+                height: 270px;
+            }
+
+            .program-gallery-item {
+                flex: 1 1 0%;
+                min-width: 0;
+                height: 100%;
+                transition: flex-grow 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+            }
+
+            .program-gallery-item:hover,
+            .program-gallery-item:focus-visible {
+                flex-grow: 2.8;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .program-gallery-strip {
+                height: 300px;
+            }
+        }
     </style>
 
     <section id="beranda-program"
@@ -162,8 +188,8 @@
 
         <div class="relative z-20 max-w-4xl mx-auto px-6 md:px-12 w-full text-center">
             <h1 data-i18n-key="program_hero_title" style="font-weight: 800;"
-                class="font-display-title text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] text-white font-extrabold uppercase leading-[1.14] tracking-tight drop-shadow-md">
-                PELUANG MENANTI, MARI BERKEMBANG BERSAMA
+                class="font-display-title text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] text-white font-extrabold leading-[1.14] tracking-tight drop-shadow-md">
+                Peluang Menanti, Mari Berkembang Bersama
             </h1>
 
             <p data-i18n-key="program_hero_desc"
@@ -178,7 +204,7 @@
             [
                 'number' => 1,
                 'short_title' => "Management\nTrainee",
-                'title' => 'MANAGEMENT TRAINEE',
+                'title' => 'Management Trainee',
                 'title_i18n' => 'prog_mt_title',
                 'cover' => 'cukul/cukul-diskusi-peta.jpg',
                 'prefix' => 'Program ',
@@ -186,18 +212,18 @@
                 'suffix' => ' merupakan jalur percepatan karier bagi fresh graduate dari berbagai jurusan melalui pelatihan terstruktur dan penugasan lintas unit kerja, guna menyiapkan talenta muda menjadi pemimpin masa depan perusahaan.',
                 'desc_i18n' => 'prog_mt_desc',
                 'gallery' => [
-                    ['image' => 'cukul/cukul-diskusi-peta.jpg', 'alt' => 'Sesi pembekalan Management Trainee'],
-                    ['image' => 'cukul/cukul-diskusi-gazebo.jpg', 'alt' => 'Kolaborasi proyek Management Trainee'],
-                    ['image' => 'cukul/cukul-briefing-pabrik.jpg', 'alt' => 'Kegiatan orientasi pabrik Management Trainee'],
-                    ['image' => 'cukul/cukul-kebun-panorama.jpg', 'alt' => 'Pengenalan lini bisnis dan perkebunan teh Sosro'],
+                    ['image' => 'mt/mt-1.jpg', 'alt' => 'Kebersamaan Management Trainee di ruang #SebotolKebaikan'],
+                    ['image' => 'mt/mt-2.jpg', 'alt' => 'Kunjungan pabrik dan gudang distribusi Management Trainee'],
+                    ['image' => 'mt/mt-3.jpg', 'alt' => 'Sesi pembekalan dan diskusi Management Trainee di kantor pusat'],
+                    ['image' => 'mt/mt-4.jpg', 'alt' => 'Momen kebersamaan dan bonding angkatan Management Trainee'],
                 ],
-                'testi_heading' => 'APA KATA MANAGEMENT TRAINEE KAMI?',
+                'testi_heading' => 'Apa Kata Management Trainee Kami?',
                 'testi_heading_i18n' => 'prog_mt_testi_title',
                 'testimonials' => [
                     [
                         'name' => 'Hary Yantaro',
                         'role' => 'MT Batch 11',
-                        'image' => 'karyawan-4.webp',
+                        'image' => 'testimoni-hary.jpg',
                         'paragraphs' => [
                             'Program MT di PT Sinar Sosro Gunung Slamat itu paket lengkap! Mulai dari training intensif, sampai diberi kepercayaan langsung untuk bertanggung jawab terhadap aksi nyata di lapangan. Tantangannya seru, ilmunya bermanfaat, dan support system-nya luar biasa! MT Sinar Sosro Gunung Slamat worth it banget!',
                         ],
@@ -213,7 +239,7 @@
                     [
                         'name' => 'Akbar Putra Andika',
                         'role' => 'MT Batch 10',
-                        'image' => 'karyawan-1.webp',
+                        'image' => 'testimoni-akbar.jpg',
                         'paragraphs' => [
                             'Menjadi bagian dari PT Sinar Sosro Gunung Slamat sebagai Management Trainee Batch 10 merupakan sebuah kehormatan dan pengalaman yang sangat berarti. Setiap proses memberikan pembelajaran, wawasan, dan pengalaman berharga untuk terus berkembang, baik secara profesional maupun personal. Sebuah perjalanan berharga untuk terus belajar, bertumbuh, dan memberikan kontribusi terbaik.',
                             'This is more than just a career journey, this is a journey of growth, learning, and becoming better. #SosroAhlinyaTeh',
@@ -222,7 +248,7 @@
                     [
                         'name' => 'Apta Bagas',
                         'role' => 'MT Batch 8',
-                        'image' => 'karyawan-2.webp',
+                        'image' => 'testimoni-apta.jpg',
                         'paragraphs' => [
                             'Program Management Trainee di PT Sinar Sosro Gunung Slamat menjadi pengalaman belajar yang sangat berharga bagi saya, karena saya berkesempatan mendapatkan insight langsung dari direksi yang memperluas wawasan dan memperdalam pemahaman saya. Serta didampingi oleh mentor yang selalu memberikan dukungan dan arahan. Selain itu, saya dipercaya untuk menjalankan project yang menantang untuk melatih kemampuan critical thinking saya.',
                         ],
@@ -232,7 +258,7 @@
             [
                 'number' => 2,
                 'short_title' => "Guru\nMagang",
-                'title' => 'GURU MAGANG',
+                'title' => 'Guru Magang',
                 'title_i18n' => 'prog_gm_title',
                 'cover' => 'cukul/cukul-briefing-pabrik.jpg',
                 'prefix' => 'Program ',
@@ -240,12 +266,13 @@
                 'suffix' => ' mendukung peningkatan kompetensi guru produktif SMK melalui pengalaman industri dan praktik kerja langsung, sekaligus membuka peluang PKL bagi siswa SMK yang selaras dengan kebutuhan dunia kerja.',
                 'desc_i18n' => 'prog_gm_desc',
                 'gallery' => [
-                    ['image' => 'cukul/cukul-pabrik-teh.jpg', 'alt' => 'Kunjungan fasilitas pabrik Program Guru Magang'],
-                    ['image' => 'cukul/cukul-pelayuan-pabrik.jpg', 'alt' => 'Praktik dan wawasan proses pelayuan teh'],
-                    ['image' => 'cukul/cukul-alur-produksi.jpg', 'alt' => 'Observasi alur produksi industri'],
-                    ['image' => 'cukul/cukul-tim-jas-lab.jpg', 'alt' => 'Diskusi standar kualitas bersama tim Sosro'],
+                    ['image' => 'guru-magang/guru-magang-1.jpg', 'alt' => 'Pembukaan Pelatihan Guru Magang PT Sinar Sosro Gunung Slamat'],
+                    ['image' => 'guru-magang/guru-magang-2.jpg', 'alt' => 'Pemaparan materi industri Program Guru Magang'],
+                    ['image' => 'guru-magang/guru-magang-3.jpg', 'alt' => 'Diskusi dan pembagian perlengkapan peserta Guru Magang'],
+                    ['image' => 'guru-magang/guru-magang-4.jpg', 'alt' => 'Peserta Guru Magang menyimak sesi pelatihan'],
+                    ['image' => 'guru-magang/guru-magang-5.jpg', 'alt' => 'Sesi interaksi dan sharing bersama tim Sosro'],
                 ],
-                'testi_heading' => 'APA KATA GURU MAGANG KAMI?',
+                'testi_heading' => 'Apa Kata Guru Magang Kami?',
                 'testi_heading_i18n' => 'prog_gm_testi_title',
                 'testimonials' => [
                     [
@@ -253,7 +280,7 @@
                         'role' => 'Guru / Staff Sarana Prasarana',
                         'school' => 'SMK Islam AA Jakarta Barat',
                         'initials' => 'RA',
-                        'school_photo' => 'cukul/cukul-briefing-pabrik.jpg',
+                        'school_photo' => 'guru-magang/smk-islam-aa.jpg',
                         'school_photo_alt' => 'Kunjungan Guru Magang SMK Islam AA Jakarta Barat di Pabrik Sosro',
                         'kesan' => 'Saat mengikuti Guru Magang di Sosro sangat menyenangkan dan banyak ilmu yang saya dapat. Saya jadi lebih tahu jenis-jenis teh dan juga diajak berkeliling di Pabrik Sosro Cibitung dengan fasilitas dan teknologi yang sangat canggih.',
                         'pesan' => 'Semoga program Guru Magang bisa diadakan lagi. Terima kasih.',
@@ -263,17 +290,27 @@
                         'role' => 'Guru DKV',
                         'school' => 'SMK Tanjung Priok 1',
                         'initials' => 'MA',
-                        'school_photo' => 'cukul/cukul-tim-jas-lab.jpg',
+                        'school_photo' => 'guru-magang/smk-tanjung-priok-1-a.jpg',
                         'school_photo_alt' => 'Kegiatan Guru Magang SMK Tanjung Priok 1 di PT Sinar Sosro Gunung Slamat',
                         'kesan' => 'Selama kami magang di Sosro, banyak informasi yang saya dapat—mulai dari bagaimana awal mula Sosro berdiri, bahan-bahan yang digunakan, hingga proses produksi menjadi minuman kemasan botol maupun kotak.',
                         'pesan' => 'Jaga mutu dan bahan-bahan yang digunakan agar kesegaran dan kualitas tetap menjadi nomor 1 di Indonesia.',
+                    ],
+                    [
+                        'name' => 'Kusnadi, ST',
+                        'role' => 'Guru Kreativitas, Inovasi & Kewirausahaan',
+                        'school' => 'SMK Tanjung Priok 1',
+                        'initials' => 'KS',
+                        'school_photo' => 'guru-magang/smk-tanjung-priok-1-b.jpg',
+                        'school_photo_alt' => 'Kunjungan Guru Magang SMK Tanjung Priok 1 di PT Sinar Sosro Gunung Slamat',
+                        'kesan' => 'Selama 3 hari magang di PT Sinar Sosro Gunung Slamat, saya terkesan dengan keramahan tim, budaya disiplin, penerapan K3, standar higienitas, serta Quality Control yang ketat dari bahan baku hingga distribusi. Pengalaman ini menjadi bekal berharga untuk menyelaraskan kurikulum sekolah dengan kebutuhan industri (DUDI).',
+                        'pesan' => 'Semoga kemitraan dengan dunia pendidikan semakin erat melalui program guru magang, PKL siswa, maupun guru tamu, dan PT Sinar Sosro Gunung Slamat senantiasa berinovasi serta menjaga kualitas terbaiknya.',
                     ],
                 ],
             ],
             [
                 'number' => 3,
                 'short_title' => "Pemagangan\nSales",
-                'title' => 'PEMAGANGAN SALES',
+                'title' => 'Pemagangan Sales',
                 'title_i18n' => 'prog_ps_title',
                 'cover' => 'cukul/cukul-operasional-lapangan.jpg',
                 'prefix' => 'Program ',
@@ -281,18 +318,19 @@
                 'suffix' => ' membekali talenta muda dengan keterampilan penjualan lapangan, strategi distribusi produk, dan pemahaman pasar FMCG secara langsung bersama tim komersial berpengalaman.',
                 'desc_i18n' => 'prog_ps_desc',
                 'gallery' => [
-                    ['image' => 'cukul/cukul-operasional-lapangan.jpg', 'alt' => 'Briefing operasional lapangan'],
-                    ['image' => 'cukul/cukul-penimbangan-teh.jpg', 'alt' => 'Pemantauan kualitas bahan baku lapangan'],
-                    ['image' => 'cukul/cukul-kunjungan-kebun.jpg', 'alt' => 'Kunjungan dan koordinasi tim area'],
-                    ['image' => 'cukul/cukul-drone-kebun.jpg', 'alt' => 'Jangkauan perkebunan Sinar Sosro Gunung Slamat'],
+                    ['image' => 'pemagangan-sales/sales-1.jpg', 'alt' => 'Briefing pagi peserta Pemagangan Sales sebelum distribusi'],
+                    ['image' => 'pemagangan-sales/sales-2.jpg', 'alt' => 'Persiapan dan penataan produk pada armada motoris'],
+                    ['image' => 'pemagangan-sales/sales-3.jpg', 'alt' => 'Koordinasi operasional gudang dan tim distribusi'],
+                    ['image' => 'pemagangan-sales/sales-4.jpg', 'alt' => 'Pengenalan produk dan pembekalan teknis penjualan lapangan'],
+                    ['image' => 'pemagangan-sales/sales-5.jpg', 'alt' => 'Peserta Pemagangan Sales bersama produk di gudang distribusi'],
                 ],
-                'testi_heading' => 'APA KATA PEMAGANGAN SALES KAMI?',
+                'testi_heading' => 'Apa Kata Pemagangan Sales Kami?',
                 'testi_heading_i18n' => 'prog_ps_testi_title',
                 'testimonials' => [
                     [
                         'name' => 'Aji Tresna',
                         'role' => 'Sales Jakarta & Banten',
-                        'image' => 'karyawan-4.webp',
+                        'image' => 'testimoni-aji.jpg',
                         'paragraphs' => [
                             'Bekerja bukan hanya tentang mencapai target, tetapi tentang tumbuh bersama orang-orang hebat. Suasana yang positif, komunikasi yang terbuka, dan dukungan yang nyata menjadikan setiap tantangan sebagai peluang untuk berkembang.',
                         ],
@@ -305,12 +343,28 @@
                             'Program Sales Magang mengasah kemampuan kinerja saya menjadi lebih baik dan efisien. Ditambah lingkungan dan rekan kerja yang mau saling membantu satu sama lain, serta atasan yang selalu membimbing dari yang tidak bisa menjadi bisa.',
                         ],
                     ],
+                    [
+                        'name' => 'Rijal Azmi',
+                        'role' => 'Sales Magang',
+                        'image' => 'testimoni-rijal.jpg',
+                        'paragraphs' => [
+                            'Selama mengikuti program Sales Magang, saya mendapatkan banyak ilmu dan pengalaman baru. Lingkungan kerja yang produktif dan kooperatif juga sangat membantu saya dalam mengembangkan kemampuan serta meningkatkan kepercayaan diri.',
+                        ],
+                    ],
+                    [
+                        'name' => 'Aloysius Fernando',
+                        'role' => 'Motoris',
+                        'image' => 'testimoni-aloysius.jpg',
+                        'paragraphs' => [
+                            'Program ini melatih kemampuan komunikasi dan negosiasi saya secara langsung. Bertemu banyak customer setiap hari memberi pengalaman berharga sekaligus memperluas jaringan relasi saya.',
+                        ],
+                    ],
                 ],
             ],
             [
                 'number' => 4,
                 'short_title' => 'Internship',
-                'title' => 'INTERNSHIP',
+                'title' => 'Internship',
                 'title_i18n' => 'prog_int_title',
                 'cover' => 'cukul/cukul-tim-jas-lab.jpg',
                 'prefix' => 'Program ',
@@ -318,18 +372,38 @@
                 'suffix' => ' memberikan kesempatan bagi mahasiswa aktif dan lulusan baru untuk terlibat langsung dalam proyek nyata lintas departemen bersama para mentor profesional.',
                 'desc_i18n' => 'prog_int_desc',
                 'gallery' => [
-                    ['image' => 'cukul/cukul-tim-jas-lab.jpg', 'alt' => 'Kolaborasi peserta Internship bersama mentor'],
+                    ['image' => 'internship/intern-1.jpg', 'alt' => 'Kolaborasi proyek dan diskusi peserta Internship di kantor pusat'],
                     ['image' => 'cukul/cukul-pucuk-teh.jpg', 'alt' => 'Pengenalan bahan baku pucuk teh pilihan'],
                     ['image' => 'cukul/cukul-pemetik-lereng.jpg', 'alt' => 'Eksplorasi aktivitas perkebunan teh'],
                     ['image' => 'cukul/cukul-pemetik-luas.jpg', 'alt' => 'Menjadi bagian dari keluarga Insan Sosro'],
                 ],
-                'testi_heading' => 'APA KATA INTERNSHIP KAMI?',
+                'testi_heading' => 'Apa Kata Internship Kami?',
                 'testi_heading_i18n' => 'prog_int_testi_title',
                 'testimonials' => [
-                    ['name' => 'Kevin Hartanto', 'role' => 'HUMAN CAPITAL', 'image' => 'karyawan-4.png', 'quote' => '"Selama magang saya dipercaya menangani proyek rekrutmen nyata dan mendapat umpan balik konstruktif setiap minggu."'],
-                    ['name' => 'Sinta Maharani', 'role' => 'BUSINESS DEVELOPMENT', 'image' => 'karyawan-2.png', 'quote' => '"Lingkungan kerjanya ramah dan kolaboratif; ide dari anak magang pun benar-benar didengarkan dalam diskusi tim."'],
-                    ['name' => 'Yusuf Maulana', 'role' => 'INFORMATION TECHNOLOGY', 'image' => 'karyawan-3.png', 'quote' => '"Saya belajar langsung bagaimana sistem digital mendukung proses bisnis perusahaan FMCG berskala besar."'],
-                    ['name' => 'Aulia Rahman', 'role' => 'BRAND MARKETING', 'image' => 'karyawan-1.png', 'quote' => '"Pengalaman internship di SGS menjadi pijakan karier terbaik sebelum memasuki dunia kerja penuh waktu."'],
+                    [
+                        'name' => 'Faruchrunisa Zahra',
+                        'role' => 'IPB University - Intern Marketing Event and Activation',
+                        'image' => 'testimoni-faruchrunisa.jpg',
+                        'paragraphs' => [
+                            'Menjalani magang di PT Sinar Sosro Gunung Slamat menjadi pengalaman berharga untuk belajar dan berkembang. Saya belajar tentang pentingnya komunikasi, kerja sama lintas divisi, serta keberanian dalam mengambil tanggung jawab. Dukungan tim dan lingkungan kerja yang suportif, termasuk melalui sesi tea time bulanan bersama pembicara inspiratif, semakin memperluas wawasan saya. Terima kasih telah memberikan kesempatan untuk mencoba, belajar, dan bertumbuh.',
+                        ],
+                    ],
+                    [
+                        'name' => 'Aulia Adam Firmansyah',
+                        'role' => 'Politeknik APP - Intern Supply Chain',
+                        'image' => 'testimoni-aulia-adam.jpg',
+                        'paragraphs' => [
+                            'Lingkungan kerja yang berjalan dengan data dan pengalaman profesional, serta mengedepankan komunikasi dan memberikan kesempatan belajar yang luas.',
+                        ],
+                    ],
+                    [
+                        'name' => 'Alexandra Aldrich Prajitno',
+                        'role' => 'Bina Nusantara University - HC Wilayah Intern',
+                        'image' => 'testimoni-alexandra.jpg',
+                        'paragraphs' => [
+                            'Banyak sekali hal baru yang saya pelajari selama di sini. Lingkungan pekerjaan yang sangat suportif, seru, dan baik serta mentor saya yang sangat sabar dalam mengajari dan menjawab setiap pertanyaan saya saat saya merasa kesulitan. Tidak hanya itu, saya diajarkan banyak hal, tidak hanya perihal yang gampang tetapi juga pekerjaan atau perihal yang kompleks. Hal tersebut membuat saya merasa sangat terdukung dan berkembang selama menjalani internship di sini.',
+                        ],
+                    ],
                 ],
             ],
         ];
@@ -395,7 +469,7 @@
                     data-program-detail="{{ $idx }}">
                     <div class="text-center max-w-3xl mx-auto">
                         <h2 data-i18n-key="{{ $item['title_i18n'] }}" style="font-weight: 800;"
-                            class="font-display-title text-xl sm:text-2xl md:text-[1.65rem] font-extrabold text-slate-950 uppercase tracking-tight">
+                            class="font-display-title text-xl sm:text-2xl md:text-[1.65rem] font-extrabold text-slate-950 tracking-tight">
                             {{ $item['title'] }}
                         </h2>
                         <p class="mt-4 text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
@@ -526,13 +600,29 @@
                         </div>
                     @endif
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 max-w-4xl mx-auto mt-9 sm:mt-11">
-                        @foreach ($item['gallery'] as $photo)
-                            <div class="group relative aspect-square rounded-2xl overflow-hidden bg-[#B11116]/10 shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="program-gallery-strip grid grid-cols-2 gap-3.5 max-w-5xl mx-auto mt-9 sm:mt-11"
+                        data-gallery-group="{{ $idx }}">
+                        @foreach ($item['gallery'] as $pIdx => $photo)
+                            <button type="button"
+                                data-lightbox-trigger
+                                data-lightbox-group="{{ $idx }}"
+                                data-lightbox-index="{{ $pIdx }}"
+                                data-lightbox-src="{{ asset('assets/images/' . $photo['image']) }}"
+                                data-lightbox-alt="{{ $photo['alt'] }}"
+                                aria-label="Perbesar foto: {{ $photo['alt'] }}"
+                                class="program-gallery-item group relative aspect-square md:aspect-auto rounded-2xl overflow-hidden bg-[#B11116]/10 shadow-md hover:shadow-xl cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
                                 <img src="{{ asset('assets/images/' . $photo['image']) }}"
                                     alt="{{ $photo['alt'] }}"
-                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            </div>
+                                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                                <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent px-3.5 py-3 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
+                                    <span class="text-white text-xs font-semibold leading-snug line-clamp-2">{{ $photo['alt'] }}</span>
+                                    <span class="w-7 h-7 rounded-full bg-white/90 text-[#B11116] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zM11 8v6M8 11h6" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </button>
                         @endforeach
                     </div>
                 </div>
@@ -546,12 +636,13 @@
                 <div class="program-testimoni-panel {{ $idx === 0 ? 'block opacity-100' : 'hidden opacity-0' }} transition-opacity duration-300"
                     data-program-testimoni="{{ $idx }}">
                     <h2 data-i18n-key="{{ $item['testi_heading_i18n'] }}" style="font-weight: 800;"
-                        class="font-display-title text-xl sm:text-2xl md:text-[1.65rem] font-extrabold text-slate-950 uppercase tracking-tight text-center mb-9 sm:mb-11">
+                        class="font-display-title text-xl sm:text-2xl md:text-[1.65rem] font-extrabold text-slate-950 tracking-tight text-center mb-9 sm:mb-11">
                         {{ $item['testi_heading'] }}
                     </h2>
 
-                    @if ($idx === 0 || $idx === 2)
+                    @if ($idx === 0 || $idx === 2 || $idx === 3)
                         {{-- Testimoni Panggung Fokus (Master–Detail, Menu Bawah + Auto-Rotate 8s) --}}
+                        @php $hasMultipleTesti = count($item['testimonials']) > 1; @endphp
                         <div data-focus-testi-stage="{{ $idx }}" class="max-w-4xl mx-auto space-y-5">
                             <div class="relative rounded-3xl bg-[#faf9f9] border border-slate-200/90 p-7 sm:p-10 flex flex-col justify-between min-h-[280px]">
                                 <svg class="w-9 h-9 text-[#B11116]/20 mb-4 shrink-0" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
@@ -575,58 +666,62 @@
                                         <div class="mt-7 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
                                             <div class="flex items-center gap-3">
                                                 <img src="{{ asset('assets/images/' . $testi['image']) }}" alt="{{ $testi['name'] }}"
-                                                    class="w-11 h-11 rounded-full object-cover object-top border border-slate-200">
+                                                    class="w-11 h-11 rounded-full object-cover object-top border border-slate-200 shrink-0">
                                                 <div>
                                                     <p class="text-sm font-bold text-slate-950">{{ $testi['name'] }}</p>
                                                     <p class="text-xs font-semibold text-[#B11116]">{{ $testi['role'] }}</p>
                                                 </div>
                                             </div>
-                                            <div class="flex items-center gap-2">
-                                                <button type="button" data-focus-testi-prev aria-label="Testimoni sebelumnya"
-                                                    class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
-                                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                                                    </svg>
-                                                </button>
-                                                <button type="button" data-focus-testi-next aria-label="Testimoni berikutnya"
-                                                    class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
-                                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                                                    </svg>
-                                                </button>
-                                            </div>
+                                            @if ($hasMultipleTesti)
+                                                <div class="flex items-center gap-2">
+                                                    <button type="button" data-focus-testi-prev aria-label="Testimoni sebelumnya"
+                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                                        </svg>
+                                                    </button>
+                                                    <button type="button" data-focus-testi-next aria-label="Testimoni berikutnya"
+                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            @endif
                                         </div>
                                     </div>
                                 @endforeach
                             </div>
 
-                            <div class="grid grid-cols-1 {{ count($item['testimonials']) > 2 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2' }} gap-3.5"
-                                role="tablist" aria-label="Pilih testimoni {{ $item['title'] }}">
-                                @foreach ($item['testimonials'] as $tIdx => $testi)
-                                    <button type="button"
-                                        role="tab"
-                                        id="focus-testi-{{ $idx }}-tab-{{ $tIdx }}"
-                                        aria-controls="focus-testi-{{ $idx }}-panel-{{ $tIdx }}"
-                                        aria-selected="{{ $tIdx === 0 ? 'true' : 'false' }}"
-                                        data-focus-testi-tab="{{ $tIdx }}"
-                                        class="mt-testi-tab relative overflow-hidden cursor-pointer text-left w-full rounded-2xl p-4 border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2 {{ $tIdx === 0 ? 'bg-[#B11116] border-[#B11116] text-white shadow-[0_12px_30px_rgba(177,17,22,0.22)]' : 'bg-white border-slate-200 text-slate-800 hover:border-red-200 hover:bg-red-50/40' }}">
-                                        <div class="flex items-center gap-3.5">
-                                            <img src="{{ asset('assets/images/' . $testi['image']) }}" alt="{{ $testi['name'] }}"
-                                                class="w-12 h-12 rounded-full object-cover object-top shrink-0 ring-2 {{ $tIdx === 0 ? 'ring-white/60' : 'ring-slate-100' }}">
-                                            <div class="min-w-0">
-                                                <p class="mt-testi-tab-name text-sm font-bold truncate {{ $tIdx === 0 ? 'text-white' : 'text-slate-900' }}">
-                                                    {{ $testi['name'] }}
-                                                </p>
-                                                <p class="mt-testi-tab-role text-xs font-medium mt-0.5 truncate {{ $tIdx === 0 ? 'text-red-100' : 'text-slate-500' }}">
-                                                    {{ $testi['role'] }}
-                                                </p>
+                            @if ($hasMultipleTesti)
+                                <div class="grid grid-cols-1 {{ count($item['testimonials']) === 3 ? 'sm:grid-cols-3' : (count($item['testimonials']) > 3 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2') }} gap-3.5"
+                                    role="tablist" aria-label="Pilih testimoni {{ $item['title'] }}">
+                                    @foreach ($item['testimonials'] as $tIdx => $testi)
+                                        <button type="button"
+                                            role="tab"
+                                            id="focus-testi-{{ $idx }}-tab-{{ $tIdx }}"
+                                            aria-controls="focus-testi-{{ $idx }}-panel-{{ $tIdx }}"
+                                            aria-selected="{{ $tIdx === 0 ? 'true' : 'false' }}"
+                                            data-focus-testi-tab="{{ $tIdx }}"
+                                            class="mt-testi-tab relative overflow-hidden cursor-pointer text-left w-full rounded-2xl p-4 border transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2 {{ $tIdx === 0 ? 'bg-[#B11116] border-[#B11116] text-white shadow-[0_12px_30px_rgba(177,17,22,0.22)]' : 'bg-white border-slate-200 text-slate-800 hover:border-red-200 hover:bg-red-50/40' }}">
+                                            <div class="flex items-center gap-3.5">
+                                                <img src="{{ asset('assets/images/' . $testi['image']) }}" alt="{{ $testi['name'] }}"
+                                                    class="w-12 h-12 rounded-full object-cover object-top shrink-0 ring-2 {{ $tIdx === 0 ? 'ring-white/60' : 'ring-slate-100' }}">
+                                                <div class="min-w-0">
+                                                    <p class="mt-testi-tab-name text-sm font-bold truncate {{ $tIdx === 0 ? 'text-white' : 'text-slate-900' }}">
+                                                        {{ $testi['name'] }}
+                                                    </p>
+                                                    <p class="mt-testi-tab-role text-xs font-medium mt-0.5 truncate {{ $tIdx === 0 ? 'text-red-100' : 'text-slate-500' }}">
+                                                        {{ $testi['role'] }}
+                                                    </p>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <span aria-hidden="true"
-                                            class="mt-testi-progress-bar pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-white/75 {{ $tIdx === 0 ? 'opacity-100' : 'opacity-0' }}"></span>
-                                    </button>
-                                @endforeach
-                            </div>
+                                            <span aria-hidden="true"
+                                                class="mt-testi-progress-bar pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-white/75 {{ $tIdx === 0 ? 'opacity-100' : 'opacity-0' }}"></span>
+                                        </button>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     @elseif ($idx === 1)
                         {{-- Testimoni Guru Magang — Opsi A: Panggung Split (Foto Sekolah Kiri + Kesan & Pesan Kanan + Tab Bawah) --}}
@@ -702,7 +797,7 @@
                                 @endforeach
                             </div>
 
-                            <div class="grid grid-cols-1 {{ count($item['testimonials']) > 2 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2' }} gap-3.5"
+                            <div class="grid grid-cols-1 {{ count($item['testimonials']) === 3 ? 'sm:grid-cols-3' : (count($item['testimonials']) > 3 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2') }} gap-3.5"
                                 role="tablist" aria-label="Pilih sekolah Guru Magang">
                                 @foreach ($item['testimonials'] as $gIdx => $s)
                                     <button type="button"
@@ -763,6 +858,40 @@
             @endforeach
         </div>
     </section>
+
+    {{-- Lightbox Galeri Foto Program --}}
+    <div id="programGalleryLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto galeri"
+        class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4 sm:p-8">
+        <button type="button" id="lightboxCloseBtn" aria-label="Tutup pratinjau"
+            class="cursor-pointer absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <button type="button" id="lightboxPrevBtn" aria-label="Foto sebelumnya"
+            class="cursor-pointer absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+
+        <button type="button" id="lightboxNextBtn" aria-label="Foto berikutnya"
+            class="cursor-pointer absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+
+        <div class="flex flex-col items-center max-w-[92vw] max-h-[88vh]">
+            <img id="lightboxImage" src="" alt=""
+                class="max-h-[76vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl select-none">
+            <div class="mt-3.5 text-center px-4">
+                <p id="lightboxCaption" class="text-white text-sm sm:text-base font-semibold"></p>
+                <p id="lightboxCounter" class="mt-0.5 text-white/65 text-xs font-medium"></p>
+            </div>
+        </div>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -854,11 +983,79 @@
                 card.addEventListener('focus', () => activateProgram(idx));
             });
 
+            // ================= LIGHTBOX GALERI FOTO PROGRAM =================
+            const lightboxEl = document.getElementById('programGalleryLightbox');
+            const lightboxImg = document.getElementById('lightboxImage');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+            const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+            const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+
+            if (lightboxEl && lightboxImg) {
+                let currentGroupItems = [];
+                let currentPhotoIdx = 0;
+
+                const renderLightbox = () => {
+                    const item = currentGroupItems[currentPhotoIdx];
+                    if (!item) return;
+                    lightboxImg.src = item.dataset.lightboxSrc || '';
+                    lightboxImg.alt = item.dataset.lightboxAlt || '';
+                    if (lightboxCaption) lightboxCaption.textContent = item.dataset.lightboxAlt || '';
+                    if (lightboxCounter) lightboxCounter.textContent = `${currentPhotoIdx + 1} / ${currentGroupItems.length}`;
+                };
+
+                const openLightbox = (groupId, photoIdx) => {
+                    currentGroupItems = Array.from(document.querySelectorAll(`[data-lightbox-trigger][data-lightbox-group="${groupId}"]`));
+                    if (!currentGroupItems.length) return;
+                    currentPhotoIdx = ((photoIdx % currentGroupItems.length) + currentGroupItems.length) % currentGroupItems.length;
+                    renderLightbox();
+                    lightboxEl.classList.remove('hidden');
+                    lightboxEl.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                };
+
+                const closeLightbox = () => {
+                    lightboxEl.classList.add('hidden');
+                    lightboxEl.classList.remove('flex');
+                    document.body.style.overflow = '';
+                };
+
+                document.querySelectorAll('[data-lightbox-trigger]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        openLightbox(btn.dataset.lightboxGroup, Number(btn.dataset.lightboxIndex));
+                    });
+                });
+
+                lightboxCloseBtn?.addEventListener('click', closeLightbox);
+                lightboxPrevBtn?.addEventListener('click', () => {
+                    if (!currentGroupItems.length) return;
+                    currentPhotoIdx = (currentPhotoIdx - 1 + currentGroupItems.length) % currentGroupItems.length;
+                    renderLightbox();
+                });
+                lightboxNextBtn?.addEventListener('click', () => {
+                    if (!currentGroupItems.length) return;
+                    currentPhotoIdx = (currentPhotoIdx + 1) % currentGroupItems.length;
+                    renderLightbox();
+                });
+
+                lightboxEl.addEventListener('click', (e) => {
+                    if (e.target === lightboxEl) closeLightbox();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (lightboxEl.classList.contains('hidden')) return;
+                    if (e.key === 'Escape') closeLightbox();
+                    else if (e.key === 'ArrowLeft') lightboxPrevBtn?.click();
+                    else if (e.key === 'ArrowRight') lightboxNextBtn?.click();
+                });
+            }
+
             // ================= TESTIMONI PANGGUNG FOKUS (MT & PEMAGANGAN SALES + AUTO-ROTATE 8s) =================
             document.querySelectorAll('[data-focus-testi-stage]').forEach((stage) => {
                 const stageTabs = Array.from(stage.querySelectorAll('[data-focus-testi-tab]'));
                 const stagePanels = Array.from(stage.querySelectorAll('[data-focus-testi-panel]'));
-                if (!stageTabs.length || !stagePanels.length) return;
+                if (stageTabs.length <= 1 || stagePanels.length <= 1) return;
 
                 const AUTO_MS = 8000;
                 const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -31,7 +31,7 @@
                     </svg>
                 </button>
                 <a href="{{ route('admin.index') }}" class="flex ms-2 md:me-24">
-                    <img src="{{ asset('assets/images/SGS Logo-Color.webp') }}" class="h-8 me-3" alt="FlowBite Logo" />
+                    <img src="{{ asset('assets/images/sgs-logo-color.svg') }}" class="h-8 me-3" alt="Logo Sinar Sosro Gunung Slamat" />
                 </a>
             </div>
             <div class="flex items-center">

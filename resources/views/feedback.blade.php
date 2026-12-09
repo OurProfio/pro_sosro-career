@@ -19,7 +19,7 @@
     <div class="max-w-2xl mx-auto">
         <div class="text-center mb-8">
             <div class="inline-flex items-center justify-center mb-3">
-                <img src="{{ asset('assets/images/SGS Logo-Color.webp') }}" class="h-10 w-auto" alt="Logo Sosro" />
+                <img src="{{ asset('assets/images/sgs-logo-color.svg') }}" class="h-10 w-auto" alt="Logo Sinar Sosro Gunung Slamat" />
             </div>
             <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#FDF2F2] text-[#B42C33] border border-[#B42C33]/20 mb-2">
                 Fitur Sementara

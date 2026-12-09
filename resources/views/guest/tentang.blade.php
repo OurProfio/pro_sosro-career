@@ -17,6 +17,7 @@
         .font-display-title,
         #beranda-tentang h1,
         #jenjang-karier h2,
+        #profil-perusahaan-induk h2,
         #proses-rekrutmen h2,
         #proses-rekrutmen h3,
         #departemen-perusahaan h2,
@@ -26,6 +27,7 @@
         }
 
         #jenjang-karier,
+        #profil-perusahaan-induk,
         #proses-rekrutmen,
         #departemen-perusahaan,
         #kegiatan-perusahaan {
@@ -109,27 +111,14 @@
 
                 <div class="md:col-span-6 lg:col-span-7 text-left">
                     <h1 data-i18n-key="about_hero_title" style="font-weight: 800;"
-                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[3.1rem] text-white font-extrabold uppercase leading-[1.14] tracking-tight drop-shadow-md">
-                        INTIP KESERUAN INSAN SINAR SOSRO GUNUNG SLAMAT
+                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[3.1rem] text-white font-extrabold leading-[1.14] tracking-tight drop-shadow-md">
+                        Intip Keseruan Insan Sinar Sosro Gunung Slamat
                     </h1>
 
                     <p data-i18n-key="about_hero_desc"
                         class="text-white/95 text-sm sm:text-base md:text-lg mt-4 md:mt-5 max-w-2xl font-normal leading-relaxed drop-shadow-sm">
                         Berlandaskan ambisi sebagai The Good Beverage Company, Sinar Sosro Gunung Slamat membuka peluang untuk tumbuh dan berkembang bersama para ahlinya.
                     </p>
-
-                    <div class="mt-6 md:mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
-                        <a href="https://sinarsosrogunungslamat.id" target="_blank" rel="noopener noreferrer"
-                            aria-label="Jelajahi produk dan profil perusahaan di situs resmi sinarsosrogunungslamat.id (buka di tab baru)"
-                            class="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-full bg-white hover:bg-red-50 text-[#B11116] text-sm sm:text-[15px] font-bold shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#B11116] w-fit">
-                            <span>Jelajahi Produk &amp; Profil Resmi</span>
-                            <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                            </svg>
-                        </a>
-                    </div>
                 </div>
 
                 <div class="md:col-span-6 lg:col-span-5 flex justify-center md:justify-end">
@@ -218,12 +207,12 @@
             <div class="relative pt-2 sm:pt-4">
                 <div class="mb-12 sm:mb-0 sm:absolute sm:top-4 sm:left-0 z-30">
                     <p data-i18n-key="career_path_kicker"
-                        class="text-lg sm:text-xl md:text-2xl font-bold text-slate-950 uppercase tracking-tight leading-none">
-                        JENJANG
+                        class="text-lg sm:text-xl md:text-2xl font-bold text-slate-950 tracking-tight leading-none">
+                        Jenjang
                     </p>
                     <h2 data-i18n-key="career_path_title" style="font-weight: 800;"
-                        class="font-display-title text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold text-slate-950 uppercase tracking-tight leading-[1.02] mt-1">
-                        KARIER
+                        class="font-display-title text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold text-slate-950 tracking-tight leading-[1.02] mt-1">
+                        Karier
                     </h2>
                 </div>
 
@@ -389,6 +378,88 @@
         </div>
     </section>
 
+    <section id="profil-perusahaan-induk" class="relative w-full bg-white py-10 sm:py-14 md:py-16 overflow-hidden">
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
+            <div class="relative rounded-[32px] bg-gradient-to-br from-[#fff5f5] via-[#fef2f2] to-[#fff8f8] border border-red-200/70 shadow-[0_18px_48px_rgba(177,17,22,0.08)] py-7 px-6 sm:py-9 sm:px-12 md:py-11 md:px-16 lg:px-20 overflow-hidden">
+                <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                    class="pointer-events-none select-none absolute -top-10 -right-10 w-44 sm:w-52 object-contain opacity-[0.06] rotate-12">
+
+            {{-- Header Editorial --}}
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-8 sm:mb-9">
+                <div class="lg:col-span-5">
+                    <h2 style="font-weight: 800;"
+                        class="font-display-title text-2xl sm:text-[2rem] font-extrabold text-slate-950 leading-[1.15]">
+                        PT Sinar Sosro Gunung Slamat
+                    </h2>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <p class="text-sm sm:text-[15.5px] text-slate-600 leading-[1.8] text-justify">
+                        Didirikan pada tanggal 1 Desember 2024, PT Sinar Sosro Gunung Slamat merupakan hasil merger dari PT Sinar Sosro (berdiri sejak tahun 1974 sebagai produsen teh siap minum dalam kemasan botol beling pertama di dunia) dan PT Gunung Slamat (berdiri sejak tahun 1953 sebagai produsen teh siap saji).
+                    </p>
+                </div>
+            </div>
+
+            {{-- 2 Kartu Portal Besar ke Situs Induk --}}
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {{-- Kartu 1: Profil Perusahaan (/about) --}}
+                <a href="https://www.sinarsosrogunungslamat.id/about" target="_blank" rel="noopener noreferrer"
+                    class="group relative rounded-[26px] overflow-hidden min-h-[220px] sm:min-h-[240px] flex flex-col justify-between p-5 sm:p-7 shadow-[0_16px_42px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/5 hover:ring-2 hover:ring-[#B11116]/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
+                    <img src="{{ asset('assets/images/profil-sgs-signage.jpg') }}" alt="Profil PT Sinar Sosro Gunung Slamat"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/20 transition-opacity duration-300 group-hover:via-slate-950/58"></div>
+
+                    <div class="relative z-10 flex items-center justify-end gap-3">
+                        <span class="w-11 h-11 rounded-full bg-white text-[#B11116] group-hover:bg-[#B11116] group-hover:text-white flex items-center justify-center shrink-0 shadow-lg transition-all duration-200 group-hover:scale-105" aria-hidden="true">
+                            <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <div class="relative z-10 pt-8 space-y-3">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                                Cek profil kami selengkapnya
+                            </h3>
+                            <p class="mt-1.5 text-xs sm:text-sm text-white/85 leading-relaxed max-w-[40ch]">
+                                Pelajari perjalanan merger, sejarah panjang sejak 1953, visi, serta komitmen perusahaan kami.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                {{-- Kartu 2: Produk Kami (/brands) --}}
+                <a href="https://www.sinarsosrogunungslamat.id/brands" target="_blank" rel="noopener noreferrer"
+                    class="group relative rounded-[26px] overflow-hidden min-h-[220px] sm:min-h-[240px] flex flex-col justify-between p-5 sm:p-7 shadow-[0_16px_42px_rgba(177,17,22,0.14)] ring-1 ring-slate-900/5 hover:ring-2 hover:ring-[#B11116]/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
+                    <img src="{{ asset('assets/images/produk sosro.webp') }}" alt="Produk PT Sinar Sosro Gunung Slamat"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#58070a]/96 via-[#7a0a0f]/58 to-slate-950/20 transition-opacity duration-300 group-hover:via-[#7a0a0f]/65"></div>
+
+                    <div class="relative z-10 flex items-center justify-end gap-3">
+                        <span class="w-11 h-11 rounded-full bg-white text-[#B11116] group-hover:bg-[#B11116] group-hover:text-white flex items-center justify-center shrink-0 shadow-lg transition-all duration-200 group-hover:scale-105" aria-hidden="true">
+                            <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <div class="relative z-10 pt-8 space-y-3">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                                Cek produk kami
+                            </h3>
+                            <p class="mt-1.5 text-xs sm:text-sm text-white/85 leading-relaxed max-w-[40ch]">
+                                Jelajahi seluruh rangkaian minuman &amp; teh kebanggaan PT Sinar Sosro Gunung Slamat.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            </div>
+        </div>
+    </section>
+
     @php
         $recruitmentSlides = [
             [
@@ -502,12 +573,12 @@
             <div class="flex items-center justify-between gap-4 sm:gap-6 mb-12 sm:mb-14">
                 <div class="shrink-0">
                     <h2 data-i18n-key="recruitment_kicker" style="font-weight: 800;"
-                        class="font-display-title text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight leading-none">
-                        PROSES
+                        class="font-display-title text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-none">
+                        Proses
                     </h2>
                     <p data-i18n-key="recruitment_title"
-                        class="text-base sm:text-xl md:text-2xl font-bold uppercase tracking-tight leading-tight mt-0.5 text-white/95">
-                        REKRUTMEN
+                        class="text-base sm:text-xl md:text-2xl font-bold tracking-tight leading-tight mt-0.5 text-white/95">
+                        Rekrutmen
                     </p>
                 </div>
 
@@ -515,12 +586,12 @@
 
                 <div class="shrink-0 text-right">
                     <button type="button" data-recruitment-target="0"
-                        class="recruitment-track-label cursor-pointer text-lg sm:text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-tight text-white transition-opacity duration-300">
-                        PRO-HIRE
+                        class="recruitment-track-label cursor-pointer text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight leading-tight text-white transition-opacity duration-300">
+                        Pro-Hire
                     </button>
                     <button type="button" data-recruitment-target="1"
-                        class="recruitment-track-label hidden cursor-pointer text-base sm:text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-tight text-right text-white transition-opacity duration-300">
-                        MANAGEMENT<br>TRAINEE
+                        class="recruitment-track-label hidden cursor-pointer text-base sm:text-xl md:text-2xl font-extrabold tracking-tight leading-tight text-right text-white transition-opacity duration-300">
+                        Management<br>Trainee
                     </button>
                 </div>
             </div>

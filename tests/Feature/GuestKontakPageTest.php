@@ -15,11 +15,11 @@ it('renders the kontak page jumbotron, contact form with 15 regions, and 10 FAQ 
     $response = $this->get(route('guest.kontak'));
 
     $response->assertOk()
-        ->assertSee('CARI TAHU LEBIH TENTANG KARIER SINAR SOSRO GUNUNG SLAMAT')
+        ->assertSee('Cari Tahu Lebih Tentang Karier Sinar Sosro Gunung Slamat')
         ->assertSee('Kami siap membantu!')
         ->assertSee('Hubungi kami melalui form di bawah ini.')
-        ->assertSee('KIRIM PESAN')
-        ->assertSee('PERTANYAAN YANG SERING DIAJUKAN (FAQ)?')
+        ->assertSee('Kirim Pesan')
+        ->assertSee('Pertanyaan yang Sering Diajukan (FAQ)?')
         ->assertSee('Tahapan apa saja jika ingin melamar di PT Sinar Sosro Gunung Slamat?')
         ->assertSee('Tahapan umumnya: Pendaftaran Akun, Melengkapi Profil, Pemilihan Lowongan, Seleksi oleh HRD/User, hingga Penawaran Kerja.')
         ->assertSee('Apakah ada pungutan biaya dalam proses seleksi?')

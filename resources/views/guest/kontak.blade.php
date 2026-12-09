@@ -74,8 +74,8 @@
 
                 <div class="md:col-span-6 lg:col-span-7 text-left">
                     <h1 data-i18n-key="kontak_hero_title" style="font-weight: 800;"
-                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[3.05rem] text-white font-extrabold uppercase leading-[1.14] tracking-tight drop-shadow-md">
-                        CARI TAHU LEBIH TENTANG KARIER SINAR SOSRO GUNUNG SLAMAT
+                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[3.05rem] text-white font-extrabold leading-[1.14] tracking-tight drop-shadow-md">
+                        Cari Tahu Lebih Tentang Karier Sinar Sosro Gunung Slamat
                     </h1>
 
                     <p data-i18n-key="kontak_hero_subtitle"
@@ -92,7 +92,7 @@
                     <div
                         class="w-full max-w-md rounded-3xl bg-white/12 backdrop-blur-md border border-white/25 p-6 sm:p-7 text-white shadow-2xl shadow-black/25 space-y-5">
                         <div class="flex items-center justify-between border-b border-white/20 pb-3.5">
-                            <h2 data-i18n-key="kontak_card_title" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white">
+                            <h2 data-i18n-key="kontak_card_title" class="text-sm sm:text-base font-extrabold tracking-tight text-white">
                                 Saluran Resmi Rekrutmen
                             </h2>
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
@@ -210,8 +210,8 @@
     <section id="kirim-pesan" class="relative w-full bg-white py-16 sm:py-20 overflow-hidden">
         <div class="max-w-5xl mx-auto px-6 md:px-10">
             <h2 data-i18n-key="kontak_form_title" style="font-weight: 800;"
-                class="font-display-title text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-slate-950 uppercase tracking-tight text-center mb-8 sm:mb-10">
-                KIRIM PESAN
+                class="font-display-title text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-slate-950 tracking-tight text-center mb-8 sm:mb-10">
+                Kirim Pesan
             </h2>
 
             <div
@@ -289,8 +289,8 @@
     <section id="faq" class="relative w-full bg-white pt-4 pb-16 sm:pb-24 overflow-hidden">
         <div class="max-w-4xl mx-auto px-6 md:px-10">
             <h2 data-i18n-key="kontak_faq_title" style="font-weight: 800;"
-                class="font-display-title text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-slate-950 uppercase tracking-tight mb-7 sm:mb-8">
-                PERTANYAAN YANG SERING DIAJUKAN (FAQ)?
+                class="font-display-title text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-slate-950 tracking-tight mb-7 sm:mb-8">
+                Pertanyaan yang Sering Diajukan (FAQ)?
             </h2>
 
             <div class="space-y-3 sm:space-y-3.5" id="faqAccordion">

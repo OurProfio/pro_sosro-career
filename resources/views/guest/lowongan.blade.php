@@ -65,8 +65,8 @@
         <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-center my-auto pt-8">
             <div class="max-w-xl lg:max-w-3xl text-left py-8 md:py-12">
                 <h1 style="font-weight: 800;"
-                    class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[3.25rem] text-white font-extrabold uppercase leading-[1.14] tracking-tight drop-shadow-md">
-                    BERSAMA KAMI, MENJADI BAGIAN SINAR SOSRO GUNUNG SLAMAT
+                    class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[3.25rem] text-white font-extrabold leading-[1.14] tracking-tight drop-shadow-md">
+                    Bersama Kami, Menjadi Bagian Sinar Sosro Gunung Slamat
                 </h1>
 
                 <p class="text-white/95 text-sm sm:text-base md:text-lg mt-4 md:mt-5 max-w-2xl font-normal leading-relaxed drop-shadow-sm">

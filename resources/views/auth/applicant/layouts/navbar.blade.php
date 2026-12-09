@@ -1,7 +1,7 @@
 <nav class="bg-[#B11116] px-6 md:px-16 py-3 text-white">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
     <a href="{{ route('guest.index') }}">
-        <img src="{{ asset('assets/images/SGS Logo-Putih.webp') }}" alt="Logo Sinar Sosro Gunung Slamat" class="h-11">
+        <img src="{{ asset('assets/images/sgs-logo-white.svg') }}?v=2" alt="Logo Sinar Sosro Gunung Slamat" class="h-11">
     </a>
 
     <div class="flex items-center space-x-4">

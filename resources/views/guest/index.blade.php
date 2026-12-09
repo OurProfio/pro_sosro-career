@@ -730,8 +730,8 @@
         <div class="relative z-20 max-w-6xl mx-auto px-6 pt-4 sm:pt-6">
             <div class="text-center mb-12 sm:mb-14">
                 <h2 style="font-weight: 800;"
-                    class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-[#B11116] font-extrabold uppercase tracking-wider">
-                    PROGRAM KAMI
+                    class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-[#B11116] font-extrabold tracking-tight">
+                    Program Kami
                 </h2>
                 <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl mx-auto">
                     Pilih jalur pengembangan karier terbaik sesuai tahap perjalanan profesional Anda.
@@ -757,8 +757,8 @@
 
                             <div class="relative z-20 p-6 sm:p-7">
                                 <h3 style="font-weight: 800;"
-                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] uppercase tracking-tight mb-2">
-                                    MANAGEMENT TRAINEE
+                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] tracking-tight mb-2">
+                                    Management Trainee
                                 </h3>
                                 <div
                                     class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
@@ -793,8 +793,8 @@
 
                             <div class="relative z-10">
                                 <h3 style="font-weight: 800;"
-                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
-                                    MANAGEMENT TRAINEE
+                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white tracking-tight mb-3">
+                                    Management Trainee
                                 </h3>
 
                                 <div
@@ -859,8 +859,8 @@
 
                             <div class="relative z-20 p-6 sm:p-7">
                                 <h3 style="font-weight: 800;"
-                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] uppercase tracking-tight mb-2">
-                                    MAGANG
+                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] tracking-tight mb-2">
+                                    Magang
                                 </h3>
                                 <div
                                     class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
@@ -895,8 +895,8 @@
 
                             <div class="relative z-10">
                                 <h3 style="font-weight: 800;"
-                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
-                                    MAGANG
+                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white tracking-tight mb-3">
+                                    Magang
                                 </h3>
 
                                 <div
@@ -961,8 +961,8 @@
 
                             <div class="relative z-20 p-6 sm:p-7">
                                 <h3 style="font-weight: 800;"
-                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] uppercase tracking-tight mb-2">
-                                    PROFESIONAL
+                                    class="font-display-title text-xl sm:text-2xl font-extrabold text-[#B11116] tracking-tight mb-2">
+                                    Profesional
                                 </h3>
                                 <div
                                     class="w-12 h-1 rounded-full bg-[#B11116]/30 mb-3 group-hover:w-20 group-hover:bg-[#B11116] transition-all duration-300">
@@ -998,8 +998,8 @@
                             <div class="relative z-10">
 
                                 <h3 style="font-weight: 800;"
-                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white uppercase tracking-tight mb-3">
-                                    PROFESIONAL
+                                    class="font-display-title text-xl sm:text-2xl lg:text-[1.4rem] font-extrabold text-white tracking-tight mb-3">
+                                    Profesional
                                 </h3>
 
                                 <div
@@ -1104,82 +1104,81 @@
             <div class="relative z-10 max-w-7xl mx-auto px-6">
                 <div class="text-center mb-16 sm:mb-20">
                     <h2
-                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white font-bold uppercase tracking-wider drop-shadow-sm">
-                        FILOSOFI DAN NILAI PERUSAHAAN
+                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white font-bold tracking-tight drop-shadow-sm">
+                        Filosofi dan Nilai Perusahaan
                     </h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-14 sm:gap-10 lg:gap-7 items-stretch pt-8">
                     <div
-                        class="nilai-card relative bg-white rounded-[30px] px-4 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
+                        class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-13 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full bg-white p-1.5 flex items-center justify-center">
                             <img src="{{ asset('assets/images/nilai-niat-baik.png') }}" alt="Niat Baik Hasil Baik"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 data-no-translate="1" style="font-weight: 800;"
-                            class="font-display-title text-[2.4rem] sm:text-[2.75rem] font-extrabold text-[#9e1b24] leading-[1.03] mt-3 mb-4 uppercase tracking-[-0.03em]">
-                            NIAT BAIK<br>HASIL BAIK
-                        </h3>
-                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium mt-auto">
-                            Menjunjung ketulusan niat dan integritas moral dalam setiap keputusan bisnis dan interaksi
-                            profesional
+                        <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
+                            <h3 data-no-translate="1" style="font-weight: 800;"
+                                class="font-display-title text-[1.65rem] sm:text-[1.8rem] font-extrabold text-[#9e1b24] leading-[1.16] tracking-[-0.02em]">
+                                Niat Baik<br>Hasil Baik
+                            </h3>
+                        </div>
+                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium">
+                            Bekerja dengan jujur dan niat yang lurus, karena hasil yang baik selalu berawal dari cara kerja yang benar.
                         </p>
                     </div>
 
                     <div
-                        class="nilai-card relative bg-white rounded-[30px] px-4 pt-14 pb-8 flex flex-col items-center text-center min-h-[340px]">
+                        class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[28px] bg-white px-4 pt-3 pb-1 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-acc.png') }}" alt="Accountability Care Credibility"
+                            <img src="{{ asset('assets/images/nilai-acc.png') }}" alt="Accountability Credibility Care"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 data-no-translate="1" style="font-weight: 800;"
-                            class="font-display-title text-[#9e1b24] uppercase tracking-[-0.03em] flex flex-col items-center gap-0.5 mt-3 mb-4">
-                            <span
-                                class="text-[1.55rem] sm:text-[1.7rem] font-extrabold leading-[1.06]">ACCOUNTABILITY</span>
-                            <span
-                                class="text-[1.85rem] sm:text-[2.05rem] font-extrabold leading-[1.04]">CREDIBILITY</span>
-                            <span
-                                class="text-[2.35rem] sm:text-[2.65rem] font-extrabold leading-[1.02]">CARE</span>
-                        </h3>
-                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium mt-auto">
-                            Kepedulian terhadap mutu produk, akuntabilitas tugas, serta kredibilitas tinggi di mata
-                            konsumen.
+                        <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
+                            <h3 data-no-translate="1" style="font-weight: 800;"
+                                class="font-display-title text-[1.65rem] sm:text-[1.8rem] font-extrabold text-[#9e1b24] leading-[1.16] tracking-[-0.02em]">
+                                Accountability<br>Credibility<br>Care
+                            </h3>
+                        </div>
+                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium">
+                            Bertanggung jawab atas setiap tugas, menjaga kepercayaan yang diberikan, dan peduli pada kualitas produk yang sampai ke konsumen.
                         </p>
                     </div>
 
                     <div
-                        class="nilai-card relative bg-white rounded-[30px] px-4 pt-14 pb-8 flex flex-col items-center text-center min-h-[340px]">
+                        class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[28px] bg-white px-4 pt-3 pb-1 flex items-center justify-center">
                             <img src="{{ asset('assets/images/nilai-teruji-baru.png') }}" alt="Tekad Rencana Ulet Jeli Iman"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 data-no-translate="1" style="font-weight: 800;"
-                            class="font-display-title text-[2.05rem] sm:text-[2.3rem] font-extrabold text-[#9e1b24] leading-[1.03] mt-2 mb-4 uppercase tracking-[-0.03em]">
-                            TEKAD<br>RENCANA<br>ULET JELI<br>IMAN
-                        </h3>
-                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium mt-auto">
-                            Kesiapan menghadapi tantangan industri lewat perencanaan matang, kejelian, dan standar
-                            keselamatan ketat
+                        <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
+                            <h3 data-no-translate="1" style="font-weight: 800;"
+                                class="font-display-title text-[1.65rem] sm:text-[1.8rem] font-extrabold text-[#9e1b24] leading-[1.16] tracking-[-0.02em]">
+                                Tekad Rencana<br>Ulet Jeli<br>Iman
+                            </h3>
+                        </div>
+                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium">
+                            Punya tekad dan rencana yang jelas, tekun saat menghadapi kesulitan, teliti dalam bekerja, dan berpegang pada iman.
                         </p>
                     </div>
 
                     <div
-                        class="nilai-card relative bg-white rounded-[30px] px-4 pt-14 pb-8 flex flex-col items-center text-center min-h-[340px]">
+                        class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-10 left-1/2 -translate-x-1/2 w-36 sm:w-40 h-20 rounded-t-[28px] bg-white px-3 pt-2.5 pb-1 flex items-center justify-center">
                             <img src="{{ asset('assets/images/nilai-3h-baru.png') }}" alt="Humble Humility Humanity"
                                 class="w-full h-full object-contain">
                         </div>
-                        <h3 data-no-translate="1" style="font-weight: 800;"
-                            class="font-display-title text-[2.2rem] sm:text-[2.55rem] font-extrabold text-[#9e1b24] leading-[1.03] mt-2 mb-4 uppercase tracking-[-0.03em]">
-                            HUMBLE<br>HUMILITY<br>HUMANITY
-                        </h3>
-                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium mt-auto">
-                            Menjunjung ketulusan niat dan integritas moral dalam setiap keputusan bisnis dan interaksi
-                            profesional
+                        <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
+                            <h3 data-no-translate="1" style="font-weight: 800;"
+                                class="font-display-title text-[1.65rem] sm:text-[1.8rem] font-extrabold text-[#9e1b24] leading-[1.16] tracking-[-0.02em]">
+                                Humble<br>Humility<br>Humanity
+                            </h3>
+                        </div>
+                        <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium">
+                            Rendah hati dalam bersikap, terbuka untuk belajar dari siapa pun, dan menghargai setiap orang yang bekerja bersama kita.
                         </p>
                     </div>
                 </div>
@@ -1191,7 +1190,7 @@
                         'key' => 'jobstreet',
                         'name' => 'JobStreet',
                         'url' => 'https://id.jobstreet.com/',
-                        'image' => asset('assets/images/portal-jobstreet.png') . '?v=3',
+                        'image' => asset('assets/images/portal-jobstreet.jpg') . '?v=4',
                         'summary' => 'Lowongan posisi staf profesional, teknik pabrik, hingga Management Trainee.',
                         'cta' => 'Buka profil JobStreet',
                     ],
@@ -1260,8 +1259,8 @@
             <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
                     <h2
-                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white font-bold uppercase tracking-wider drop-shadow-sm">
-                        KANAL LOWONGAN RESMI KAMI
+                        class="font-display-title text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white font-bold tracking-tight drop-shadow-sm">
+                        Kanal Lowongan Resmi Kami
                     </h2>
                     <p class="mt-4 text-sm sm:text-[15px] text-white/85 leading-relaxed">
                         Selain melalui situs ini, lowongan resmi PT Sinar Sosro Gunung Slamat juga dipublikasikan di JobStreet, LinkedIn, KitaLulus, dan Instagram @sosrocareer.
@@ -1439,8 +1438,8 @@
 
         <div class="relative z-10 max-w-6xl mx-auto px-6 text-center mb-12 sm:mb-16 md:mb-20">
             <h2 style="font-weight: 800;"
-                class="font-display-title text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#B11116] uppercase tracking-wider">
-                APA KATA KARYAWAN KAMI?
+                class="font-display-title text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#B11116] tracking-tight">
+                Apa Kata Karyawan Kami?
             </h2>
         </div>
 
@@ -2516,7 +2515,9 @@
             }
 
             startPhotoTimer();
+        })();
 
+        (function() {
             // Infinite Auto-Looping + Manual Drag/Swipe Slider untuk Produk Sosro
             const marqueeViewport = document.getElementById('productMarqueeViewport');
             const marqueeTrack = document.getElementById('productMarqueeTrack');
