@@ -17,7 +17,9 @@ class UpdateApplicantRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check() && (auth()->user()->applicant !== null);
+        $applicant = $this->user()?->applicant;
+
+        return $applicant !== null && $this->route('applicant')?->is($applicant) === true;
     }
 
     /**
