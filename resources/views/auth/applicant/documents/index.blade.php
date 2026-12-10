@@ -422,7 +422,7 @@
                                                 Ganti
                                             </label>
                                             <button type="button"
-                                                onclick="bukaModalHapusDokumen('{{ route('documents.destroy', $uploadedDoc) }}', '{{ addslashes($def['label']) }}')"
+                                                data-delete-url="{{ route('documents.destroy', $uploadedDoc) }}" data-doc-label="{{ $def['label'] }}" onclick="bukaModalHapusDokumen(this.dataset.deleteUrl, this.dataset.docLabel)"
                                                 class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#B11116] border border-red-100 text-xs font-bold cursor-pointer transition">
                                                 Hapus
                                             </button>
@@ -918,16 +918,28 @@
                         function openPreviewModal(label, entry) {
                             if (!previewModal || !previewTitle || !previewBody) return;
                             previewTitle.textContent = `${label} — ${entry.name}`;
+                            previewBody.textContent = '';
+
                             if (entry.isImage && entry.dataUrl) {
-                                previewBody.innerHTML = `<img src="${entry.dataUrl}" alt="${label}" class="max-h-80 rounded-xl border border-slate-200 shadow-xs object-contain bg-white">`;
+                                const img = document.createElement('img');
+                                img.src = entry.dataUrl;
+                                img.alt = label;
+                                img.className = 'max-h-80 rounded-xl border border-slate-200 shadow-xs object-contain bg-white';
+                                previewBody.appendChild(img);
                             } else {
-                                previewBody.innerHTML = `
-                                    <div class="w-16 h-16 rounded-2xl bg-red-50 border border-red-200 text-[#B11116] flex items-center justify-center font-extrabold text-sm mb-3">
-                                        ${entry.isImage ? 'IMG' : 'PDF'}
-                                    </div>
-                                    <p class="text-sm font-bold text-slate-900">${entry.name}</p>
-                                    <p class="text-xs text-slate-500 mt-1">${entry.sizeText} • Klik "Simpan Dokumen & Rekening" untuk mengunggah</p>
-                                `;
+                                const badge = document.createElement('div');
+                                badge.className = 'w-16 h-16 rounded-2xl bg-red-50 border border-red-200 text-[#B11116] flex items-center justify-center font-extrabold text-sm mb-3';
+                                badge.textContent = entry.isImage ? 'IMG' : 'PDF';
+
+                                const nameEl = document.createElement('p');
+                                nameEl.className = 'text-sm font-bold text-slate-900';
+                                nameEl.textContent = entry.name;
+
+                                const metaEl = document.createElement('p');
+                                metaEl.className = 'text-xs text-slate-500 mt-1';
+                                metaEl.textContent = `${entry.sizeText} • Klik "Simpan Dokumen & Rekening" untuk mengunggah`;
+
+                                previewBody.append(badge, nameEl, metaEl);
                             }
                             previewModal.classList.remove('hidden');
                             previewModal.classList.add('flex');

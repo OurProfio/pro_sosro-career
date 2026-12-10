@@ -5,6 +5,7 @@ use App\Models\ApplicantFamily;
 use App\Models\Division;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
 uses(RefreshDatabase::class);
@@ -101,18 +102,53 @@ it('forbids updating another applicant biodata and changes nothing', function ()
         ->and($this->victim->families()->count())->toBe(1);
 });
 
-it('still lets an applicant edit and update their own biodata', function () {
+it('still lets an applicant edit and update their own biodata while keeping account email locked', function () {
+    $originalEmail = $this->user->email;
+
     $this->actingAs($this->user)
         ->get(route('biodata.edit', $this->applicant))
         ->assertOk();
 
     $this->actingAs($this->user)
         ->put(route('biodata.update', $this->applicant), validBiodataPayload([
+            'email' => $this->victimUser->email,
             'division_preferences' => [$this->division->id],
         ]))
         ->assertSessionHasNoErrors()
         ->assertRedirect();
 
     expect($this->applicant->fresh()->name)->toBe('PENYERANG')
-        ->and($this->user->fresh()->email)->toBe('penyerang@example.com');
+        ->and($this->applicant->fresh()->email)->toBe($originalEmail)
+        ->and($this->user->fresh()->email)->toBe($originalEmail);
+});
+
+it('locks biodata email to the authenticated account on store even if another user email is submitted', function () {
+    $newUser = User::factory()->create(['role' => 'user']);
+    $otherUser = User::factory()->create(['role' => 'admin']);
+
+    $this->actingAs($newUser)
+        ->post(route('biodata.store'), validBiodataPayload([
+            'email' => $otherUser->email,
+            'nik' => '3171012345670088',
+            'division_preferences' => [$this->division->id],
+            'photo' => UploadedFile::fake()->image('pas-foto.jpg'),
+        ]))
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('biodata.family.create'));
+
+    expect($newUser->fresh()->email)->toBe($newUser->email)
+        ->and($newUser->fresh()->applicant?->email)->toBe($newUser->email);
+});
+
+it('prevents creating a duplicate applicant profile when user already has biodata', function () {
+    $this->actingAs($this->user)
+        ->post(route('biodata.store'), validBiodataPayload([
+            'nik' => '3171012345670077',
+            'division_preferences' => [$this->division->id],
+            'photo' => UploadedFile::fake()->image('pas-foto.jpg'),
+        ]))
+        ->assertRedirect(route('biodata.index'))
+        ->assertSessionHas('warning');
+
+    expect(Applicant::where('user_id', $this->user->id)->count())->toBe(1);
 });

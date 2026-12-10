@@ -91,13 +91,6 @@ class StoreApplicantRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'email:rfc',
-                'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
-                'max:255',
-                Rule::unique('applicants', 'email')->ignore($applicantId),
-            ],
             'nik' => [
                 'required',
                 'digits:16',

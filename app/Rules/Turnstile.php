@@ -20,7 +20,8 @@ class Turnstile implements ValidationRule
     public $implicit = true;
 
     /**
-     * Verifikasi token Turnstile ke Cloudflare. Dilewati bila secret key belum diisi.
+     * Verifikasi token Turnstile ke Cloudflare.
+     * Wajib aktif di production (fail-closed); hanya dilewati di local/testing bila secret key belum diisi.
      *
      * @param  Closure(string, ?string=): PotentiallyTranslatedString  $fail
      */
@@ -29,6 +30,10 @@ class Turnstile implements ValidationRule
         $secret = config('services.turnstile.secret_key');
 
         if (blank($secret)) {
+            if (app()->isProduction()) {
+                $fail('Konfigurasi keamanan belum siap. Silakan hubungi administrator.');
+            }
+
             return;
         }
 

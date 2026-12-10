@@ -28,6 +28,7 @@ it('renders the program page jumbotron and all 3 interactive program sections', 
         ->assertSee('Faruchrunisa Zahra')
         ->assertSee('Aulia Adam Firmansyah')
         ->assertSee('Alexandra Aldrich Prajitno')
+        ->assertSee('Marcella Saputra')
         ->assertSee('const isTransparentNav = true', false)
         ->assertSee(route('guest.program'));
 });

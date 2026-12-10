@@ -446,7 +446,15 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'flex w-full items-center justify-between px-3 py-2 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700';
-                btn.innerHTML = `<span class="truncate">${p.name}</span><span class="ml-2 shrink-0 text-xs text-slate-400">${p.id}</span>`;
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'truncate';
+                nameSpan.textContent = p.name ?? '';
+
+                const idSpan = document.createElement('span');
+                idSpan.className = 'ml-2 shrink-0 text-xs text-slate-400';
+                idSpan.textContent = String(p.id ?? '');
+
+                btn.append(nameSpan, idSpan);
                 btn.addEventListener('mousedown', function (e) {
                     e.preventDefault();
                     hiddenInput.value = p.id;

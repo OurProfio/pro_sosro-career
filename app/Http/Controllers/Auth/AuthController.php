@@ -10,9 +10,15 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
+    private const MAX_LOGIN_ATTEMPTS = 5;
+
+    private const LOGIN_DECAY_SECONDS = 60;
+
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -25,25 +31,37 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        $throttleKey = $this->loginThrottleKey('login', $credentials['email'], $request);
+        if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_LOGIN_ATTEMPTS)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->with('error', "Terlalu banyak percobaan masuk. Silakan coba lagi dalam {$seconds} detik.")
+                ->withInput($request->only('email'));
+        }
+
         $credentials = Arr::except($credentials, 'cf-turnstile-response');
 
         if (Auth::attempt($credentials)) {
             if (auth()->user()->role !== 'user') {
+                RateLimiter::hit($throttleKey, self::LOGIN_DECAY_SECONDS);
                 Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                return back()->with('error', 'Akun ini terdaftar sebagai Admin. Silakan masuk melalui halaman login Admin.')->withInput();
+                return back()->with('error', 'Akun ini terdaftar sebagai Admin. Silakan masuk melalui halaman login Admin.')->withInput($request->only('email'));
             }
 
             if (! auth()->user()->is_active) {
+                RateLimiter::hit($throttleKey, self::LOGIN_DECAY_SECONDS);
                 Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                return back()->with('error', 'Akun Anda telah dinonaktifkan. Silakan hubungi pihak administrator.')->withInput();
+                return back()->with('error', 'Akun Anda telah dinonaktifkan. Silakan hubungi pihak administrator.')->withInput($request->only('email'));
             }
 
+            RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
 
             $user = auth()->user();
@@ -63,7 +81,9 @@ class AuthController extends Controller
             return redirect()->intended(route('applicant.dashboard'));
         }
 
-        return back()->with('error', 'Email atau password yang Anda masukkan salah.')->withInput();
+        RateLimiter::hit($throttleKey, self::LOGIN_DECAY_SECONDS);
+
+        return back()->with('error', 'Email atau password yang Anda masukkan salah.')->withInput($request->only('email'));
     }
 
     public function adminLogin(Request $request)
@@ -78,32 +98,46 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        $throttleKey = $this->loginThrottleKey('admin-login', $credentials['email'], $request);
+        if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_LOGIN_ATTEMPTS)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->with('error', "Terlalu banyak percobaan masuk. Silakan coba lagi dalam {$seconds} detik.")
+                ->withInput($request->only('email'));
+        }
+
         $credentials = Arr::except($credentials, 'cf-turnstile-response');
 
         if (Auth::attempt($credentials)) {
             if (auth()->user()->role !== 'admin') {
+                RateLimiter::hit($throttleKey, self::LOGIN_DECAY_SECONDS);
                 Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                return back()->with('error', 'Akun ini bukan akun Admin. Silakan masuk melalui halaman login Pelamar.')->withInput();
+                return back()->with('error', 'Akun ini bukan akun Admin. Silakan masuk melalui halaman login Pelamar.')->withInput($request->only('email'));
             }
 
             if (! auth()->user()->is_active || (auth()->user()->admin && ! auth()->user()->admin->is_active)) {
+                RateLimiter::hit($throttleKey, self::LOGIN_DECAY_SECONDS);
                 Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                return back()->with('error', 'Akun Admin Anda telah dinonaktifkan. Silakan hubungi Superadmin.')->withInput();
+                return back()->with('error', 'Akun Admin Anda telah dinonaktifkan. Silakan hubungi Superadmin.')->withInput($request->only('email'));
             }
 
+            RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
             $this->recordLogin(auth()->user(), $request);
 
             return redirect()->intended(route('admin.dashboard'));
         }
 
-        return back()->with('error', 'Email atau password yang Anda masukkan salah.')->withInput();
+        RateLimiter::hit($throttleKey, self::LOGIN_DECAY_SECONDS);
+
+        return back()->with('error', 'Email atau password yang Anda masukkan salah.')->withInput($request->only('email'));
     }
 
     public function register(RegisterRequest $request)
@@ -132,6 +166,11 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route($isAdmin ? 'admin.login' : 'guest.login');
+    }
+
+    private function loginThrottleKey(string $scope, string $email, Request $request): string
+    {
+        return $scope.':'.Str::transliterate(Str::lower($email).'|'.$request->ip());
     }
 
     private function recordLogin(User $user, Request $request): void

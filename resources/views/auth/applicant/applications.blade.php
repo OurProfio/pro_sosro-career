@@ -182,7 +182,7 @@
 
                             @if ($canCancel)
                                 <button type="button"
-                                    onclick="bukaModalCancel('{{ route('applications.cancel', $app->id) }}', '{{ addslashes($app->job->title ?? 'posisi ini') }}')"
+                                    data-cancel-url="{{ route('applications.cancel', $app->id) }}" data-job-title="{{ $app->job->title ?? 'posisi ini' }}" onclick="bukaModalCancel(this.dataset.cancelUrl, this.dataset.jobTitle)"
                                     class="px-3.5 py-1.5 bg-white border border-gray-200 hover:border-red-300 hover:bg-red-50 text-gray-500 hover:text-[#B11116] text-xs font-semibold rounded-xl transition-all inline-flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
                                     title="Batalkan Lamaran Ini">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

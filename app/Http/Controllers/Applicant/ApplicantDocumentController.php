@@ -107,7 +107,8 @@ class ApplicantDocumentController extends Controller
                     Storage::disk('local')->delete($existing->file_path);
                 }
 
-                $extension = strtolower($uploadedFile->getClientOriginalExtension() ?: $uploadedFile->extension() ?: 'bin');
+                $detectedMimeType = $uploadedFile->getMimeType() ?: 'application/octet-stream';
+                $extension = strtolower($uploadedFile->extension() ?: $uploadedFile->getClientOriginalExtension() ?: 'bin');
                 $filename = $type.'_'.Str::uuid().'.'.$extension;
                 $path = $uploadedFile->storeAs("applicant-documents/{$applicant->id}", $filename, 'local');
 
@@ -119,7 +120,7 @@ class ApplicantDocumentController extends Controller
                     [
                         'file_path' => $path,
                         'original_name' => $uploadedFile->getClientOriginalName(),
-                        'mime_type' => $uploadedFile->getClientMimeType() ?: 'application/octet-stream',
+                        'mime_type' => $detectedMimeType,
                         'file_size' => (int) $uploadedFile->getSize(),
                     ]
                 );
@@ -145,11 +146,17 @@ class ApplicantDocumentController extends Controller
         abort_unless($applicant && $document->applicant_id === $applicant->id, 403);
         abort_unless(Storage::disk('local')->exists($document->file_path), 404);
 
-        return Storage::disk('local')->response(
-            $document->file_path,
-            $document->original_name,
-            ['Content-Type' => $document->mime_type]
-        );
+        $mimeType = Storage::disk('local')->mimeType($document->file_path) ?: 'application/octet-stream';
+        $headers = [
+            'Content-Type' => $mimeType,
+            'X-Content-Type-Options' => 'nosniff',
+        ];
+
+        if (! ApplicantDocument::isInlinePreviewSafe($mimeType)) {
+            return Storage::disk('local')->download($document->file_path, $document->original_name, $headers);
+        }
+
+        return Storage::disk('local')->response($document->file_path, $document->original_name, $headers);
     }
 
     /**

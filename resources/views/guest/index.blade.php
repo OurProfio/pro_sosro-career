@@ -347,7 +347,7 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                 data-slide="1">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <img src="{{ asset('assets/images/cukul/cukul-kebun-panorama.jpg') }}"
+                    <img src="{{ asset('assets/images/hero-slide-2-kebun-teh.jpg') }}?v=2"
                         alt="Panorama Perkebunan Teh Sinar Sosro Gunung Slamat"
                         class="absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-l from-[#690609]/70 via-[#B11116]/25 to-black/15"></div>
@@ -1113,18 +1113,18 @@
                     <div
                         class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
-                            class="absolute -top-13 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full bg-white p-1.5 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-niat-baik.png') }}" alt="Niat Baik Hasil Baik"
+                            class="absolute -top-9 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-[72px] rounded-t-[26px] bg-white px-2.5 pt-2 pb-0.5 flex items-center justify-center">
+                            <img src="{{ asset('assets/images/nilai-niat-baik-baru.png') }}?v=2" alt="Niat Baik Hasil Baik"
                                 class="w-full h-full object-contain">
                         </div>
-                        <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
+                        <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4 pb-7">
                             <h3 data-no-translate="1" style="font-weight: 800;"
                                 class="font-display-title text-[1.65rem] sm:text-[1.8rem] font-extrabold text-[#9e1b24] leading-[1.16] tracking-[-0.02em]">
                                 Niat Baik<br>Hasil Baik
                             </h3>
                         </div>
                         <p class="text-[#9e1b24] text-sm sm:text-[15px] leading-relaxed font-medium">
-                            Bekerja dengan jujur dan niat yang lurus, karena hasil yang baik selalu berawal dari cara kerja yang benar.
+                            Setiap pekerjaan berawal dari niat yang baik dan dijalankan dengan cara yang benar, karena dari situlah hasil yang baik lahir.
                         </p>
                     </div>
 
@@ -1149,9 +1149,9 @@
                     <div
                         class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
-                            class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[28px] bg-white px-4 pt-3 pb-1 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-teruji-baru.png') }}" alt="Tekad Rencana Ulet Jeli Iman"
-                                class="w-full h-full object-contain">
+                            class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[26px] bg-white px-6 pt-3 pb-1 flex items-center justify-center">
+                            <img src="{{ asset('assets/images/nilai-teruji-baru.png') }}?v=2" alt="Tekad Rencana Ulet Jeli Iman"
+                                class="max-h-7 sm:max-h-8 w-auto object-contain">
                         </div>
                         <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
                             <h3 data-no-translate="1" style="font-weight: 800;"
@@ -1167,8 +1167,8 @@
                     <div
                         class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
-                            class="absolute -top-10 left-1/2 -translate-x-1/2 w-36 sm:w-40 h-20 rounded-t-[28px] bg-white px-3 pt-2.5 pb-1 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-3h-baru.png') }}" alt="Humble Humility Humanity"
+                            class="absolute -top-10 left-1/2 -translate-x-1/2 w-36 sm:w-40 h-20 rounded-t-[26px] bg-white px-2 pt-1.5 pb-0.5 flex items-center justify-center">
+                            <img src="{{ asset('assets/images/nilai-3h-baru.png') }}?v=2" alt="Humble Humility Humanity"
                                 class="w-full h-full object-contain">
                         </div>
                         <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
@@ -1198,7 +1198,7 @@
                         'key' => 'linkedin',
                         'name' => 'LinkedIn',
                         'url' => 'https://www.linkedin.com/company/pt-sinar-sosro-gunung-slamat/',
-                        'image' => asset('assets/images/portal-linkedin.jpg') . '?v=3',
+                        'image' => asset('assets/images/portal-linkedin.jpg') . '?v=4',
                         'summary' => 'Informasi karier korporat, aktivitas tim, dan pembaruan rekrutmen resmi.',
                         'cta' => 'Buka halaman LinkedIn',
                     ],
@@ -1566,8 +1566,8 @@
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
                                 <img src="{{ asset('assets/images/karyawan-3.png') }}"
-                                    alt="Rizky Pratama - Operations & Supply Chain" draggable="false"
-                                    class="absolute bottom-0 w-40 sm:w-44 md:w-52 lg:w-56 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
+                                    alt="Gio Fandi - Food Service" draggable="false"
+                                    class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
 
                             <div class="flex-1 text-center md:text-left relative z-10">
@@ -1579,13 +1579,53 @@
 
                                 <p
                                     class="text-slate-800 text-sm sm:text-base md:text-[17px] lg:text-[18px] leading-relaxed font-medium">
-                                    “Budaya kerja kekeluargaan yang hangat serta kesempatan kolaborasi lintas divisi membuat
-                                    saya terus bertumbuh dan bangga berkarya bersama PT Sinar Sosro Gunung Slamat.”
+                                    “Bergabung di SGS dengan filosofi "Niat Baik Hasil Baik" membantu saya menerapkan prinsip
+                                    ini di dunia FMCG. Budaya kekeluargaan di SGS juga memudahkan adaptasi di lingkungan
+                                    yang baru.”
                                 </p>
                                 <div class="mt-5 inline-flex flex-col md:border-l-4 md:border-[#B11116] md:pl-3.5">
-                                    <p class="font-extrabold text-slate-900 text-sm sm:text-base">Rizky Pratama</p>
-                                    <p class="text-[#B11116] italic text-xs sm:text-sm font-semibold">Operations &amp;
-                                        Supply Chain</p>
+                                    <p class="font-extrabold text-slate-900 text-sm sm:text-base">Gio Fandi</p>
+                                    <p class="text-[#B11116] italic text-xs sm:text-sm font-semibold">Food Service</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimoni-slide w-full transition-all duration-500 ease-out opacity-0 translate-x-6 pointer-events-none hidden relative z-0"
+                        data-testimoni-idx="3">
+                        <div
+                            class="relative flex flex-col md:flex-row items-center md:items-end bg-white rounded-[28px] border border-red-100 shadow-[0_20px_50px_rgba(177,17,22,0.12)] px-6 pt-6 pb-7 sm:px-8 sm:py-8 md:pl-0 md:pr-12 md:py-9 overflow-visible">
+                            <div
+                                class="absolute top-0 inset-x-8 h-1.5 rounded-b-full bg-gradient-to-r from-[#B11116] via-[#ff4757] to-[#B11116]">
+                            </div>
+
+                            <div class="relative md:w-64 lg:w-72 shrink-0 flex justify-center items-end mb-5 md:mb-0">
+                                <div
+                                    class="w-40 h-36 sm:w-44 sm:h-40 md:w-48 md:h-44 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#e02430] to-[#B11116] shadow-lg shadow-red-900/20 relative overflow-hidden flex items-end justify-center">
+                                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                        class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
+                                </div>
+                                <img src="{{ asset('assets/images/karyawan-4.png') }}"
+                                    alt="Derian Felix - Brand Marketing" draggable="false"
+                                    class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
+                            </div>
+
+                            <div class="flex-1 text-center md:text-left relative z-10">
+                                <svg class="hidden sm:block absolute -top-4 right-0 w-16 h-16 md:w-20 md:h-20 text-[#B11116]/[0.07] pointer-events-none select-none"
+                                    viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                                </svg>
+
+                                <p
+                                    class="text-slate-800 text-sm sm:text-base md:text-[17px] lg:text-[18px] leading-relaxed font-medium">
+                                    “Budaya kebersamaan yang menjunjung tinggi nilai <em>Niat Baik Hasil Baik</em> yang
+                                    menjadi landasan utama dalam etos bekerja dan berkarya di PT Sinar Sosro Gunung
+                                    Slamat.”
+                                </p>
+                                <div class="mt-5 inline-flex flex-col md:border-l-4 md:border-[#B11116] md:pl-3.5">
+                                    <p class="font-extrabold text-slate-900 text-sm sm:text-base">Derian Felix</p>
+                                    <p class="text-[#B11116] italic text-xs sm:text-sm font-semibold">Brand Marketing</p>
                                 </div>
                             </div>
                         </div>
@@ -1604,6 +1644,9 @@
                 <button type="button"
                     class="testimoni-dot w-2.5 h-2.5 rounded-full bg-red-200 hover:bg-red-300 transition-all duration-300 cursor-pointer shadow-xs"
                     data-testimoni-target="2" aria-label="Testimoni 3"></button>
+                <button type="button"
+                    class="testimoni-dot w-2.5 h-2.5 rounded-full bg-red-200 hover:bg-red-300 transition-all duration-300 cursor-pointer shadow-xs"
+                    data-testimoni-target="3" aria-label="Testimoni 4"></button>
             </div>
         </div>
     </section>
@@ -1675,25 +1718,40 @@
                 const trigger = bidangDropdown.querySelector('.dropdown-trigger');
                 if (!optionsContainer) return;
 
-                let html = `
-                    <button type="button" data-value="" class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium ${!filterBidang.value ? 'text-[#B11116] bg-red-50/70 font-semibold' : 'text-slate-700 hover:text-[#B11116] hover:bg-red-50/80'} flex items-center justify-between transition cursor-pointer">
-                        <span>Semua Bidang</span>
-                        <svg class="option-check ${!filterBidang.value ? '' : 'hidden'} w-4 h-4 text-[#B11116]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                    </button>
-                `;
+                optionsContainer.textContent = '';
+
+                const buildDropdownOption = (value, label, isSelected) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.value = value;
+                    btn.className = `dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium ${isSelected ? 'text-[#B11116] bg-red-50/70 font-semibold' : 'text-slate-700 hover:text-[#B11116] hover:bg-red-50/80'} flex items-center justify-between transition cursor-pointer`;
+
+                    const span = document.createElement('span');
+                    span.textContent = label;
+                    btn.appendChild(span);
+
+                    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    svg.setAttribute('class', `option-check ${isSelected ? '' : 'hidden'} w-4 h-4 text-[#B11116]`);
+                    svg.setAttribute('fill', 'currentColor');
+                    svg.setAttribute('viewBox', '0 0 20 20');
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('fill-rule', 'evenodd');
+                    path.setAttribute('d', 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z');
+                    path.setAttribute('clip-rule', 'evenodd');
+                    svg.appendChild(path);
+                    btn.appendChild(svg);
+
+                    return btn;
+                };
+
+                optionsContainer.appendChild(buildDropdownOption('', 'Semua Bidang', !filterBidang.value));
 
                 Array.from(filterBidang.options).forEach(opt => {
                     if (!opt.value) return;
-                    const isSelected = filterBidang.value === opt.value;
-                    html += `
-                        <button type="button" data-value="${opt.value}" class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium ${isSelected ? 'text-[#B11116] bg-red-50/70 font-semibold' : 'text-slate-700 hover:text-[#B11116] hover:bg-red-50/80'} flex items-center justify-between transition cursor-pointer">
-                            <span>${opt.textContent}</span>
-                            <svg class="option-check ${isSelected ? '' : 'hidden'} w-4 h-4 text-[#B11116]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                        </button>
-                    `;
+                    optionsContainer.appendChild(
+                        buildDropdownOption(opt.value, opt.textContent, filterBidang.value === opt.value)
+                    );
                 });
-
-                optionsContainer.innerHTML = html;
 
                 if (triggerLabel) {
                     triggerLabel.textContent = filterBidang.value || 'Semua Bidang';

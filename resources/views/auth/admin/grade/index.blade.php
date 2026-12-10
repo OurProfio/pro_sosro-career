@@ -74,7 +74,7 @@
             </div>
         </section>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between">
                 <div class="flex items-start justify-between">
                     <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-[#A6192E] shadow-2xs">
@@ -111,23 +111,6 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <div class="w-11 h-11 rounded-xl bg-red-50 text-[#A6192E] flex items-center justify-center shadow-2xs">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                        </svg>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-[#A6192E] border border-red-100">
-                        HRIS Sync
-                    </span>
-                </div>
-                <div class="mt-4">
-                    <div class="text-2xl font-bold text-[#A6192E] tracking-tight">THRM</div>
-                    <div class="text-xs font-bold text-slate-700 mt-0.5">Terhubung ke Modal Accepted</div>
-                    <p class="text-xs text-slate-500 mt-0.5">Otomatis mengisi APPLIED_GRADE &amp; JOBTITLE</p>
-                </div>
-            </div>
         </div>
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

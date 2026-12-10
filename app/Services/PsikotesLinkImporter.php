@@ -53,7 +53,7 @@ class PsikotesLinkImporter
                         continue;
                     }
 
-                    if (mb_strlen($value) > 255 || filter_var($value, FILTER_VALIDATE_URL) === false) {
+                    if (! $this->isValidHttpUrl($value)) {
                         $skipped++;
 
                         continue;
@@ -86,6 +86,18 @@ class PsikotesLinkImporter
         }
 
         return ['added' => $added, 'skipped' => $skipped + count($validLinks) - $added];
+    }
+
+    private function isValidHttpUrl(string $value): bool
+    {
+        if (mb_strlen($value) > 255 || filter_var($value, FILTER_VALIDATE_URL) === false) {
+            return false;
+        }
+
+        $scheme = strtolower((string) parse_url($value, PHP_URL_SCHEME));
+        $host = parse_url($value, PHP_URL_HOST);
+
+        return in_array($scheme, ['http', 'https'], true) && is_string($host) && $host !== '';
     }
 
     /**

@@ -17,6 +17,26 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ApplicantDocument extends Model
 {
     /**
+     * Daftar MIME type aman yang boleh ditampilkan secara inline di browser.
+     *
+     * @var list<string>
+     */
+    public const INLINE_MIME_TYPES = [
+        'application/pdf',
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+    ];
+
+    /**
+     * Periksa apakah MIME type aman untuk preview inline.
+     */
+    public static function isInlinePreviewSafe(string $mimeType): bool
+    {
+        return in_array(strtolower($mimeType), self::INLINE_MIME_TYPES, true);
+    }
+
+    /**
      * Definisi seluruh jenis dokumen kelengkapan calon karyawan.
      *
      * @var array<string, array{label: string, required: bool, mimes: list<string>, accept: string, max_kb: int, note: string}>

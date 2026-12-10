@@ -98,11 +98,14 @@ class AdminController extends Controller
             $adminData = [
                 'name' => $request->name,
                 'office_id' => $request->office_id,
-                'role' => $request->role,
             ];
 
-            if ($request->has('is_active')) {
-                $adminData['is_active'] = $request->boolean('is_active');
+            if ($admin->user_id !== auth()->id()) {
+                $adminData['role'] = $request->role;
+
+                if ($request->has('is_active')) {
+                    $adminData['is_active'] = $request->boolean('is_active');
+                }
             }
 
             $admin->update($adminData);

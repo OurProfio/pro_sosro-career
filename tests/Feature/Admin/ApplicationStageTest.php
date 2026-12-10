@@ -8,11 +8,13 @@ use App\Mail\MedicalCheckUpMail;
 use App\Mail\RejectedMail;
 use App\Models\Admin;
 use App\Models\Applicant;
+use App\Models\ApplicantEducation;
 use App\Models\Application;
 use App\Models\Job;
 use App\Models\Office;
 use App\Models\Stage;
 use App\Models\User;
+use Database\Seeders\ThrmListSchoolSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -176,6 +178,99 @@ it('sends the head office acceptance email for HO jobs', function () {
     ]);
     Mail::assertSent(AcceptedHOMail::class);
     Mail::assertNotSent(AcceptedKpwMail::class);
+});
+
+it('shows a warning notification with the custom school name when accepting an applicant with Other school', function () {
+    DB::table('thrm_list_school')->insert([
+        'EDU_ID' => ThrmListSchoolSeeder::OTHER_EDU_ID,
+        'EDU_CODE' => 'I2611100354',
+        'EDU_NAME' => 'Other',
+    ]);
+    DB::table('thrm_list_grade')->insert([
+        'GRADE_ID' => 1,
+        'GRADE_CODE' => 'G1',
+        'GRADE_LABEL' => 'Grade 1',
+    ]);
+
+    $job = Job::factory()->for(Office::factory()->headOffice())->create();
+    $application = Application::factory()->for($job)->create();
+    $superAdmin = Admin::factory()->create([
+        'role' => 'superadmin',
+        'office_id' => $job->office_id,
+    ])->user;
+
+    ApplicantEducation::create([
+        'applicant_id' => $application->applicant_id,
+        'degree_level' => 'S1',
+        'school_id' => ThrmListSchoolSeeder::OTHER_EDU_ID,
+        'institution_name' => 'Universitas Harapan Nusantara',
+        'major' => 'Teknik Informatika',
+        'state' => 'DKI Jakarta',
+        'gpa' => 3.75,
+        'entry_year' => 2019,
+        'graduation_year' => 2023,
+    ]);
+
+    $this->actingAs($superAdmin)
+        ->patch(route('application.updateStatus', $application), [
+            'status' => 'accepted',
+            'request_code' => 'RCR20261117299',
+            'position_id' => 42036,
+            'grade_id' => 1,
+            'start_date' => now()->addWeek()->toDateString(),
+            'work_address' => 'Graha Rekso Lt.8',
+        ])
+        ->assertSessionHasNoErrors()
+        ->assertSessionHas('info')
+        ->assertSessionHas(
+            'warning',
+            'Pelamar memilih sekolah "Other" (disinkronkan sebagai "Other" ke HRIS). Asal sekolah: Universitas Harapan Nusantara.'
+        );
+});
+
+it('does not show a warning notification when accepting an applicant with a standard school', function () {
+    DB::table('thrm_list_school')->insert([
+        'EDU_ID' => 1001,
+        'EDU_CODE' => 'UI001',
+        'EDU_NAME' => 'Universitas Indonesia',
+    ]);
+    DB::table('thrm_list_grade')->insert([
+        'GRADE_ID' => 1,
+        'GRADE_CODE' => 'G1',
+        'GRADE_LABEL' => 'Grade 1',
+    ]);
+
+    $job = Job::factory()->for(Office::factory()->headOffice())->create();
+    $application = Application::factory()->for($job)->create();
+    $superAdmin = Admin::factory()->create([
+        'role' => 'superadmin',
+        'office_id' => $job->office_id,
+    ])->user;
+
+    ApplicantEducation::create([
+        'applicant_id' => $application->applicant_id,
+        'degree_level' => 'S1',
+        'school_id' => 1001,
+        'institution_name' => 'Universitas Indonesia',
+        'major' => 'Manajemen',
+        'state' => 'DKI Jakarta',
+        'gpa' => 3.75,
+        'entry_year' => 2019,
+        'graduation_year' => 2023,
+    ]);
+
+    $this->actingAs($superAdmin)
+        ->patch(route('application.updateStatus', $application), [
+            'status' => 'accepted',
+            'request_code' => 'RCR20261117298',
+            'position_id' => 42036,
+            'grade_id' => 1,
+            'start_date' => now()->addWeek()->toDateString(),
+            'work_address' => 'Graha Rekso Lt.8',
+        ])
+        ->assertSessionHasNoErrors()
+        ->assertSessionHas('info')
+        ->assertSessionMissing('warning');
 });
 
 it('sends the KPW acceptance email for KPW jobs', function () {

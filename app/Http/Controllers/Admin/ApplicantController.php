@@ -179,19 +179,17 @@ class ApplicantController extends Controller
 
         abort_unless(Storage::disk('local')->exists($document->file_path), 404);
 
-        if ($request->boolean('download')) {
-            return Storage::disk('local')->download(
-                $document->file_path,
-                $document->original_name,
-                ['Content-Type' => $document->mime_type]
-            );
+        $mimeType = Storage::disk('local')->mimeType($document->file_path) ?: 'application/octet-stream';
+        $headers = [
+            'Content-Type' => $mimeType,
+            'X-Content-Type-Options' => 'nosniff',
+        ];
+
+        if ($request->boolean('download') || ! ApplicantDocument::isInlinePreviewSafe($mimeType)) {
+            return Storage::disk('local')->download($document->file_path, $document->original_name, $headers);
         }
 
-        return Storage::disk('local')->response(
-            $document->file_path,
-            $document->original_name,
-            ['Content-Type' => $document->mime_type]
-        );
+        return Storage::disk('local')->response($document->file_path, $document->original_name, $headers);
     }
 
     /**

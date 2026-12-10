@@ -45,6 +45,11 @@ class ApplicantFamilyController extends Controller
     {
         $applicant = auth()->user()->applicant;
 
+        if (! $applicant) {
+            return redirect()->route('biodata.create')
+                ->with('warning', 'Silakan lengkapi data personal terlebih dahulu.');
+        }
+
         $educationMap = DB::table('thrm_education')
             ->get(['EDUTYPE_ID', 'EDUTYPE_NAME_ID', 'EDUTYPE_NAME_EN'])
             ->keyBy('EDUTYPE_ID');

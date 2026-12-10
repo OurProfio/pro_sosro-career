@@ -52,6 +52,11 @@ class ApplicantWorkExprienceController extends Controller
     {
         $applicant = auth()->user()->applicant;
 
+        if (! $applicant) {
+            return redirect()->route('biodata.create')
+                ->with('warning', 'Silakan lengkapi data personal terlebih dahulu.');
+        }
+
         DB::transaction(function () use ($request, $applicant) {
             $applicant->update([
                 'is_completed' => true,

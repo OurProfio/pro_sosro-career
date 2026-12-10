@@ -158,17 +158,15 @@ class JobController extends Controller
         $isSuperAdmin = $admin?->role === 'superadmin';
 
         abort_unless($job->isManageableBy($admin), 403, 'Akses tidak diizinkan untuk kantor cabang lain.');
+        abort_if($job->status === 'nonaktif', 403, 'Lowongan yang sudah ditutup tidak dapat diperbarui.');
 
         $data = $request->validated();
+        unset($data['status']);
 
         if ($admin && ! $isSuperAdmin && $admin->office_id) {
             $admin->loadMissing('office');
             $data['office_id'] = $admin->office_id;
             $data['location'] = $admin->office?->defaultLocation() ?? $data['location'];
-        }
-
-        if (! isset($data['status'])) {
-            $data['status'] = $job->status;
         }
 
         $job->update($data);

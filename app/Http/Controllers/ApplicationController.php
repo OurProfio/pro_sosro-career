@@ -6,11 +6,13 @@ use App\Http\Requests\StoreApplicationRequest;
 use App\Http\Requests\UpdateApplicationStageRequest;
 use App\Http\Requests\UpdateApplicationStatusRequest;
 use App\Mail\UserConfirmationMail;
+use App\Models\Applicant;
 use App\Models\Application;
 use App\Models\Job;
 use App\Services\ApplicationNotificationService;
 use App\Services\HrisTransferService;
 use Carbon\Carbon;
+use Database\Seeders\ThrmListSchoolSeeder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 
@@ -64,34 +66,46 @@ class ApplicationController extends Controller
             return redirect()->back()->with('error', 'Lowongan pekerjaan ini sudah tidak aktif.');
         }
 
-        $existingApplication = Application::where('applicant_id', auth()->user()->applicant->id)
-            ->where('job_id', $job->id)
-            ->first();
+        $applicantId = auth()->user()->applicant->id;
 
-        if ($existingApplication) {
-            if ($existingApplication->status === 'rejected') {
-                return redirect()->back()->with('error', 'Anda sebelumnya telah melamar posisi ini dan tidak terpilih.');
+        $errorMessage = DB::transaction(function () use ($applicantId, $job): ?string {
+            Applicant::whereKey($applicantId)->lockForUpdate()->firstOrFail();
+
+            $existingApplication = Application::where('applicant_id', $applicantId)
+                ->where('job_id', $job->id)
+                ->first();
+
+            if ($existingApplication) {
+                if ($existingApplication->status === 'rejected') {
+                    return 'Anda sebelumnya telah melamar posisi ini dan tidak terpilih.';
+                }
+
+                if ($existingApplication->status === 'cancelled') {
+                    return 'Anda sebelumnya telah membatalkan lamaran untuk posisi ini.';
+                }
+
+                return 'Anda sudah melamar posisi pekerjaan ini.';
             }
 
-            if ($existingApplication->status === 'cancelled') {
-                return redirect()->back()->with('error', 'Anda sebelumnya telah membatalkan lamaran untuk posisi ini.');
+            $activeApplicationsCount = Application::where('applicant_id', $applicantId)
+                ->whereNotIn('status', ['rejected', 'cancelled'])
+                ->count();
+
+            if ($activeApplicationsCount >= 3) {
+                return 'Anda sudah mencapai batas maksimal 3 lamaran aktif yang sedang berjalan.';
             }
 
-            return redirect()->back()->with('error', 'Anda sudah melamar posisi pekerjaan ini.');
+            Application::create([
+                'applicant_id' => $applicantId,
+                'job_id' => $job->id,
+            ]);
+
+            return null;
+        });
+
+        if ($errorMessage !== null) {
+            return redirect()->back()->with('error', $errorMessage);
         }
-
-        $activeApplicationsCount = Application::where('applicant_id', auth()->user()->applicant->id)
-            ->whereNotIn('status', ['rejected', 'cancelled'])
-            ->count();
-
-        if ($activeApplicationsCount >= 3) {
-            return redirect()->back()->with('error', 'Anda sudah mencapai batas maksimal 3 lamaran aktif yang sedang berjalan.');
-        }
-
-        Application::create([
-            'applicant_id' => auth()->user()->applicant->id,
-            'job_id' => $job->id,
-        ]);
 
         return redirect()->route('applications.index')->with('success', 'Berhasil melamar pekerjaan.');
     }
@@ -162,7 +176,7 @@ class ApplicationController extends Controller
 
             $application->update(['status' => $newStatus]);
 
-            $application->load(['stage', 'applicant.user', 'job.office']);
+            $application->load(['stage', 'applicant.user', 'applicant.educations', 'job.office']);
 
             $mailable = $notificationService->sendStatusNotification($application, $validatedData);
         });
@@ -175,7 +189,26 @@ class ApplicationController extends Controller
             $message .= ' Email notifikasi telah dikirim ke pelamar.';
         }
 
-        return redirect()->back()->with('info', $message);
+        $redirect = redirect()->back()->with('info', $message);
+
+        if ($newStatus === 'accepted') {
+            $otherSchools = $application->applicant?->educations
+                ?->filter(fn ($education) => (int) $education->school_id === ThrmListSchoolSeeder::OTHER_EDU_ID)
+                ->pluck('institution_name')
+                ->map(fn ($name) => trim((string) $name))
+                ->filter()
+                ->unique()
+                ->values() ?? collect();
+
+            if ($otherSchools->isNotEmpty()) {
+                $redirect->with(
+                    'warning',
+                    'Pelamar memilih sekolah "Other" (disinkronkan sebagai "Other" ke HRIS). Asal sekolah: '.$otherSchools->implode(', ').'.'
+                );
+            }
+        }
+
+        return $redirect;
     }
 
     /**

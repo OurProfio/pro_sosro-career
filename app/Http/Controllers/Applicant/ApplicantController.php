@@ -10,7 +10,9 @@ use App\Models\ApplicantExpectation;
 use App\Models\ApplicantInterest;
 use App\Models\ApplicantWorkExprience;
 use App\Models\Division;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ApplicantController extends Controller
 {
@@ -62,17 +64,20 @@ class ApplicantController extends Controller
      */
     public function store(StoreApplicantRequest $request)
     {
-        DB::transaction(function () use ($request) {
+        $created = DB::transaction(function () use ($request): bool {
+            $user = User::whereKey(auth()->id())->lockForUpdate()->firstOrFail();
+
+            if ($user->applicant()->exists()) {
+                return false;
+            }
+
             $validated = $request->validated();
-            $validated['user_id'] = auth()->user()->id;
+            $validated['user_id'] = $user->id;
+            $validated['email'] = $user->email;
 
             $applicant = Applicant::create($validated + [
                 'photo_url' => $request->file('photo') ? $request->file('photo')->store('applicants', 'public') : null,
             ]);
-
-            if (! empty($validated['email']) && auth()->user()->email !== $validated['email']) {
-                auth()->user()->update(['email' => $validated['email']]);
-            }
 
             ApplicantInterest::updateOrCreate(
                 ['applicant_id' => $applicant->id],
@@ -95,7 +100,13 @@ class ApplicantController extends Controller
                     'gross_netto' => 'Gross',
                 ]);
             }
+
+            return true;
         });
+
+        if (! $created) {
+            return redirect()->route('biodata.index')->with('warning', 'Biodata Anda sudah terdaftar. Silakan perbarui melalui halaman edit biodata.');
+        }
 
         return redirect()->route('biodata.family.create')->with('success', 'Berhasil menambahkan biodata pelamar.');
     }
@@ -131,11 +142,16 @@ class ApplicantController extends Controller
      */
     public function update(UpdateApplicantRequest $request, Applicant $applicant)
     {
-        DB::transaction(function () use ($request, $applicant) {
+        $oldPhotoPath = $applicant->photo_url;
+        $newPhotoUploaded = false;
+
+        DB::transaction(function () use ($request, $applicant, &$newPhotoUploaded) {
             $validated = $request->validated();
+            $validated['email'] = $applicant->user?->email ?? auth()->user()->email;
 
             if ($request->hasFile('photo')) {
                 $validated['photo_url'] = $request->file('photo')->store('applicants', 'public');
+                $newPhotoUploaded = true;
             }
 
             if (($validated['marital_status'] ?? null) === 'single') {
@@ -151,10 +167,6 @@ class ApplicantController extends Controller
                             ->orWhereIn('relationship', ['spouse', 'child', 'father_in_law', 'mother_in_law']);
                     })
                     ->delete();
-            }
-
-            if (! empty($validated['email']) && $applicant->user && $applicant->user->email !== $validated['email']) {
-                $applicant->user->update(['email' => $validated['email']]);
             }
 
             if ($request->has('division_preferences')) {
@@ -176,6 +188,10 @@ class ApplicantController extends Controller
                 ]
             );
         });
+
+        if ($newPhotoUploaded && filled($oldPhotoPath) && $oldPhotoPath !== $applicant->fresh()?->photo_url && Storage::disk('public')->exists($oldPhotoPath)) {
+            Storage::disk('public')->delete($oldPhotoPath);
+        }
 
         $redirectStep = $request->input('redirect_step', 'family');
         $targetRoute = match ($redirectStep) {

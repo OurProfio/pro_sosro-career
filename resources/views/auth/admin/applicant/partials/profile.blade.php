@@ -120,7 +120,7 @@
                     </div>
                     @if ($applicant->email)
                         <button class="text-slate-400 hover:text-[#9b1b1f] transition-colors p-0.5"
-                            onclick="navigator.clipboard.writeText('{{ $applicant->email }}')" title="Salin Email" type="button">
+                            data-copy="{{ $applicant->email }}" onclick="navigator.clipboard.writeText(this.dataset.copy)" title="Salin Email" type="button">
                             <x-icon name="content_copy" class="text-[14px]" />
                         </button>
                     @endif
@@ -182,7 +182,7 @@
                         </span>
                         @if ($applicant->nik)
                             <button class="text-slate-400 hover:text-slate-700"
-                                onclick="navigator.clipboard.writeText('{{ $applicant->nik }}')" title="Salin NIK" type="button">
+                                data-copy="{{ $applicant->nik }}" onclick="navigator.clipboard.writeText(this.dataset.copy)" title="Salin NIK" type="button">
                                 <x-icon name="content_copy" class="text-[13px]" />
                             </button>
                         @endif

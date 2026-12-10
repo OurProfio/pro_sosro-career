@@ -11,191 +11,206 @@
     class="{{ $isTransparentNav ? 'fixed top-0 inset-x-0 z-50 max-w-[1900px] mx-auto transition-all duration-300 bg-transparent' : 'sticky top-0 z-50 w-full bg-[#B11116] shadow-md' }}">
     <nav class="px-6 md:px-16 py-3.5 text-white">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-        <a href="{{ route('guest.index') }}" class="flex items-center gap-2 group transition-transform active:scale-95">
-            <img src="{{ asset('assets/images/sgs-logo-white.svg') }}?v=2" alt="Logo Sinar Sosro Gunung Slamat" class="h-10 md:h-11 object-contain drop-shadow-sm">
-        </a>
+            <a href="{{ route('guest.index') }}"
+                class="flex items-center gap-2 group transition-transform active:scale-95">
+                <img src="{{ asset('assets/images/sgs-logo-white.svg') }}?v=2" alt="Logo Sinar Sosro Gunung Slamat"
+                    class="h-10 md:h-11 object-contain drop-shadow-sm">
+            </a>
 
-        <div class="hidden lg:flex items-center gap-8 text-sm font-semibold tracking-wide">
-            <a href="{{ route('guest.index') }}#beranda" data-i18n-key="nav_home"
-                class="py-1 border-b-2 {{ $isHome ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
-                Beranda
-            </a>
-            <a href="{{ route('guest.tentang') }}" data-i18n-key="nav_about"
-                class="py-1 border-b-2 {{ $isTentang ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
-                Tentang
-            </a>
-            <a href="{{ route('guest.program') }}" data-i18n-key="nav_program"
-                class="py-1 border-b-2 {{ $isProgram ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
-                Program
-            </a>
-            <a href="{{ route('guest.lowongan') }}" data-i18n-key="nav_vacancies"
-                class="py-1 border-b-2 {{ $isLowongan ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
-                Lowongan
-            </a>
-            <a href="{{ route('guest.kontak') }}" data-i18n-key="nav_contact"
-                class="py-1 border-b-2 {{ $isKontak ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
-                Kontak
-            </a>
-        </div>
+            <div class="hidden lg:flex items-center gap-8 text-sm font-semibold tracking-wide">
+                <a href="{{ route('guest.index') }}#beranda" data-i18n-key="nav_home"
+                    class="py-1 border-b-2 {{ $isHome ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
+                    Beranda
+                </a>
+                <a href="{{ route('guest.tentang') }}" data-i18n-key="nav_about"
+                    class="py-1 border-b-2 {{ $isTentang ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
+                    Tentang
+                </a>
+                <a href="{{ route('guest.program') }}" data-i18n-key="nav_program"
+                    class="py-1 border-b-2 {{ $isProgram ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
+                    Program
+                </a>
+                <a href="{{ route('guest.lowongan') }}" data-i18n-key="nav_vacancies"
+                    class="py-1 border-b-2 {{ $isLowongan ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
+                    Lowongan
+                </a>
+                <a href="{{ route('guest.kontak') }}" data-i18n-key="nav_contact"
+                    class="py-1 border-b-2 {{ $isKontak ? 'border-white text-white' : 'border-transparent text-white/80 hover:text-white hover:border-white/40' }} transition-all duration-200 drop-shadow-sm">
+                    Kontak
+                </a>
+            </div>
 
-        <div class="flex items-center space-x-4">
-            <div class="relative" data-lang-menu-root>
-                <button type="button" data-lang-menu-toggle aria-haspopup="true" aria-expanded="false" id="lang-menu-btn"
-                    class="inline-flex items-center gap-2 px-3 py-1.5 md:px-3.5 md:py-2 rounded-full transition-all duration-300 text-sm font-semibold text-white hover:cursor-pointer {{ $isTransparentNav ? 'bg-transparent border border-white/20 hover:border-white/40' : 'bg-black/20 hover:bg-black/30 border border-white/20' }}">
-                    <span id="current-lang-flag" class="inline-block w-5 h-3.5 rounded-[2px] overflow-hidden shadow-xs border border-white/30 bg-white shrink-0">
-                        <span class="block h-1.75 bg-red-600"></span>
-                        <span class="block h-1.75 bg-white"></span>
-                    </span>
-                    <span id="current-lang-label" class="font-semibold tracking-wider text-sm drop-shadow-sm">ID</span>
-                    <svg class="w-4 h-4 text-white/90 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                    </svg>
-                </button>
-
-                <div data-lang-menu hidden
-                    class="absolute right-0 mt-2 w-40 bg-white rounded-2xl shadow-2xl py-2 z-[70] border border-gray-100 overflow-hidden text-sm font-semibold text-gray-700">
-                    <button type="button" onclick="setLanguage('id')"
-                        class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 hover:text-[#B11116] transition text-left cursor-pointer">
-                        <span class="inline-block w-5 h-3.5 rounded-[2px] overflow-hidden border border-gray-300 bg-white shrink-0 shadow-xs">
+            <div class="flex items-center space-x-4">
+                <div class="relative" data-lang-menu-root>
+                    <button type="button" data-lang-menu-toggle aria-haspopup="true" aria-expanded="false"
+                        id="lang-menu-btn"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 md:px-3.5 md:py-2 rounded-full transition-all duration-300 text-sm font-semibold text-white hover:cursor-pointer {{ $isTransparentNav ? 'bg-transparent border border-white/20 hover:border-white/40' : 'bg-black/20 hover:bg-black/30 border border-white/20' }}">
+                        <span id="current-lang-flag"
+                            class="inline-block w-5 h-3.5 rounded-[2px] overflow-hidden shadow-xs border border-white/30 bg-white shrink-0">
                             <span class="block h-1.75 bg-red-600"></span>
                             <span class="block h-1.75 bg-white"></span>
                         </span>
-                        <span class="font-semibold">Indonesia</span>
+                        <span id="current-lang-label"
+                            class="font-semibold tracking-wider text-sm drop-shadow-sm">ID</span>
+                        <svg class="w-4 h-4 text-white/90 transition-transform duration-200" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                clip-rule="evenodd" />
+                        </svg>
                     </button>
-                    <button type="button" onclick="setLanguage('en')"
-                        class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 hover:text-[#B11116] transition text-left cursor-pointer">
-                        <span class="inline-block w-5 h-3.5 rounded-[2px] overflow-hidden border border-gray-300 shrink-0 shadow-xs">
-                            <svg class="w-full h-full block" viewBox="0 0 60 36">
-                                <clipPath id="uk-clip-menu"><rect width="60" height="36" /></clipPath>
-                                <g clip-path="url(#uk-clip-menu)">
-                                    <path d="M0,0 v36 h60 v-36 z" fill="#012169" />
-                                    <path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6" />
-                                    <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3" />
-                                    <path d="M30,0 v36 M0,18 h60" stroke="#fff" stroke-width="10" />
-                                    <path d="M30,0 v36 M0,18 h60" stroke="#C8102E" stroke-width="6" />
-                                </g>
-                            </svg>
-                        </span>
-                        <span class="font-semibold">English</span>
-                    </button>
-                </div>
-            </div>
 
-            @if (auth()->check())
-            @php
-                $user = auth()->user();
-                $applicant = $user->applicant;
-                $admin = $user->admin;
-
-                $accountRole = $admin ? 'Admin' : 'Pelamar';
-
-                if ($admin?->name) {
-                    $accountDisplayName = $admin->name;
-                } elseif ($applicant?->name) {
-                    $accountDisplayName = $applicant->name;
-                } else {
-                    $emailName = explode('@', $user->email)[0] ?? 'Pelamar';
-                    $accountDisplayName = ucwords(str_replace(['.', '_', '-'], ' ', $emailName));
-                }
-
-                $avatarInitial = strtoupper(substr($accountDisplayName, 0, 1));
-            @endphp
-
-            <div class="relative" data-account-menu-root>
-                <button type="button" data-account-menu-toggle aria-haspopup="true" aria-expanded="false" aria-controls="account-menu"
-                    class="flex items-center space-x-3 bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/10 p-1.5 pl-4 pr-1.5 rounded-full transition-all duration-300 focus:outline-none group shadow-sm hover:cursor-pointer">
-
-                    <div class="text-right hidden sm:block">
-                        <p class="text-[11px] font-semibold text-white tracking-wide leading-none mb-1 drop-shadow-sm">
-                            {{ $accountDisplayName }}
-                        </p>
-                        <p
-                            class="text-[9px] font-medium text-gray-200/80 leading-none truncate max-w-[130px] drop-shadow-sm">
-                            {{ $accountRole }}
-                        </p>
-                    </div>
-
-                    <div
-                        class="h-8 w-8 rounded-full bg-red-600 text-white flex items-center justify-center font-semibold shadow-md border border-white/20 transition group-hover:scale-105 group-active:scale-95">
-                        {{ $avatarInitial }}
-                    </div>
-                </button>
-
-                <div id="account-menu" data-account-menu hidden
-                    class="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-2xl py-2 z-[70] border border-gray-100 overflow-hidden">
-
-                    <div class="px-4 py-3 border-b border-gray-50 mb-1">
-                        <p class="text-sm font-semibold text-gray-900 truncate">{{ $accountDisplayName }}</p>
-                        <p class="text-[10px] text-gray-500 truncate">{{ Auth::user()->email }}</p>
-                    </div>
-
-                    @if ($admin || $user->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}"
-                            class="group flex items-center px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-red-50 transition">
-                            <div
-                                class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center mr-3 group-hover:bg-gray-200 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                                    class="size-4 text-[#B11116]">
-                                    <path fill-rule="evenodd"
-                                        d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z"
-                                        clip-rule="evenodd" />
+                    <div data-lang-menu hidden
+                        class="absolute right-0 mt-2 w-40 bg-white rounded-2xl shadow-2xl py-2 z-[70] border border-gray-100 overflow-hidden text-sm font-semibold text-gray-700">
+                        <button type="button" onclick="setLanguage('id')"
+                            class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 hover:text-[#B11116] transition text-left cursor-pointer">
+                            <span
+                                class="inline-block w-5 h-3.5 rounded-[2px] overflow-hidden border border-gray-300 bg-white shrink-0 shadow-xs">
+                                <span class="block h-1.75 bg-red-600"></span>
+                                <span class="block h-1.75 bg-white"></span>
+                            </span>
+                            <span class="font-semibold">Indonesia</span>
+                        </button>
+                        <button type="button" onclick="setLanguage('en')"
+                            class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 hover:text-[#B11116] transition text-left cursor-pointer">
+                            <span
+                                class="inline-block w-5 h-3.5 rounded-[2px] overflow-hidden border border-gray-300 shrink-0 shadow-xs">
+                                <svg class="w-full h-full block" viewBox="0 0 60 36">
+                                    <clipPath id="uk-clip-menu">
+                                        <rect width="60" height="36" />
+                                    </clipPath>
+                                    <g clip-path="url(#uk-clip-menu)">
+                                        <path d="M0,0 v36 h60 v-36 z" fill="#012169" />
+                                        <path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="6" />
+                                        <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3" />
+                                        <path d="M30,0 v36 M0,18 h60" stroke="#fff" stroke-width="10" />
+                                        <path d="M30,0 v36 M0,18 h60" stroke="#C8102E" stroke-width="6" />
+                                    </g>
                                 </svg>
+                            </span>
+                            <span class="font-semibold">English</span>
+                        </button>
+                    </div>
+                </div>
+
+                @if (auth()->check())
+                    @php
+                        $user = auth()->user();
+                        $applicant = $user->applicant;
+                        $admin = $user->admin;
+
+                        $accountRole = $admin ? 'Admin' : 'Pelamar';
+
+                        if ($admin?->name) {
+                            $accountDisplayName = $admin->name;
+                        } elseif ($applicant?->name) {
+                            $accountDisplayName = $applicant->name;
+                        } else {
+                            $emailName = explode('@', $user->email)[0] ?? 'Pelamar';
+                            $accountDisplayName = ucwords(str_replace(['.', '_', '-'], ' ', $emailName));
+                        }
+
+                        $avatarInitial = strtoupper(substr($accountDisplayName, 0, 1));
+                    @endphp
+
+                    <div class="relative" data-account-menu-root>
+                        <button type="button" data-account-menu-toggle aria-haspopup="true" aria-expanded="false"
+                            aria-controls="account-menu"
+                            class="flex items-center space-x-3 bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/10 p-1.5 pl-4 pr-1.5 rounded-full transition-all duration-300 focus:outline-none group shadow-sm hover:cursor-pointer">
+
+                            <div class="text-right hidden sm:block">
+                                <p
+                                    class="text-[11px] font-semibold text-white tracking-wide leading-none mb-1 drop-shadow-sm">
+                                    {{ $accountDisplayName }}
+                                </p>
+                                <p
+                                    class="text-[9px] font-medium text-gray-200/80 leading-none truncate max-w-[130px] drop-shadow-sm">
+                                    {{ $accountRole }}
+                                </p>
                             </div>
-                            Dashboard Admin
+
+                            <div
+                                class="h-8 w-8 rounded-full bg-red-600 text-white flex items-center justify-center font-semibold shadow-md border border-white/20 transition group-hover:scale-105 group-active:scale-95">
+                                {{ $avatarInitial }}
+                            </div>
+                        </button>
+
+                        <div id="account-menu" data-account-menu hidden
+                            class="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-2xl py-2 z-[70] border border-gray-100 overflow-hidden">
+
+                            <div class="px-4 py-3 border-b border-gray-50 mb-1">
+                                <p class="text-sm font-semibold text-gray-900 truncate">{{ $accountDisplayName }}</p>
+                                <p class="text-[10px] text-gray-500 truncate">{{ Auth::user()->email }}</p>
+                            </div>
+
+                            @if ($admin || $user->role === 'admin')
+                                <a href="{{ route('admin.dashboard') }}"
+                                    class="group flex items-center px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-red-50 transition">
+                                    <div
+                                        class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center mr-3 group-hover:bg-gray-200 transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                                            class="size-4 text-[#B11116]">
+                                            <path fill-rule="evenodd"
+                                                d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    Dashboard Admin
+                                </a>
+                            @else
+                                <a href="{{ route('applicant.dashboard') }}"
+                                    class="group flex items-center px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-red-50 transition">
+                                    <div
+                                        class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center mr-3 group-hover:bg-gray-200 transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                                            class="size-4 text-[#B11116]">
+                                            <path fill-rule="evenodd"
+                                                d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    Dashboard Pelamar
+                                </a>
+                            @endif
+
+                            <hr class="my-1 border-gray-50">
+
+                            <form method="POST" action="{{ route('auth.logout') }}">
+                                @csrf
+                                <button type="submit"
+                                    class="group flex items-center w-full px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 transition text-left hover:cursor-pointer">
+                                    <div
+                                        class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center mr-3 group-hover:bg-red-100 transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-log-out w-4">
+                                            <path d="m16 17 5-5-5-5" />
+                                            <path d="M21 12H9" />
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                        </svg>
+                                    </div>
+                                    Keluar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    @if (request()->routeIs('admin.login'))
+                        {{-- Di halaman login admin, tombol tidak ditampilkan agar bersih dan fokus --}}
+                    @elseif (request()->routeIs('guest.login'))
+                        <a href="{{ route('guest.register') }}" data-i18n-key="btn_register"
+                            class="px-6 py-2 bg-white text-red-700 font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95">
+                            Daftar
                         </a>
                     @else
-                        <a href="{{ route('applicant.dashboard') }}"
-                            class="group flex items-center px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-red-50 transition">
-                            <div
-                                class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center mr-3 group-hover:bg-gray-200 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                                    class="size-4 text-[#B11116]">
-                                    <path fill-rule="evenodd"
-                                        d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z"
-                                        clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            Dashboard Pelamar
+                        <a href="{{ route('guest.login') }}" data-i18n-key="btn_login"
+                            class="px-6 py-2 bg-white text-red-700 font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95">
+                            Masuk
                         </a>
                     @endif
-
-                    <hr class="my-1 border-gray-50">
-
-                    <form method="POST" action="{{ route('auth.logout') }}">
-                        @csrf
-                        <button type="submit"
-                            class="group flex items-center w-full px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 transition text-left hover:cursor-pointer">
-                            <div
-                                class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center mr-3 group-hover:bg-red-100 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out w-4">
-                                    <path d="m16 17 5-5-5-5" />
-                                    <path d="M21 12H9" />
-                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                                </svg>
-                            </div>
-                            Keluar
-                        </button>
-                    </form>
-                </div>
+                @endif
             </div>
-        @else
-            @if (request()->routeIs('admin.login'))
-                {{-- Di halaman login admin, tombol tidak ditampilkan agar bersih dan fokus --}}
-            @elseif (request()->routeIs('guest.login'))
-                <a href="{{ route('guest.register') }}" data-i18n-key="btn_register"
-                    class="px-6 py-2 bg-white text-red-700 font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95">
-                    Daftar
-                </a>
-            @else
-                <a href="{{ route('guest.login') }}" data-i18n-key="btn_login"
-                    class="px-6 py-2 bg-white text-red-700 font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95">
-                    Masuk
-                </a>
-            @endif
-        @endif
-    </div>
         </div>
     </nav>
 </header>
@@ -511,7 +526,7 @@
         // Beranda Nilai Perusahaan
         'Filosofi dan Nilai Perusahaan': 'Company Philosophy and Values',
         'Nilai Perusahaan': 'Company Values',
-        'Bekerja dengan jujur dan niat yang lurus, karena hasil yang baik selalu berawal dari cara kerja yang benar.': 'Working with honesty and sincere intentions, because great results always start from doing things the right way.',
+        'Setiap pekerjaan berawal dari niat yang baik dan dijalankan dengan cara yang benar, karena dari situlah hasil yang baik lahir.': 'Every task begins with good intentions and is carried out the right way, because that is where great results are born.',
         'Bertanggung jawab atas setiap tugas, menjaga kepercayaan yang diberikan, dan peduli pada kualitas produk yang sampai ke konsumen.': 'Taking responsibility for every task, upholding the trust given, and caring about the quality of products reaching consumers.',
         'Punya tekad dan rencana yang jelas, tekun saat menghadapi kesulitan, teliti dalam bekerja, dan berpegang pada iman.': 'Having clear determination and plans, persevering through challenges, working with precision, and holding firmly to faith.',
         'Rendah hati dalam bersikap, terbuka untuk belajar dari siapa pun, dan menghargai setiap orang yang bekerja bersama kita.': 'Staying humble in attitude, open to learning from anyone, and respecting every person who works alongside us.',
@@ -582,7 +597,8 @@
         'Apa Kata Karyawan Kami?': 'What Do Our Employees Say?',
         '“Lingkungan kerja yang produktif, dimana atasan dan rekan kerja sangat mensupport terhadap perkembangan kemampuan kinerja saya serta komunikasi yang terjalin dengan sangat baik.”': '“A productive work environment where supervisors and colleagues strongly support my performance growth, backed by excellent communication.”',
         '“Bangga menjadi bagian dari PT Sinar Sosro Gunung Slamat (SGS) dimana PT Sinar Sosro Gunung Slamat salah satu perusahaan pelopor teh nomor satu di Indonesia.”': '“Proud to be part of PT Sinar Sosro Gunung Slamat (SGS), Indonesia\'s number one pioneering tea company.”',
-        '“Budaya kerja kekeluargaan yang hangat serta kesempatan kolaborasi lintas divisi membuat saya terus bertumbuh dan bangga berkarya bersama PT Sinar Sosro Gunung Slamat.”': '“A warm family-like work culture and cross-division collaboration opportunities keep me growing and proud to work at PT Sinar Sosro Gunung Slamat.”',
+        '“Bergabung di SGS dengan filosofi "Niat Baik Hasil Baik" membantu saya menerapkan prinsip ini di dunia FMCG. Budaya kekeluargaan di SGS juga memudahkan adaptasi di lingkungan yang baru.”': '“Joining SGS with the "Niat Baik Hasil Baik" philosophy helped me apply this principle in the FMCG world. The family culture at SGS also makes adapting to a new environment much easier.”',
+        '“Budaya kebersamaan yang menjunjung tinggi nilai Niat Baik Hasil Baik yang menjadi landasan utama dalam etos bekerja dan berkarya di PT Sinar Sosro Gunung Slamat.”': '“A culture of togetherness that upholds the value of Niat Baik Hasil Baik serves as the main foundation of our work ethic and dedication at PT Sinar Sosro Gunung Slamat.”',
 
         // Program Page Banner, Map, Accordion & Testimoni
         'Mencetak Pemimpin Masa Depan Sosro': 'Shaping Sosro\'s Future Leaders',
@@ -626,6 +642,7 @@
         'Menjalani magang di PT Sinar Sosro Gunung Slamat menjadi pengalaman berharga untuk belajar dan berkembang. Saya belajar tentang pentingnya komunikasi, kerja sama lintas divisi, serta keberanian dalam mengambil tanggung jawab. Dukungan tim dan lingkungan kerja yang suportif, termasuk melalui sesi tea time bulanan bersama pembicara inspiratif, semakin memperluas wawasan saya. Terima kasih telah memberikan kesempatan untuk mencoba, belajar, dan bertumbuh.': 'Interning at PT Sinar Sosro Gunung Slamat has been a valuable experience for learning and growth. I learned the importance of communication, cross-division collaboration, and the courage to take on responsibility. Team support and a supportive work environment, including monthly tea time sessions with inspiring speakers, further broadened my perspective. Thank you for giving me the opportunity to try, learn, and grow.',
         'Lingkungan kerja yang berjalan dengan data dan pengalaman profesional, serta mengedepankan komunikasi dan memberikan kesempatan belajar yang luas.': 'A work environment driven by data and professional experience, prioritizing communication and offering broad learning opportunities.',
         'Banyak sekali hal baru yang saya pelajari selama di sini. Lingkungan pekerjaan yang sangat suportif, seru, dan baik serta mentor saya yang sangat sabar dalam mengajari dan menjawab setiap pertanyaan saya saat saya merasa kesulitan. Tidak hanya itu, saya diajarkan banyak hal, tidak hanya perihal yang gampang tetapi juga pekerjaan atau perihal yang kompleks. Hal tersebut membuat saya merasa sangat terdukung dan berkembang selama menjalani internship di sini.': 'I learned so many new things during my time here. The work environment is very supportive, fun, and kind, and my mentor was very patient in teaching and answering every question whenever I faced difficulties. Beyond that, I was taught a wide range of tasks—not just simple ones, but also complex work. All of this made me feel truly supported and helped me grow throughout my internship here.',
+        'Merupakan pengalaman yang berharga untuk saya karena pernah menjadi bagian dari keluarga SGS. Lingkungannya sangat suportif dan saya telah mendapatkan banyak pelajaran berharga selama melaksanakan magang di sini.': 'It has been a valuable experience for me to be part of the SGS family. The environment is very supportive, and I gained many precious lessons during my internship here.',
         '"Terjun langsung ke pasar membuat saya paham teknik negosiasi, pengelolaan outlet, dan ritme distribusi FMCG yang sesungguhnya."': '"Going directly into the market helped me understand negotiation techniques, outlet management, and real FMCG distribution rhythms."',
         '"Pendampingan supervisor lapangan sangat membantu saya berkembang dari nol hingga percaya diri mencapai target tim."': '"Guidance from field supervisors helped me grow from scratch into confidently achieving team targets."',
         '"Setiap hari selalu ada tantangan baru dan kesempatan belajar cara membangun relasi jangka panjang dengan mitra."': '"Every day brings new challenges and opportunities to learn how to build long-term relationships with partners."',
@@ -728,7 +745,8 @@
         while ((node = walker.nextNode())) {
             const parent = node.parentElement;
             if (!parent) continue;
-            if (parent.closest('script, style, [data-i18n-key], [data-i18n-html-locked="1"], [data-no-translate="1"]')) continue;
+            if (parent.closest('script, style, [data-i18n-key], [data-i18n-html-locked="1"], [data-no-translate="1"]'))
+                continue;
 
             if (node.__origText === undefined) {
                 node.__origText = node.nodeValue;
@@ -785,10 +803,13 @@
                         </g>
                     </svg>
                 `;
-                flagContainer.className = 'inline-block w-5 h-3.5 rounded-[2px] overflow-hidden border border-white/40 shrink-0 shadow-xs';
+                flagContainer.className =
+                    'inline-block w-5 h-3.5 rounded-[2px] overflow-hidden border border-white/40 shrink-0 shadow-xs';
             } else {
-                flagContainer.innerHTML = '<span class="block h-1.75 bg-red-600"></span><span class="block h-1.75 bg-white"></span>';
-                flagContainer.className = 'inline-block w-5 h-3.5 rounded-[2px] overflow-hidden shadow-xs border border-white/30 bg-white shrink-0';
+                flagContainer.innerHTML =
+                    '<span class="block h-1.75 bg-red-600"></span><span class="block h-1.75 bg-white"></span>';
+                flagContainer.className =
+                    'inline-block w-5 h-3.5 rounded-[2px] overflow-hidden shadow-xs border border-white/30 bg-white shrink-0';
             }
         }
 
@@ -838,8 +859,11 @@
             }
         });
 
-        document.querySelectorAll('header h1, header h2, header h3, header p, main h1, main h2, main h3, main p, footer h1, footer h2, footer h3, footer h4, footer p, [data-scam-alert] h2, [data-scam-alert] p').forEach((el) => {
-            if (el.hasAttribute('data-i18n-key') || el.querySelector('[data-i18n-key]') || el.closest('[data-no-translate="1"]')) return;
+        document.querySelectorAll(
+            'header h1, header h2, header h3, header p, main h1, main h2, main h3, main p, footer h1, footer h2, footer h3, footer h4, footer p, [data-scam-alert] h2, [data-scam-alert] p'
+        ).forEach((el) => {
+            if (el.hasAttribute('data-i18n-key') || el.querySelector('[data-i18n-key]') || el.closest(
+                    '[data-no-translate="1"]')) return;
 
             if (el.dataset.origHtml === undefined) {
                 const norm = normalizeText(el.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ''));
@@ -862,11 +886,13 @@
         });
 
         window.dispatchEvent(new CustomEvent('sosro:language-changed', {
-            detail: { lang: normalizedLang },
+            detail: {
+                lang: normalizedLang
+            },
         }));
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const header = document.getElementById('main-header');
         const langBtn = document.getElementById('lang-menu-btn');
         const isTransparentNav = {{ $isTransparentNav ? 'true' : 'false' }};
@@ -893,7 +919,9 @@
                 }
             };
 
-            window.addEventListener('scroll', handleScroll, { passive: true });
+            window.addEventListener('scroll', handleScroll, {
+                passive: true
+            });
             handleScroll();
         }
 
@@ -901,7 +929,10 @@
         applyLanguage(savedLang);
 
         document.querySelectorAll('.custom-dropdown[data-target="filterBidang"]').forEach((dropdown) => {
-            const observeConfig = { childList: true, subtree: true };
+            const observeConfig = {
+                childList: true,
+                subtree: true
+            };
             const observer = new MutationObserver(() => {
                 const activeLang = localStorage.getItem('preferred_lang') || 'id';
                 if (activeLang !== 'en') return;
@@ -909,7 +940,8 @@
                 observer.disconnect();
                 try {
                     const labelEl = dropdown.querySelector('.dropdown-label');
-                    if (labelEl && normalizeText(labelEl.textContent) === 'Semua Bidang' && labelEl.textContent !== 'All Fields') {
+                    if (labelEl && normalizeText(labelEl.textContent) === 'Semua Bidang' &&
+                        labelEl.textContent !== 'All Fields') {
                         labelEl.textContent = 'All Fields';
                     }
                     const optionsContainer = dropdown.querySelector('.dropdown-options');

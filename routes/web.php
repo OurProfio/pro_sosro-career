@@ -18,7 +18,6 @@ use App\Http\Controllers\Applicant\ApplicantWorkExprienceController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\VerificationController;
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Guest\GuestController;
 use App\Http\Controllers\Guest\UserConfirmationController;
 use App\Http\Controllers\Mail\MailController;
@@ -32,15 +31,15 @@ Route::post('/kontak', [GuestController::class, 'storeKontak'])->middleware('thr
 Route::get('/lowongan', [GuestController::class, 'lowongan'])->name('guest.lowongan');
 Route::group(['middleware' => 'guest', 'as' => 'guest.'], function () {
     Route::get('login', fn () => view('guest.login'))->name('login');
-    Route::post('login', [AuthController::class, 'login'])->name('login.post');
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:20,1')->name('login.post');
 
     Route::get('register', fn () => view('guest.register'))->name('register');
-    Route::post('register', [AuthController::class, 'register'])->name('register.post');
+    Route::post('register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.post');
 });
 
 Route::group(['middleware' => 'guest'], function () {
     Route::get('admin/login', fn () => view('auth.admin.auth.login'))->name('admin.login');
-    Route::post('admin/login', [AuthController::class, 'adminLogin'])->name('admin.login.post');
+    Route::post('admin/login', [AuthController::class, 'adminLogin'])->middleware('throttle:20,1')->name('admin.login.post');
 });
 
 Route::get('email/verify/{id}/{hash}', [VerificationController::class, 'verify'])
@@ -110,10 +109,6 @@ Route::middleware('throttle:10,1')->group(function () {
     Route::get('konfirmasi-user/{token}/cetak', [UserConfirmationController::class, 'print'])->name('user-confirmation.print');
     Route::put('konfirmasi-user/{token}', [UserConfirmationController::class, 'update'])->name('user-confirmation.update');
 });
-
-// Fitur Sementara: Feedback (Kritik & Saran)
-Route::get('/feedback', [Controller::class, 'feedback'])->name('feedback.index');
-Route::post('/feedback', [Controller::class, 'storeFeedback'])->name('feedback.store');
 
 if (app()->environment(['local', 'testing'])) {
     Route::get('/dev/ui-preview', fn () => view('dev.ui-preview'))->name('dev.ui-preview');

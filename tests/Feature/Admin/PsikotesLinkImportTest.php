@@ -120,3 +120,24 @@ it('forbids admins from another office', function () {
         ->post(route('job.psikotesLinks.import', $this->job), ['file' => $file])
         ->assertForbidden();
 });
+
+it('skips links with non-http or non-https schemes', function () {
+    $file = psikotesXlsx([
+        PSIKOTES_HEADER,
+        [1, 'A', 'https://careeratsosro.com/?kode=SAFEHTTPS1'],
+        [2, 'B', 'http://careeratsosro.com/?kode=SAFEHTTP01'],
+        [3, 'C', 'javascript:alert(1)'],
+        [4, 'D', 'ftp://files.example.com/tes'],
+        [5, 'E', 'data:text/html;base64,SGVsbG8='],
+    ]);
+
+    $this->actingAs($this->adminA)
+        ->post(route('job.psikotesLinks.import', $this->job), ['file' => $file])
+        ->assertRedirect()
+        ->assertSessionHas('info', '2 link psikotes ditambahkan, 3 dilewati (duplikat/tidak valid).');
+
+    expect($this->job->psikotesLinks()->pluck('link')->all())->toEqualCanonicalizing([
+        'https://careeratsosro.com/?kode=SAFEHTTPS1',
+        'http://careeratsosro.com/?kode=SAFEHTTP01',
+    ]);
+});

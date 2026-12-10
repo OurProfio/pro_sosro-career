@@ -77,3 +77,62 @@ it('prompts confirmation modal and allows application when user is logged in wit
 
     expect(Application::where('applicant_id', $applicant->id)->where('job_id', $this->job->id)->exists())->toBeTrue();
 });
+
+it('enforces the maximum of 3 active applications and prevents duplicate applications', function () {
+    $user = User::factory()->create([
+        'role' => 'user',
+        'email_verified_at' => now(),
+    ]);
+    $applicant = Applicant::factory()->create([
+        'user_id' => $user->id,
+        'is_completed' => true,
+    ]);
+    $applicant->families()->create([
+        'relationship' => 'father',
+        'name' => 'Ayah Pelamar',
+        'gender' => 'l',
+        'place_of_birth' => 'Jakarta',
+        'date_of_birth' => '1970-01-01',
+        'education' => 'SMA',
+        'phone_number' => '081234567890',
+        'work' => 'Karyawan',
+        'family_type' => 'biological',
+        'status' => 'alive',
+    ]);
+    $applicant->educations()->create([
+        'institution_name' => 'Universitas Indonesia',
+        'degree_level' => 'S1',
+        'major' => 'Teknik Informatika',
+        'state' => 'Depok',
+        'gpa' => 3.50,
+        'entry_year' => 2018,
+        'graduation_year' => 2022,
+    ]);
+
+    $jobs = Job::factory()->count(4)->create([
+        'status' => 'aktif',
+        'closing_date' => now()->addDays(14)->toDateString(),
+    ]);
+
+    // Apply to 3 jobs successfully
+    foreach ($jobs->take(3) as $job) {
+        $this->actingAs($user)
+            ->post(route('applications.store'), ['job_id' => $job->id])
+            ->assertRedirect(route('applications.index'))
+            ->assertSessionHas('success');
+    }
+
+    // Duplicate on an already-applied job is rejected
+    $this->actingAs($user)
+        ->post(route('applications.store'), ['job_id' => $jobs[0]->id])
+        ->assertRedirect()
+        ->assertSessionHas('error', 'Anda sudah melamar posisi pekerjaan ini.');
+
+    // 4th active application is rejected
+    $this->actingAs($user)
+        ->post(route('applications.store'), ['job_id' => $jobs[3]->id])
+        ->assertRedirect()
+        ->assertSessionHas('error', 'Anda sudah mencapai batas maksimal 3 lamaran aktif yang sedang berjalan.');
+
+    expect(Application::where('applicant_id', $applicant->id)->count())->toBe(3);
+});

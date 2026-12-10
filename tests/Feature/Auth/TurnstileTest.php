@@ -60,6 +60,19 @@ it('skips verification when no secret key is configured', function () {
     Http::assertNothingSent();
 });
 
+it('fails closed in production when no secret key is configured', function () {
+    config(['services.turnstile.secret_key' => null]);
+    $this->app['env'] = 'production';
+    Http::fake();
+
+    $this->withSession(['_token' => 'test-token'])
+        ->post(route('guest.login.post'), loginPayload(['_token' => 'test-token']))
+        ->assertSessionHasErrors('cf-turnstile-response');
+
+    $this->assertGuest();
+    Http::assertNothingSent();
+});
+
 it('requires the token on register, admin login, and contact forms', function () {
     Http::fake();
 

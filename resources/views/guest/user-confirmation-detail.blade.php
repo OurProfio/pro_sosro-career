@@ -20,7 +20,7 @@
 
             <div class="flex flex-wrap items-center gap-2.5">
                 <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-[#9b1b1f] text-xs font-semibold shadow-2xs transition-all hover:bg-slate-100"
-                    href="{{ route('user-confirmation.print', $token) }}" target="_blank">
+                    href="{{ route('user-confirmation.print', $token) }}" target="_blank" rel="noopener noreferrer">
                     <x-icon name="picture_as_pdf" class="text-[16px] text-[#9b1b1f]" />
                     PDF Resume
                 </a>

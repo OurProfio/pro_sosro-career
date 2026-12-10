@@ -193,3 +193,65 @@ it('automatically sets branch admin location from their office and hides the loc
         ->and($job->office_id)->toBe($medanOffice->id)
         ->and($job->location)->toBe('Medan');
 });
+
+it('prevents regular admin from self-approving a pending job via job update', function () {
+    $pendingJob = Job::factory()->create([
+        'office_id' => $this->office->id,
+        'admin_id' => $this->adminProfile->id,
+        'title' => 'Lowongan Cabang Pending',
+        'status' => 'pending',
+        'closing_date' => now()->addDays(10)->toDateString(),
+    ]);
+
+    $this->actingAs($this->adminUser)
+        ->put(route('job.update', $pendingJob), [
+            'office_id' => $this->office->id,
+            'title' => 'Lowongan Cabang Diedit',
+            'category' => 'profesional',
+            'occupation' => 'Operasional',
+            'type' => 'Full-Time',
+            'location' => 'Jakarta Barat',
+            'description' => 'Deskripsi terbaru.',
+            'qualification' => 'Kualifikasi terbaru.',
+            'closing_date' => now()->addDays(15)->toDateString(),
+            'status' => 'aktif',
+        ])
+        ->assertRedirect(route('job.show', $pendingJob));
+
+    expect($pendingJob->fresh()->title)->toBe('Lowongan Cabang Diedit')
+        ->and($pendingJob->fresh()->status)->toBe('pending');
+});
+
+it('forbids updating or reopening a closed job via job update', function () {
+    $closedJob = Job::factory()->create([
+        'office_id' => $this->office->id,
+        'admin_id' => $this->adminProfile->id,
+        'title' => 'Lowongan Sudah Ditutup',
+        'status' => 'nonaktif',
+        'closing_date' => today()->toDateString(),
+    ]);
+
+    $payload = [
+        'office_id' => $this->office->id,
+        'title' => 'Coba Buka Lagi',
+        'category' => 'profesional',
+        'occupation' => 'Operasional',
+        'type' => 'Full-Time',
+        'location' => 'Jakarta Barat',
+        'description' => 'Deskripsi baru.',
+        'qualification' => 'Kualifikasi baru.',
+        'closing_date' => now()->addDays(30)->toDateString(),
+        'status' => 'aktif',
+    ];
+
+    $this->actingAs($this->adminUser)
+        ->put(route('job.update', $closedJob), $payload)
+        ->assertForbidden();
+
+    $this->actingAs($this->superAdminUser)
+        ->put(route('job.update', $closedJob), $payload)
+        ->assertForbidden();
+
+    expect($closedJob->fresh()->status)->toBe('nonaktif')
+        ->and($closedJob->fresh()->title)->toBe('Lowongan Sudah Ditutup');
+});

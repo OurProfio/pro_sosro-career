@@ -5,6 +5,7 @@ namespace App\Http\Requests\Auth;
 use App\Rules\Turnstile;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
 {
@@ -32,7 +33,7 @@ class RegisterRequest extends FormRequest
                 'max:255',
                 'unique:users',
             ],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', Password::min(8)->letters()->numbers(), 'confirmed'],
             'cf-turnstile-response' => [new Turnstile],
         ];
     }
@@ -49,6 +50,8 @@ class RegisterRequest extends FormRequest
             'password.required' => 'Password wajib diisi.',
             'password.string' => 'Password harus berupa teks.',
             'password.min' => 'Password minimal 8 karakter.',
+            'password.letters' => 'Password harus mengandung minimal satu huruf.',
+            'password.numbers' => 'Password harus mengandung minimal satu angka.',
             'password.confirmed' => 'Konfirmasi password tidak sesuai.',
         ];
     }

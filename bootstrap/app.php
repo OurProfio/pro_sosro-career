@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureUserRole;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ? route('admin.dashboard')
             : route('applicant.dashboard')
         );
+        $middleware->append(SecurityHeaders::class);
         $middleware->alias([
             'role' => EnsureUserRole::class,
             'verified' => EnsureEmailIsVerified::class,

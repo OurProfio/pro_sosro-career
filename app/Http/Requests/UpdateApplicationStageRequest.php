@@ -69,7 +69,7 @@ class UpdateApplicationStageRequest extends FormRequest
                 'interview_type' => ['required', 'in:online,offline'],
                 'interview_date' => ['required', 'date', 'after_or_equal:today'],
                 'interview_time' => ['required', 'date_format:H:i'],
-                'interview_link' => ['required_if:interview_type,online', 'nullable', 'url', 'max:2048'],
+                'interview_link' => ['required_if:interview_type,online', 'nullable', 'url:http,https', 'max:2048'],
                 'interview_address' => ['required_if:interview_type,offline', 'nullable', 'string', 'max:1000'],
             ];
         }
@@ -79,14 +79,14 @@ class UpdateApplicationStageRequest extends FormRequest
                 'panel_bod_type' => ['required', 'in:online,offline'],
                 'panel_bod_date' => ['nullable', 'date', 'after_or_equal:today'],
                 'panel_bod_time' => ['nullable', 'date_format:H:i'],
-                'panel_bod_link' => ['required_if:panel_bod_type,online', 'nullable', 'url', 'max:2048'],
+                'panel_bod_link' => ['required_if:panel_bod_type,online', 'nullable', 'url:http,https', 'max:2048'],
                 'panel_bod_address' => ['required_if:panel_bod_type,offline', 'nullable', 'string', 'max:1000'],
             ];
         }
 
         if ($stageName === 'psikotes') {
             return $rules + [
-                'psikotes_link' => ['nullable', 'url', 'max:2048'],
+                'psikotes_link' => ['nullable', 'url:http,https', 'max:2048'],
                 'psikotes_code' => ['nullable', 'string', 'max:100'],
                 'psikotes_date' => ['nullable', 'date', 'after_or_equal:today'],
                 'psikotes_time' => ['nullable', 'date_format:H:i'],
@@ -104,7 +104,7 @@ class UpdateApplicationStageRequest extends FormRequest
 
         if ($stageName === 'study case') {
             return $rules + [
-                'study_case_link' => ['nullable', 'url', 'max:2048'],
+                'study_case_link' => ['nullable', 'url:http,https', 'max:2048'],
                 'study_case_file' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
             ];
         }

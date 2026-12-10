@@ -92,7 +92,7 @@
 
             <div class="flex flex-wrap items-center gap-2.5">
                 <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:text-[#9b1b1f] text-xs font-semibold shadow-2xs transition-all hover:bg-slate-100"
-                    href="{{ route('applicant.print', $applicant) }}" target="_blank">
+                    href="{{ route('applicant.print', $applicant) }}" target="_blank" rel="noopener noreferrer">
                     <x-icon name="picture_as_pdf" class="text-[16px] text-[#9b1b1f]" />
                     Cetak Biodata (PDF)
                 </a>
@@ -159,7 +159,7 @@
                             </div>
                             @if ($applicantEmail)
                                 <button class="text-slate-400 hover:text-[#9b1b1f] transition-colors p-0.5"
-                                    onclick="navigator.clipboard.writeText('{{ $applicantEmail }}')" title="Salin Email" type="button">
+                                    data-copy="{{ $applicantEmail }}" onclick="navigator.clipboard.writeText(this.dataset.copy)" title="Salin Email" type="button">
                                     <x-icon name="content_copy" class="text-[14px]" />
                                 </button>
                             @endif
@@ -221,7 +221,7 @@
                                 </span>
                                 @if ($applicant->nik)
                                     <button class="text-slate-400 hover:text-slate-700"
-                                        onclick="navigator.clipboard.writeText('{{ $applicant->nik }}')" title="Salin NIK" type="button">
+                                        data-copy="{{ $applicant->nik }}" onclick="navigator.clipboard.writeText(this.dataset.copy)" title="Salin NIK" type="button">
                                         <x-icon name="content_copy" class="text-[13px]" />
                                     </button>
                                 @endif

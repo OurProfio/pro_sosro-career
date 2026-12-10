@@ -219,3 +219,62 @@ it('validates pas_foto must be an image and allows authorized admin to view cand
         ->get(route('admin.applicant.documents.show', [$applicant, $doc, 'download' => 1]))
         ->assertForbidden();
 });
+
+it('serves documents with nosniff header and forces download for unsafe non-inline MIME types', function () {
+    Storage::fake('local');
+    $this->seed(StageSeeder::class);
+
+    $office = Office::factory()->create();
+    $admin = Admin::factory()->create(['office_id' => $office->id, 'role' => 'admin']);
+    $job = Job::factory()->create(['office_id' => $office->id, 'admin_id' => $admin->id, 'category' => 'profesional']);
+    $docStage = Stage::where('type', 'profesional')->where('name', 'lengkapi dokumen')->firstOrFail();
+
+    $applicant = Applicant::factory()->create();
+    Application::factory()->create([
+        'applicant_id' => $applicant->id,
+        'job_id' => $job->id,
+        'stages_id' => $docStage->id,
+        'status' => 'progress',
+    ]);
+
+    // Real image -> inline preview allowed, always with X-Content-Type-Options: nosniff
+    $this->actingAs($applicant->user)
+        ->post(route('documents.store'), [
+            'documents' => [
+                'pas_foto' => UploadedFile::fake()->image('foto.png'),
+            ],
+        ])
+        ->assertRedirect(route('documents.index'));
+
+    $imageDoc = $applicant->documents()->where('document_type', 'pas_foto')->firstOrFail();
+    expect($imageDoc->mime_type)->toBe('image/png');
+
+    $this->actingAs($applicant->user)
+        ->get(route('documents.show', $imageDoc))
+        ->assertOk()
+        ->assertHeader('X-Content-Type-Options', 'nosniff')
+        ->assertHeader('Content-Type', 'image/png');
+
+    // Non-inline file (e.g. HTML) stored on disk must be forced to download with nosniff
+    Storage::disk('local')->put("applicant-documents/{$applicant->id}/spoof.html", '<html><body>test</body></html>');
+    $unsafeDoc = ApplicantDocument::create([
+        'applicant_id' => $applicant->id,
+        'document_type' => 'ktp',
+        'file_path' => "applicant-documents/{$applicant->id}/spoof.html",
+        'original_name' => 'ktp.html',
+        'mime_type' => 'application/pdf',
+        'file_size' => 30,
+    ]);
+
+    $this->actingAs($applicant->user)
+        ->get(route('documents.show', $unsafeDoc))
+        ->assertOk()
+        ->assertHeader('X-Content-Type-Options', 'nosniff')
+        ->assertDownload('ktp.html');
+
+    $this->actingAs($admin->user)
+        ->get(route('admin.applicant.documents.show', [$applicant, $unsafeDoc]))
+        ->assertOk()
+        ->assertHeader('X-Content-Type-Options', 'nosniff')
+        ->assertDownload('ktp.html');
+});

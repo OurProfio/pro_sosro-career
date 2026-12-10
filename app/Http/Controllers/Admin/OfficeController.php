@@ -68,6 +68,11 @@ class OfficeController extends Controller
      */
     public function destroy(Office $office)
     {
+        if ($office->admin()->exists() || $office->jobs()->exists()) {
+            return redirect()->route('office.index')
+                ->with('error', 'Kantor cabang tidak dapat dihapus karena masih memiliki data admin atau lowongan terkait.');
+        }
+
         $office->delete();
 
         return redirect()->route('office.index')->with('success', 'Berhasil menghapus data kantor cabang.');

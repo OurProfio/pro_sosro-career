@@ -53,7 +53,7 @@
                     <h1 class="text-xl font-bold tracking-tight text-slate-900">Data Divisi &amp; Departemen</h1>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Struktur Organisasi
+                        {{ $totalDivisions }} Divisi Terdaftar
                     </span>
                 </div>
                 <p class="text-xs text-slate-500 max-w-2xl">
@@ -70,62 +70,6 @@
                 </button>
             </div>
         </section>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition">
-                <div class="flex items-start justify-between relative z-10">
-                    <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-[#A6192E] shadow-2xs">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                        </svg>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">
-                        {{ $totalDivisions }} Total
-                    </span>
-                </div>
-                <div class="mt-4 relative z-10">
-                    <div class="text-2xl font-bold text-slate-900 tracking-tight">{{ $totalDivisions }} <span class="text-xs font-normal text-slate-500">Divisi</span></div>
-                    <div class="text-xs font-bold text-slate-700 mt-0.5">Total Divisi Terdaftar</div>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Departemen operasional &amp; holding</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition">
-                <div class="flex items-start justify-between relative z-10">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shadow-2xs">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
-                        Aktif
-                    </span>
-                </div>
-                <div class="mt-4 relative z-10">
-                    <div class="text-2xl font-bold text-slate-900 tracking-tight">{{ $totalDivisions }} <span class="text-xs font-normal text-slate-500">Aktif</span></div>
-                    <div class="text-xs font-bold text-slate-700 mt-0.5">Status Terbuka (Open)</div>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Dapat dipilih pada pembuatan lowongan kerja</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition">
-                <div class="flex items-start justify-between relative z-10">
-                    <div class="w-11 h-11 rounded-xl bg-red-50 text-[#A6192E] flex items-center justify-center shadow-2xs">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-[#A6192E] border border-red-100">
-                        Holding
-                    </span>
-                </div>
-                <div class="mt-4 relative z-10">
-                    <div class="text-2xl font-bold text-[#A6192E] tracking-tight">Sosro ATS</div>
-                    <div class="text-xs font-bold text-slate-700 mt-0.5">Klasifikasi Terpusat</div>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Sinkron dengan modul minat kandidat pelamar</p>
-                </div>
-            </div>
-        </div>
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div class="relative flex-1 min-w-[260px]">

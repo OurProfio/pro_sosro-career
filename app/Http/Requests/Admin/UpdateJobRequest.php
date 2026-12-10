@@ -55,7 +55,6 @@ class UpdateJobRequest extends FormRequest
             'description' => ['required', 'string'],
             'qualification' => ['required', 'string'],
             'closing_date' => ['required', 'date'],
-            'status' => ['nullable', 'in:pending,aktif,nonaktif,dihapus,selesai'],
         ];
     }
 

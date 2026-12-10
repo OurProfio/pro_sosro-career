@@ -44,81 +44,6 @@
             $experiencedCount = $applicants->filter(fn($app) => $app->workExperiences->isNotEmpty())->count();
         @endphp
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Total Pelamar</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-0.5">{{ $totalCount }}</p>
-                    <span class="text-[10px] text-emerald-600 font-medium inline-flex items-center gap-0.5 mt-1">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                        </svg>
-                        <span>Terdaftar aktif</span>
-                    </span>
-                </div>
-                <div class="w-10 h-10 rounded-xl bg-red-50 text-[#A6192E] flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Eks Karyawan / Magang</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-0.5">{{ $eksSosroCount }}</p>
-                    <span class="text-[10px] text-amber-600 font-medium inline-flex items-center gap-0.5 mt-1">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <span>Histori Sosro Group</span>
-                    </span>
-                </div>
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                    </svg>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Fresh Graduate</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-0.5">{{ $freshGradCount }}</p>
-                    <span class="text-[10px] text-sky-600 font-medium inline-flex items-center gap-0.5 mt-1">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path>
-                        </svg>
-                        <span>Pool Talenta Muda</span>
-                    </span>
-                </div>
-                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
-                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
-                    </svg>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex items-center justify-between">
-                <div>
-                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Shortlist / Progress</p>
-                    <p class="text-2xl font-bold text-slate-900 mt-0.5">{{ $shortlistCount }}</p>
-                    <span class="text-[10px] text-purple-600 font-medium inline-flex items-center gap-0.5 mt-1">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                        </svg>
-                        <span>Dalam Tahap Seleksi</span>
-                    </span>
-                </div>
-                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-            </div>
-        </div>
-
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4">
             <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-100">
                 <button type="button" @click="activeTab = 'all'"
@@ -403,7 +328,7 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                             </svg>
                                         </a>
-                                        <a href="{{ route('applicant.print', $applicant) }}" target="_blank"
+                                        <a href="{{ route('applicant.print', $applicant) }}" target="_blank" rel="noopener noreferrer"
                                             class="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-white rounded-md transition cursor-pointer"
                                             title="Cetak Berkas CV">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
