@@ -63,9 +63,9 @@
                     fill="url(#curveMainKontak)" />
             </svg>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-8 top-14 md:left-6 md:top-16 w-40 sm:w-52 md:w-64 object-contain pointer-events-none select-none opacity-15 transform -rotate-12">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute right-4 bottom-2 md:right-14 md:bottom-4 w-32 sm:w-44 md:w-52 object-contain pointer-events-none select-none opacity-20 transform rotate-12">
         </div>
 

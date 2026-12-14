@@ -36,7 +36,7 @@
 @php
     $aboutUrl = 'https://www.sinarsosrogunungslamat.id/about';
     $brandsUrl = 'https://www.sinarsosrogunungslamat.id/brands';
-    $aboutPhoto = asset('assets/images/cukul/cukul-pabrik-teh.jpg');
+    $aboutPhoto = asset('assets/images/cukul/cukul-pabrik-teh.webp');
     $productsPhoto = asset('assets/images/produk sosro.webp');
 @endphp
 

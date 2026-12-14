@@ -285,10 +285,10 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10"
                 data-slide="0">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <img src="{{ asset('assets/images/hero-slide-1-team.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-slide-1-team.jpg')) ?: 1 }}"
+                    <img src="{{ asset('assets/images/hero-slide-1-team.webp') }}?v={{ @filemtime(public_path('assets/images/hero-slide-1-team.webp')) ?: 1 }}"
                         alt="Kolaborasi Tim PT Sinar Sosro Gunung Slamat"
-                        class="absolute top-0 right-0 w-full lg:w-[74%] h-full lg:h-[90%] object-cover object-[center_58%]">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#73080c]/88 via-[#B11116]/70 to-[#73080c]/60 lg:bg-gradient-to-r lg:from-[#73080c]/70 lg:via-[#B11116]/25 lg:to-black/15"></div>
+                        class="absolute top-0 right-0 w-full lg:w-[76%] h-full lg:h-[90%] object-cover object-[center_58%]">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#73080c]/88 via-[#B11116]/70 to-[#73080c]/60 lg:bg-gradient-to-r lg:from-[#73080c]/55 lg:via-[#B11116]/12 lg:to-transparent"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -313,28 +313,28 @@
                             </linearGradient>
                         </defs>
                         <path
-                            d="M0,0 L620,0 C460,140 390,260 450,380 C510,500 680,520 920,540 C1140,558 1320,530 1440,545 L1440,600 L0,600 Z"
+                            d="M0,0 L540,0 C400,140 340,260 395,380 C455,500 640,520 890,540 C1120,558 1310,530 1440,545 L1440,600 L0,600 Z"
                             fill="url(#slide1CurveLayer)" />
                         <path
-                            d="M0,0 L490,0 C350,130 300,250 360,370 C420,490 580,515 820,532 C1060,548 1280,522 1440,535 L1440,600 L0,600 Z"
+                            d="M0,0 L430,0 C310,130 265,250 320,370 C380,490 550,515 800,532 C1040,548 1270,522 1440,535 L1440,600 L0,600 Z"
                             fill="url(#slide1CurveMain)" />
                         <path d="M0,480 C260,450 500,515 800,488 C1100,460 1300,505 1440,495 L1440,600 L0,600 Z"
                             fill="url(#slide1WaveBottom)" />
                     </svg>
 
-                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                         class="absolute -left-6 top-14 md:left-4 md:top-18 w-44 sm:w-56 md:w-68 lg:w-76 object-contain pointer-events-none select-none opacity-20 transform -rotate-12">
                 </div>
 
-                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-start pt-24 pb-80 md:items-center md:pt-0 md:pb-16">
-                    <div class="max-w-md lg:max-w-2xl text-left py-4 md:py-12">
+                <div class="relative z-20 max-w-[1440px] mx-auto px-6 sm:px-8 md:px-10 lg:px-12 w-full h-full flex items-start pt-24 pb-80 md:items-center md:pt-0 md:pb-16">
+                    <div class="max-w-sm md:max-w-[400px] lg:max-w-[450px] xl:max-w-[490px] text-left py-4 md:py-12">
                         <h1 data-i18n-key="hero_title"
-                            class="font-display-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] text-white font-semibold leading-[1.08] tracking-tight drop-shadow-md">
+                            class="font-display-title text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[3.1rem] text-white font-semibold leading-[1.08] tracking-tight drop-shadow-md">
                             Bekerja Bersama<br>Sebagai Satu Tim
                         </h1>
 
                         <p data-i18n-key="hero_desc"
-                            class="text-white/95 text-sm sm:text-base md:text-lg mt-3.5 md:mt-4.5 max-w-xl font-normal leading-relaxed drop-shadow-sm">
+                            class="text-white/95 text-sm sm:text-base md:text-lg mt-3.5 md:mt-4.5 max-w-md font-normal leading-relaxed drop-shadow-sm">
                             Bergabunglah bersama kami, talenta muda maupun profesional berpengalaman. Kembangkan potensi
                             terbaikmu dan ciptakan karya berharga di industri FMCG terkemuka Indonesia.
                         </p>
@@ -345,10 +345,10 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                 data-slide="1">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <img src="{{ asset('assets/images/hero-slide-2-kebun-teh.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-slide-2-kebun-teh.jpg')) ?: 1 }}"
+                    <img src="{{ asset('assets/images/hero-slide-2-kebun-teh.webp') }}?v={{ @filemtime(public_path('assets/images/hero-slide-2-kebun-teh.webp')) ?: 1 }}"
                         alt="Panorama Perkebunan Teh Sinar Sosro Gunung Slamat"
-                        class="absolute top-0 left-0 w-full lg:w-[62%] h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#690609]/88 via-[#B11116]/70 to-[#690609]/60 lg:bg-gradient-to-l lg:from-[#690609]/70 lg:via-[#B11116]/25 lg:to-black/15"></div>
+                        class="absolute top-0 left-0 w-full lg:w-[68%] h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#690609]/88 via-[#B11116]/70 to-[#690609]/60 lg:bg-gradient-to-l lg:from-[#690609]/55 lg:via-[#B11116]/12 lg:to-transparent"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -365,25 +365,25 @@
                                 <stop offset="100%" stop-color="#73080c" />
                             </linearGradient>
                         </defs>
-                        <path d="M1440,0 L760,0 C880,140 640,260 700,390 C760,510 540,550 420,600 L1440,600 Z"
+                        <path d="M1440,0 L840,0 C940,140 740,260 795,390 C845,510 650,550 530,600 L1440,600 Z"
                             fill="url(#slide2RippleLayer)" />
-                        <path d="M1440,0 L880,0 C990,120 740,230 790,370 C840,490 660,535 520,600 L1440,600 Z"
+                        <path d="M1440,0 L945,0 C1035,120 830,230 875,370 C920,490 755,535 630,600 L1440,600 Z"
                             fill="url(#slide2MainFlow)" />
                     </svg>
 
-                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                         class="absolute right-4 top-10 md:right-16 md:top-14 w-40 sm:w-52 md:w-64 object-contain pointer-events-none select-none opacity-25 transform rotate-6">
                 </div>
 
-                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-start pt-24 pb-80 md:items-center md:pt-0 md:pb-16 justify-start md:justify-end">
-                    <div class="max-w-md lg:max-w-2xl text-left py-4 md:py-12">
+                <div class="relative z-20 max-w-[1440px] mx-auto px-6 sm:px-8 md:px-10 lg:px-12 w-full h-full flex items-start pt-24 pb-80 md:items-center md:pt-0 md:pb-16 justify-start md:justify-end">
+                    <div class="max-w-sm md:max-w-[400px] lg:max-w-[450px] xl:max-w-[490px] text-left py-4 md:py-12">
                         <h2 data-i18n-key="hero_title_2"
-                            class="font-display-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] text-white font-semibold leading-[1.08] tracking-tight drop-shadow-md">
+                            class="font-display-title text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[3.1rem] text-white font-semibold leading-[1.08] tracking-tight drop-shadow-md">
                             Jadilah Bagian dari<br>Sesuatu yang Lebih Besar
                         </h2>
 
                         <p data-i18n-key="hero_desc_2"
-                            class="text-white/95 text-sm sm:text-base md:text-lg mt-3.5 md:mt-4.5 max-w-xl font-normal leading-relaxed drop-shadow-sm">
+                            class="text-white/95 text-sm sm:text-base md:text-lg mt-3.5 md:mt-4.5 max-w-md font-normal leading-relaxed drop-shadow-sm">
                             Wujudkan ide terbaikmu dan kembangkan potensi tanpa batas bersama keluarga besar Rekso dalam
                             memajukan industri kebanggaan nusantara.
                         </p>
@@ -394,10 +394,10 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                 data-slide="2">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <img src="{{ asset('assets/images/hero-pabrik-cukul.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-pabrik-cukul.jpg')) ?: 1 }}"
+                    <img src="{{ asset('assets/images/hero-pabrik-cukul.webp') }}?v={{ @filemtime(public_path('assets/images/hero-pabrik-cukul.webp')) ?: 1 }}"
                         alt="Pabrik Perkebunan Cukul PT Sinar Sosro Gunung Slamat"
-                        class="absolute top-0 right-0 w-full lg:w-[64%] h-full lg:h-[90%] object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#7a060a]/88 via-[#B11116]/72 to-[#7a060a]/65 lg:bg-gradient-to-r lg:from-[#7a060a]/75 lg:via-[#B11116]/30 lg:to-black/25"></div>
+                        class="absolute top-0 right-0 w-full lg:w-[70%] h-full lg:h-[90%] object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#7a060a]/88 via-[#B11116]/72 to-[#7a060a]/65 lg:bg-gradient-to-r lg:from-[#7a060a]/60 lg:via-[#B11116]/18 lg:to-transparent"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -422,37 +422,37 @@
                             </linearGradient>
                         </defs>
                         <path
-                            d="M0,0 L720,0 C620,160 560,260 620,370 C680,480 880,500 1120,520 C1280,535 1380,515 1440,530 L1440,600 L0,600 Z"
+                            d="M0,0 L620,0 C530,160 475,260 535,370 C595,480 820,500 1070,520 C1250,535 1370,515 1440,530 L1440,600 L0,600 Z"
                             fill="url(#slide3CurveLayer)" />
                         <path
-                            d="M0,0 L580,0 C480,150 430,250 490,360 C550,470 740,490 980,515 C1160,535 1320,515 1440,520 L1440,600 L0,600 Z"
+                            d="M0,0 L500,0 C410,150 365,250 425,360 C485,470 690,490 940,515 C1130,535 1310,515 1440,520 L1440,600 L0,600 Z"
                             fill="url(#slide3CurveMain)" />
                         <path d="M0,510 C320,470 540,530 840,505 C1140,480 1320,525 1440,510 L1440,600 L0,600 Z"
                             fill="url(#slide3WaveRipple)" />
                     </svg>
 
-                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                         class="absolute -left-10 -bottom-8 md:-left-6 md:-bottom-4 w-48 sm:w-60 md:w-72 object-contain pointer-events-none select-none opacity-25 transform rotate-12">
-                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                         class="absolute left-1/3 -top-10 w-36 sm:w-44 md:w-52 object-contain pointer-events-none select-none opacity-15 transform -rotate-45 hidden lg:block">
                 </div>
 
-                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-start pt-20 pb-84 md:items-center md:py-8">
+                <div class="relative z-20 max-w-[1440px] mx-auto px-6 sm:px-8 md:px-10 lg:px-12 w-full h-full flex items-start pt-20 pb-84 md:items-center md:py-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center w-full">
-                        <div class="lg:col-span-6 text-left">
+                        <div class="lg:col-span-5 max-w-md text-left">
                             <h2 data-i18n-key="hero_title_3"
-                                class="font-display-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] text-white font-semibold leading-[1.1] tracking-tight drop-shadow-md">
+                                class="font-display-title text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[3rem] text-white font-semibold leading-[1.1] tracking-tight drop-shadow-md">
                                 Kenali Lebih Dekat<br>Keluarga Sosro
                             </h2>
 
                             <p data-i18n-key="hero_desc_3"
-                                class="text-white/95 text-sm sm:text-base md:text-lg mt-3.5 md:mt-4.5 max-w-xl font-normal leading-relaxed drop-shadow-sm">
+                                class="text-white/95 text-sm sm:text-base md:text-lg mt-3.5 md:mt-4.5 max-w-md font-normal leading-relaxed drop-shadow-sm">
                                 Saksikan bagaimana kebersamaan, dedikasi, dan inovasi mengalir nyata di setiap langkah
                                 perjalanan kami menghadirkan yang terbaik bagi Indonesia.
                             </p>
                         </div>
 
-                        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                        <div class="lg:col-span-7 flex justify-center lg:justify-end">
                             <div class="relative w-full max-w-md lg:max-w-lg">
                                 <div
                                     class="relative aspect-video rounded-3xl overflow-hidden shadow-2xl shadow-black/45 border-2 border-white bg-black group transition-all duration-300 hover:shadow-red-950/45 hover:scale-[1.01]">
@@ -472,7 +472,7 @@
 
         </div>
 
-        <div class="relative z-30 max-w-7xl mx-auto px-6 md:px-12 w-full flex items-center justify-between mb-3 mt-auto">
+        <div class="relative z-30 max-w-[1440px] mx-auto px-6 sm:px-8 md:px-10 lg:px-12 w-full flex items-center justify-start mb-3 mt-auto">
             <div class="flex items-center gap-2" id="sliderDots">
                 <button type="button"
                     class="slider-dot w-8 h-2 rounded-full bg-white transition-all duration-300 cursor-pointer shadow-xs"
@@ -483,21 +483,6 @@
                 <button type="button"
                     class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 cursor-pointer shadow-xs"
                     data-target="2" aria-label="Slide 3"></button>
-            </div>
-
-            <div class="hidden sm:flex items-center gap-2">
-                <button type="button" id="prevSlideBtn" aria-label="Slide Sebelumnya"
-                    class="cursor-pointer hover:cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-black/20 hover:bg-black/35 text-white backdrop-blur-sm border border-white/20 transition active:scale-95">
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
-                    </svg>
-                </button>
-                <button type="button" id="nextSlideBtn" aria-label="Slide Berikutnya"
-                    class="cursor-pointer hover:cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-black/20 hover:bg-black/35 text-white backdrop-blur-sm border border-white/20 transition active:scale-95">
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-                    </svg>
-                </button>
             </div>
         </div>
 
@@ -696,9 +681,9 @@
                 <circle cx="775" cy="96" r="4" fill="currentColor" opacity="0.55" />
             </svg>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-10 top-6 w-44 sm:w-56 md:w-64 object-contain opacity-[0.09] transform -rotate-12">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -right-10 top-8 w-44 sm:w-56 md:w-64 object-contain opacity-[0.09] transform -scale-x-100 -rotate-12">
 
             <svg class="absolute top-12 left-[10%] w-6 h-6 text-[#B11116]/25 animate-pulse" viewBox="0 0 24 24"
@@ -746,7 +731,7 @@
 
                         <div
                             class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
-                            <img src="{{ asset('assets/images/mt/mt-1.jpg') }}?v={{ @filemtime(public_path('assets/images/mt/mt-1.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/mt/mt-1.webp') }}?v={{ @filemtime(public_path('assets/images/mt/mt-1.webp')) ?: 1 }}"
                                 alt="Management Trainee PT Sinar Sosro Gunung Slamat"
                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -787,7 +772,7 @@
                             <div
                                 class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
                             </div>
-                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                 class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
 
                             <div class="relative z-10">
@@ -848,7 +833,7 @@
 
                         <div
                             class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
-                            <img src="{{ asset('assets/images/internship/intern-3.jpg') }}?v={{ @filemtime(public_path('assets/images/internship/intern-3.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/internship/intern-3.webp') }}?v={{ @filemtime(public_path('assets/images/internship/intern-3.webp')) ?: 1 }}"
                                 alt="Program Magang PT Sinar Sosro Gunung Slamat"
                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -889,7 +874,7 @@
                             <div
                                 class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
                             </div>
-                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                 class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
 
                             <div class="relative z-10">
@@ -950,7 +935,7 @@
 
                         <div
                             class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
-                            <img src="{{ asset('assets/images/mt/mt-3.jpg') }}?v={{ @filemtime(public_path('assets/images/mt/mt-3.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/mt/mt-3.webp') }}?v={{ @filemtime(public_path('assets/images/mt/mt-3.webp')) ?: 1 }}"
                                 alt="Program Professional PT Sinar Sosro Gunung Slamat"
                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -991,7 +976,7 @@
                             <div
                                 class="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none">
                             </div>
-                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                 class="absolute -bottom-4 -right-4 w-28 object-contain opacity-[0.14] pointer-events-none select-none transform -rotate-12 filter brightness-200">
 
                             <div class="relative z-10">
@@ -1056,7 +1041,7 @@
 
             <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
                 <div class="md:hidden absolute inset-x-0 top-40 bottom-0 bg-[#B11116]"></div>
-                <img src="{{ asset('assets/images/rekrutmen-wave-figma.png') }}" alt=""
+                <img src="{{ asset('assets/images/rekrutmen-wave-figma.webp') }}" alt=""
                     class="absolute top-0 -left-[1%] w-[102%] h-[103%] max-w-none object-fill -scale-y-100">
                 <div class="absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-white via-white/70 to-transparent"></div>
             </div>
@@ -1098,7 +1083,7 @@
                 <span class="hidden lg:block absolute top-1/2 right-[3%] w-4 h-4 rounded-md border border-amber-200/35 rotate-45"></span>
             </div>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-6 sm:-left-8 top-56 sm:top-64 md:top-72 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-35 transform -rotate-6 z-10">
 
             <div class="relative z-10 max-w-7xl mx-auto px-6">
@@ -1114,7 +1099,7 @@
                         class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-9 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-[72px] rounded-t-[26px] bg-white px-2.5 pt-2 pb-0.5 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-niat-baik-baru.png') }}?v=2" alt="Niat Baik Hasil Baik"
+                            <img src="{{ asset('assets/images/nilai-niat-baik-baru.webp') }}?v=2" alt="Niat Baik Hasil Baik"
                                 class="w-full h-full object-contain">
                         </div>
                         <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4 pb-7">
@@ -1132,7 +1117,7 @@
                         class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[28px] bg-white px-4 pt-3 pb-1 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-acc.png') }}" alt="Accountability Credibility Care"
+                            <img src="{{ asset('assets/images/nilai-acc.webp') }}" alt="Accountability Credibility Care"
                                 class="w-full h-full object-contain">
                         </div>
                         <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
@@ -1150,7 +1135,7 @@
                         class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-8 left-1/2 -translate-x-1/2 w-44 sm:w-48 h-16 rounded-t-[26px] bg-white px-6 pt-3 pb-1 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-teruji-baru.png') }}?v=2" alt="Tekad Rencana Ulet Jeli Iman"
+                            <img src="{{ asset('assets/images/nilai-teruji-baru.webp') }}?v=2" alt="Tekad Rencana Ulet Jeli Iman"
                                 class="max-h-7 sm:max-h-8 w-auto object-contain">
                         </div>
                         <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
@@ -1168,7 +1153,7 @@
                         class="nilai-card relative bg-white rounded-[30px] px-5 pt-16 pb-8 flex flex-col items-center text-center min-h-[340px]">
                         <div
                             class="absolute -top-10 left-1/2 -translate-x-1/2 w-36 sm:w-40 h-20 rounded-t-[26px] bg-white px-2 pt-1.5 pb-0.5 flex items-center justify-center">
-                            <img src="{{ asset('assets/images/nilai-3h-baru.png') }}?v=2" alt="Humble Humility Humanity"
+                            <img src="{{ asset('assets/images/nilai-3h-baru.webp') }}?v=2" alt="Humble Humility Humanity"
                                 class="max-h-[57px] w-auto object-contain">
                         </div>
                         <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
@@ -1190,7 +1175,7 @@
                         'key' => 'jobstreet',
                         'name' => 'JobStreet',
                         'url' => 'https://id.jobstreet.com/',
-                        'image' => asset('assets/images/portal-jobstreet.jpg') . '?v=4',
+                        'image' => asset('assets/images/portal-jobstreet.webp') . '?v=4',
                         'summary' => 'Lowongan posisi staf profesional, teknik pabrik, hingga Management Trainee.',
                         'cta' => 'Buka profil JobStreet',
                     ],
@@ -1198,7 +1183,7 @@
                         'key' => 'linkedin',
                         'name' => 'LinkedIn',
                         'url' => 'https://www.linkedin.com/company/pt-sinar-sosro-gunung-slamat/',
-                        'image' => asset('assets/images/portal-linkedin.jpg') . '?v=4',
+                        'image' => asset('assets/images/portal-linkedin.webp') . '?v=4',
                         'summary' => 'Informasi karier korporat, aktivitas tim, dan pembaruan rekrutmen resmi.',
                         'cta' => 'Buka halaman LinkedIn',
                     ],
@@ -1206,7 +1191,7 @@
                         'key' => 'kitalulus',
                         'name' => 'KitaLulus',
                         'url' => 'https://www.kitalulus.com/',
-                        'image' => asset('assets/images/portal-kitalulus.png') . '?v=3',
+                        'image' => asset('assets/images/portal-kitalulus.webp') . '?v=3',
                         'summary' => 'Lowongan operasional pabrik, distribusi, dan penempatan cabang wilayah.',
                         'cta' => 'Buka profil KitaLulus',
                     ],
@@ -1214,7 +1199,7 @@
                         'key' => 'instagram',
                         'name' => 'Instagram @sosrocareer',
                         'url' => 'https://www.instagram.com/sosrocareer/',
-                        'image' => asset('assets/images/portal-instagram.jpg') . '?v=4',
+                        'image' => asset('assets/images/portal-instagram.webp') . '?v=4',
                         'summary' => 'Update lowongan terbaru, info job fair, magang, dan budaya kerja PT Sinar Sosro Gunung Slamat.',
                         'cta' => 'Buka Instagram @sosrocareer',
                     ],
@@ -1251,9 +1236,9 @@
                 <span class="hidden lg:block absolute top-1/2 right-[3.5%] w-3.5 h-3.5 rounded-sm border border-amber-200/35 rotate-45"></span>
             </div>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-6 sm:-left-8 bottom-14 sm:bottom-18 w-44 sm:w-56 md:w-64 object-contain pointer-events-none select-none opacity-22 transform -scale-x-100 rotate-12 z-10">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -right-6 sm:-right-8 bottom-14 sm:bottom-18 w-48 sm:w-60 md:w-72 object-contain pointer-events-none select-none opacity-25 transform -rotate-12 z-10">
 
             <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1345,7 +1330,7 @@
         <div class="pointer-events-none select-none absolute inset-0 overflow-hidden">
             <div class="absolute -left-24 top-1/3 h-[380px] w-[380px] rounded-full bg-red-100/40 blur-3xl"></div>
             <div class="absolute -right-24 bottom-10 h-[420px] w-[420px] rounded-full bg-rose-100/45 blur-3xl"></div>
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-16 bottom-6 w-56 sm:w-72 object-contain opacity-[0.06] -rotate-12">
         </div>
 
@@ -1366,7 +1351,7 @@
 
                     <div
                         class="group aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                        <img src="{{ asset('assets/images/cukul/cukul-pemetik-teh.jpg') }}"
+                        <img src="{{ asset('assets/images/cukul/cukul-pemetik-teh.webp') }}"
                             alt="Kebersamaan pemetik teh PT Sinar Sosro Gunung Slamat" loading="lazy"
                             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                     </div>
@@ -1374,13 +1359,13 @@
                     <div class="grid grid-cols-2 gap-5 sm:gap-6 flex-1">
                         <div
                             class="group aspect-[4/3] lg:aspect-auto lg:min-h-[190px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/beranda-galeri-bawah-1.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-1.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-1.webp') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-1.webp')) ?: 1 }}"
                                 alt="Sesi diskusi dan pelatihan tim PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                         <div
                             class="group aspect-[4/3] lg:aspect-auto lg:min-h-[190px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/beranda-galeri-bawah-2.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-2.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-2.webp') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-2.webp')) ?: 1 }}"
                                 alt="Sesi pemaparan materi dan pelatihan karyawan PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
@@ -1391,7 +1376,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                         <div
                             class="group aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/outbound_sosro.png') }}"
+                            <img src="{{ asset('assets/images/outbound_sosro.webp') }}"
                                 alt="Kebersamaan tim PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
@@ -1413,14 +1398,14 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 flex-1">
                         <div
                             class="group aspect-[16/10] lg:aspect-auto lg:min-h-[210px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/beranda-galeri-bawah-3.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-3.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-3.webp') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-3.webp')) ?: 1 }}"
                                 alt="Aktivasi acara brand TEBS PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 style="object-position: center 35%;"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                         <div
                             class="group aspect-[16/10] lg:aspect-auto lg:min-h-[210px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/beranda-galeri-bawah-4.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-4.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-4.webp') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-4.webp')) ?: 1 }}"
                                 alt="Booth aktivasi Tehbotol Sosro di acara publik PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
@@ -1483,12 +1468,12 @@
                             <div class="relative md:w-64 lg:w-72 shrink-0 flex justify-center items-end mb-5 md:mb-0">
                                 <div
                                     class="w-40 h-36 sm:w-44 sm:h-40 md:w-48 md:h-44 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#e02430] to-[#B11116] shadow-lg shadow-red-900/20 relative overflow-hidden flex items-end justify-center">
-                                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
                                 <img src="{{ asset('assets/images/karyawan-1.webp') }}"
                                     alt="April Riya Enziliana - Product Portfolio" draggable="false"
-                                    class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
+                                    class="absolute bottom-0 h-[225px] sm:h-[255px] md:h-[305px] lg:h-[330px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
 
                             <div class="flex-1 text-center md:text-left relative z-10">
@@ -1524,12 +1509,12 @@
                             <div class="relative md:w-64 lg:w-72 shrink-0 flex justify-center items-end mb-5 md:mb-0">
                                 <div
                                     class="w-40 h-36 sm:w-44 sm:h-40 md:w-48 md:h-44 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#e02430] to-[#B11116] shadow-lg shadow-red-900/20 relative overflow-hidden flex items-end justify-center">
-                                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
                                 <img src="{{ asset('assets/images/karyawan-2.webp') }}"
                                     alt="Adeline Chrisatmaja - Accounting" draggable="false"
-                                    class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
+                                    class="absolute bottom-0 h-[225px] sm:h-[255px] md:h-[305px] lg:h-[330px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
 
                             <div class="flex-1 text-center md:text-left relative z-10">
@@ -1563,12 +1548,12 @@
                             <div class="relative md:w-64 lg:w-72 shrink-0 flex justify-center items-end mb-5 md:mb-0">
                                 <div
                                     class="w-40 h-36 sm:w-44 sm:h-40 md:w-48 md:h-44 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#e02430] to-[#B11116] shadow-lg shadow-red-900/20 relative overflow-hidden flex items-end justify-center">
-                                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
                                 <img src="{{ asset('assets/images/karyawan-3.webp') }}"
                                     alt="Gio Fandi - Food Service" draggable="false"
-                                    class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
+                                    class="absolute bottom-0 h-[225px] sm:h-[255px] md:h-[305px] lg:h-[330px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
 
                             <div class="flex-1 text-center md:text-left relative z-10">
@@ -1603,12 +1588,12 @@
                             <div class="relative md:w-64 lg:w-72 shrink-0 flex justify-center items-end mb-5 md:mb-0">
                                 <div
                                     class="w-40 h-36 sm:w-44 sm:h-40 md:w-48 md:h-44 rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#e02430] to-[#B11116] shadow-lg shadow-red-900/20 relative overflow-hidden flex items-end justify-center">
-                                    <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                                    <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
                                 <img src="{{ asset('assets/images/karyawan-4.webp') }}"
                                     alt="Derian Felix - Brand Marketing" draggable="false"
-                                    class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
+                                    class="absolute bottom-0 h-[225px] sm:h-[255px] md:h-[305px] lg:h-[330px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
 
                             <div class="flex-1 text-center md:text-left relative z-10">
@@ -2047,8 +2032,6 @@
             // Hero Jumbotron Slider (Work Together As A Team & Be Part of Something Bigger)
             const slides = document.querySelectorAll('#jumbotronSlider .slide-item');
             const dots = document.querySelectorAll('#sliderDots .slider-dot');
-            const prevBtn = document.getElementById('prevSlideBtn');
-            const nextBtn = document.getElementById('nextSlideBtn');
             let currentSlide = 0;
             let slideTimer = null;
 
@@ -2116,20 +2099,6 @@
                         startSlideTimer();
                     });
                 });
-
-                if (prevBtn) {
-                    prevBtn.addEventListener('click', () => {
-                        prevSlide();
-                        startSlideTimer();
-                    });
-                }
-
-                if (nextBtn) {
-                    nextBtn.addEventListener('click', () => {
-                        nextSlide();
-                        startSlideTimer();
-                    });
-                }
 
                 const heroSection = document.getElementById('beranda');
                 if (heroSection) {

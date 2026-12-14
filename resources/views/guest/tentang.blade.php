@@ -100,9 +100,9 @@
                     fill="url(#waveAccentTentang)" opacity="0.88" />
             </svg>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -right-8 top-12 md:right-8 md:top-16 w-44 sm:w-56 md:w-68 object-contain pointer-events-none select-none opacity-20 transform rotate-12">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute left-4 bottom-2 md:left-14 md:bottom-4 w-32 sm:w-40 md:w-48 object-contain pointer-events-none select-none opacity-15 transform -rotate-45">
         </div>
 
@@ -126,14 +126,14 @@
                         <div class="hidden sm:block absolute top-3 right-0 -bottom-1 left-9 rounded-3xl border border-white/25 bg-white/5 transform rotate-2 pointer-events-none"></div>
 
                         <div class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/40 border-2 border-white/30 bg-black/30 group z-10">
-                            <img src="{{ asset('assets/images/hero-pabrik-cukul.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-pabrik-cukul.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/hero-pabrik-cukul.webp') }}?v={{ @filemtime(public_path('assets/images/hero-pabrik-cukul.webp')) ?: 1 }}"
                                 alt="Pabrik Perkebunan Cukul PT Sinar Sosro Gunung Slamat"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
                         </div>
 
                         <div class="hidden sm:block relative -mt-20 -ml-2 w-48 md:w-56 rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border-2 border-white/90 bg-slate-900 z-20 transform -rotate-2 transition-transform duration-500 hover:rotate-0" style="aspect-ratio: 10 / 9;">
-                            <img src="{{ asset('assets/images/hero-tentang-tim.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-tentang-tim.jpg')) ?: 1 }}"
+                            <img src="{{ asset('assets/images/hero-tentang-tim.webp') }}?v={{ @filemtime(public_path('assets/images/hero-tentang-tim.webp')) ?: 1 }}"
                                 alt="Kebersamaan Insan PT Sinar Sosro Gunung Slamat"
                                 style="object-position: center 68%;"
                                 class="w-full h-full object-cover">
@@ -152,9 +152,9 @@
                 style="background-image: radial-gradient(rgba(177, 17, 22, 0.13) 1.5px, transparent 1.5px); background-size: 24px 24px; mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 18%, transparent 82%); -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 18%, transparent 82%);">
             </div>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -right-14 top-6 w-48 sm:w-64 object-contain opacity-[0.055] -scale-x-100 rotate-12">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-16 bottom-6 w-48 sm:w-64 object-contain opacity-[0.05] -rotate-12">
 
             <svg class="hidden md:block absolute top-12 left-1/2 -translate-x-1/2 w-[960px] max-w-none h-72 opacity-35"
@@ -382,7 +382,7 @@
     <section id="profil-perusahaan-induk" class="relative w-full bg-white py-10 sm:py-14 md:py-16 overflow-hidden">
         <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
             <div class="relative rounded-[32px] bg-gradient-to-br from-[#fff5f5] via-[#fef2f2] to-[#fff8f8] border border-red-200/70 shadow-[0_18px_48px_rgba(177,17,22,0.08)] py-7 px-6 sm:py-9 sm:px-12 md:py-11 md:px-16 lg:px-20 overflow-hidden">
-                <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                     class="pointer-events-none select-none absolute -top-10 -right-10 w-44 sm:w-52 object-contain opacity-[0.06] rotate-12">
 
             {{-- Header Editorial --}}
@@ -406,7 +406,7 @@
                 {{-- Kartu 1: Profil Perusahaan (/about) --}}
                 <a href="https://www.sinarsosrogunungslamat.id/about" target="_blank" rel="noopener noreferrer"
                     class="group relative rounded-[26px] overflow-hidden min-h-[220px] sm:min-h-[240px] sm:max-h-[280px] flex flex-col justify-between p-5 sm:p-7 shadow-[0_16px_42px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/5 hover:ring-2 hover:ring-[#B11116]/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
-                    <img src="{{ asset('assets/images/profil-sgs-signage.jpg') }}" alt="Profil PT Sinar Sosro Gunung Slamat"
+                    <img src="{{ asset('assets/images/profil-sgs-signage.webp') }}" alt="Profil PT Sinar Sosro Gunung Slamat"
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/20 transition-opacity duration-300 group-hover:via-slate-950/58"></div>
 
@@ -565,7 +565,7 @@
 
         <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
             <div class="sm:hidden absolute inset-x-0 top-36 bottom-0 bg-[#B11116]"></div>
-            <img src="{{ asset('assets/images/rekrutmen-wave-figma.png') }}" alt=""
+            <img src="{{ asset('assets/images/rekrutmen-wave-figma.webp') }}" alt=""
                 class="absolute top-0 -left-[1%] w-[102%] h-[155%] sm:h-[165%] md:h-[175%] max-w-none object-fill -scale-y-100">
             <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#B11116] via-[#B11116]/75 to-transparent"></div>
         </div>

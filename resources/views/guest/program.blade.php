@@ -191,9 +191,9 @@
                     fill="url(#programHorizonFront)" />
             </svg>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-10 bottom-10 md:left-6 md:bottom-14 w-40 sm:w-52 md:w-64 object-contain pointer-events-none select-none opacity-20 transform -rotate-12">
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -right-10 bottom-10 md:right-6 md:bottom-14 w-40 sm:w-52 md:w-64 object-contain pointer-events-none select-none opacity-20 transform -scale-x-100 -rotate-12">
         </div>
 
@@ -218,20 +218,20 @@
                 'short_title' => "Management\nTrainee",
                 'title' => 'Management Trainee',
                 'title_i18n' => 'prog_mt_title',
-                'cover' => 'mt/mt-1.jpg',
+                'cover' => 'mt/mt-1.webp',
                 'prefix' => 'Program ',
                 'highlight' => 'Management Trainee PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
                     ' merupakan jalur percepatan karier bagi fresh graduate dari berbagai jurusan melalui pelatihan terstruktur dan penugasan lintas unit kerja, guna menyiapkan talenta muda menjadi pemimpin masa depan perusahaan.',
                 'desc_i18n' => 'prog_mt_desc',
                 'gallery' => [
-                    ['image' => 'mt/mt-1.jpg', 'alt' => 'Kebersamaan Management Trainee di ruang #SebotolKebaikan'],
-                    ['image' => 'mt/mt-2.jpg', 'alt' => 'Kunjungan pabrik dan gudang distribusi Management Trainee'],
+                    ['image' => 'mt/mt-1.webp', 'alt' => 'Kebersamaan Management Trainee di ruang #SebotolKebaikan'],
+                    ['image' => 'mt/mt-2.webp', 'alt' => 'Kunjungan pabrik dan gudang distribusi Management Trainee'],
                     [
-                        'image' => 'mt/mt-3.jpg',
+                        'image' => 'mt/mt-3.webp',
                         'alt' => 'Sesi pembekalan dan diskusi Management Trainee di kantor pusat',
                     ],
-                    ['image' => 'mt/mt-4.jpg', 'alt' => 'Momen kebersamaan dan bonding angkatan Management Trainee'],
+                    ['image' => 'mt/mt-4.webp', 'alt' => 'Momen kebersamaan dan bonding angkatan Management Trainee'],
                 ],
                 'testi_heading' => 'Apa Kata Management Trainee Kami?',
                 'testi_heading_i18n' => 'prog_mt_testi_title',
@@ -239,7 +239,7 @@
                     [
                         'name' => 'Hary Yantaro',
                         'role' => 'MT Batch 11',
-                        'image' => 'testimoni-hary.jpg',
+                        'image' => 'testimoni-hary.webp',
                         'paragraphs' => [
                             'Program MT di PT Sinar Sosro Gunung Slamat itu paket lengkap! Mulai dari training intensif, sampai diberi kepercayaan langsung untuk bertanggung jawab terhadap aksi nyata di lapangan. Tantangannya seru, ilmunya bermanfaat, dan support system-nya luar biasa! MT Sinar Sosro Gunung Slamat worth it banget!',
                         ],
@@ -247,7 +247,7 @@
                     [
                         'name' => 'Bagas Dwi Putera',
                         'role' => 'MT Batch 9',
-                        'image' => 'testimoni-bagas.jpg',
+                        'image' => 'testimoni-bagas.webp',
                         'paragraphs' => [
                             'Selama mengikuti program MT di PT Sinar Sosro Gunung Slamat, kita memperoleh kesempatan diberikan insight langsung dari seluruh Direksi dari setiap divisi. Pengalaman ini juga memberikan banyak ilmu serta perspektif baru. Selain itu, program ini juga memberikan kita peluang yang besar untuk dapat ditempatkan di mana saja.',
                         ],
@@ -255,7 +255,7 @@
                     [
                         'name' => 'Akbar Putra Andika',
                         'role' => 'MT Batch 10',
-                        'image' => 'testimoni-akbar.jpg',
+                        'image' => 'testimoni-akbar.webp',
                         'paragraphs' => [
                             'Menjadi bagian dari PT Sinar Sosro Gunung Slamat sebagai Management Trainee Batch 10 merupakan sebuah kehormatan dan pengalaman yang sangat berarti. Setiap proses memberikan pembelajaran, wawasan, dan pengalaman berharga untuk terus berkembang, baik secara profesional maupun personal. Sebuah perjalanan berharga untuk terus belajar, bertumbuh, dan memberikan kontribusi terbaik.',
                             'This is more than just a career journey, this is a journey of growth, learning, and becoming better. #SosroAhlinyaTeh',
@@ -264,7 +264,7 @@
                     [
                         'name' => 'Apta Bagas',
                         'role' => 'MT Batch 8',
-                        'image' => 'testimoni-apta.jpg',
+                        'image' => 'testimoni-apta.webp',
                         'paragraphs' => [
                             'Program Management Trainee di PT Sinar Sosro Gunung Slamat menjadi pengalaman belajar yang sangat berharga bagi saya, karena saya berkesempatan mendapatkan insight langsung dari direksi yang memperluas wawasan dan memperdalam pemahaman saya. Serta didampingi oleh mentor yang selalu memberikan dukungan dan arahan. Selain itu, saya dipercaya untuk menjalankan project yang menantang untuk melatih kemampuan critical thinking saya.',
                         ],
@@ -276,7 +276,7 @@
                 'short_title' => "Guru\nMagang",
                 'title' => 'Guru Magang',
                 'title_i18n' => 'prog_gm_title',
-                'cover' => 'guru-magang/cover-guru-magang.jpg',
+                'cover' => 'guru-magang/cover-guru-magang.webp',
                 'prefix' => 'Program ',
                 'highlight' => 'Guru Magang PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
@@ -284,23 +284,23 @@
                 'desc_i18n' => 'prog_gm_desc',
                 'gallery' => [
                     [
-                        'image' => 'guru-magang/guru-magang-1.jpg',
+                        'image' => 'guru-magang/guru-magang-1.webp',
                         'alt' => 'Pembukaan Pelatihan Guru Magang PT Sinar Sosro Gunung Slamat',
                     ],
                     [
-                        'image' => 'guru-magang/guru-magang-2.jpg',
+                        'image' => 'guru-magang/guru-magang-2.webp',
                         'alt' => 'Pemaparan materi industri Program Guru Magang',
                     ],
                     [
-                        'image' => 'guru-magang/guru-magang-3.jpg',
+                        'image' => 'guru-magang/guru-magang-3.webp',
                         'alt' => 'Diskusi dan pembagian perlengkapan peserta Guru Magang',
                     ],
                     [
-                        'image' => 'guru-magang/guru-magang-4.jpg',
+                        'image' => 'guru-magang/guru-magang-4.webp',
                         'alt' => 'Peserta Guru Magang menyimak sesi pelatihan',
                     ],
                     [
-                        'image' => 'guru-magang/guru-magang-5.jpg',
+                        'image' => 'guru-magang/guru-magang-5.webp',
                         'alt' => 'Sesi interaksi dan sharing bersama tim Sosro',
                     ],
                 ],
@@ -312,7 +312,7 @@
                         'role' => 'Guru / Staff Sarana Prasarana',
                         'school' => 'SMK Islam AA Jakarta Barat',
                         'initials' => 'RA',
-                        'school_photo' => 'guru-magang/smk-islam-aa.jpg',
+                        'school_photo' => 'guru-magang/smk-islam-aa.webp',
                         'school_photo_alt' => 'Kunjungan Guru Magang SMK Islam AA Jakarta Barat di Pabrik Sosro',
                         'kesan' =>
                             'Saat mengikuti Guru Magang di Sosro sangat menyenangkan dan banyak ilmu yang saya dapat. Saya jadi lebih tahu jenis-jenis teh dan juga diajak berkeliling di Pabrik Sosro Cibitung dengan fasilitas dan teknologi yang sangat canggih.',
@@ -323,7 +323,7 @@
                         'role' => 'Guru DKV',
                         'school' => 'SMK Tanjung Priok 1',
                         'initials' => 'MA',
-                        'school_photo' => 'guru-magang/smk-tanjung-priok-1-a.jpg',
+                        'school_photo' => 'guru-magang/smk-tanjung-priok-1-a.webp',
                         'school_photo_alt' =>
                             'Kegiatan Guru Magang SMK Tanjung Priok 1 di PT Sinar Sosro Gunung Slamat',
                         'kesan' =>
@@ -336,7 +336,7 @@
                         'role' => 'Guru Kreativitas, Inovasi & Kewirausahaan',
                         'school' => 'SMK Tanjung Priok 1',
                         'initials' => 'KS',
-                        'school_photo' => 'guru-magang/smk-tanjung-priok-1-b.jpg',
+                        'school_photo' => 'guru-magang/smk-tanjung-priok-1-b.webp',
                         'school_photo_alt' =>
                             'Kunjungan Guru Magang SMK Tanjung Priok 1 di PT Sinar Sosro Gunung Slamat',
                         'kesan' =>
@@ -351,7 +351,7 @@
                 'short_title' => "Pemagangan\nSales",
                 'title' => 'Pemagangan Sales',
                 'title_i18n' => 'prog_ps_title',
-                'cover' => 'pemagangan-sales/sales-1.jpg',
+                'cover' => 'pemagangan-sales/sales-1.webp',
                 'prefix' => 'Program ',
                 'highlight' => 'Pemagangan Sales PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
@@ -359,23 +359,23 @@
                 'desc_i18n' => 'prog_ps_desc',
                 'gallery' => [
                     [
-                        'image' => 'pemagangan-sales/sales-1.jpg',
+                        'image' => 'pemagangan-sales/sales-1.webp',
                         'alt' => 'Briefing pagi peserta Pemagangan Sales sebelum distribusi',
                     ],
                     [
-                        'image' => 'pemagangan-sales/sales-2.jpg',
+                        'image' => 'pemagangan-sales/sales-2.webp',
                         'alt' => 'Persiapan dan penataan produk pada armada motoris',
                     ],
                     [
-                        'image' => 'pemagangan-sales/sales-3.jpg',
+                        'image' => 'pemagangan-sales/sales-3.webp',
                         'alt' => 'Koordinasi operasional gudang dan tim distribusi',
                     ],
                     [
-                        'image' => 'pemagangan-sales/sales-4.jpg',
+                        'image' => 'pemagangan-sales/sales-4.webp',
                         'alt' => 'Pengenalan produk dan pembekalan teknis penjualan lapangan',
                     ],
                     [
-                        'image' => 'pemagangan-sales/sales-5.jpg',
+                        'image' => 'pemagangan-sales/sales-5.webp',
                         'alt' => 'Kebersamaan peserta dan tim Pemagangan Sales PT Sinar Sosro Gunung Slamat',
                     ],
                 ],
@@ -384,32 +384,32 @@
                 'testimonials' => [
                     [
                         'name' => 'Aji Tresna',
-                        'role' => 'Sales Jakarta & Banten',
-                        'image' => 'testimoni-aji.jpg',
+                        'role' => 'Sales Motoris',
+                        'image' => 'testimoni-aji.webp',
                         'paragraphs' => [
                             'Bekerja bukan hanya tentang mencapai target, tetapi tentang tumbuh bersama orang-orang hebat. Suasana yang positif, komunikasi yang terbuka, dan dukungan yang nyata menjadikan setiap tantangan sebagai peluang untuk berkembang.',
                         ],
                     ],
                     [
                         'name' => 'Lalu Rusli',
-                        'role' => 'Motoris',
-                        'image' => 'testimoni-rusli.jpg',
+                        'role' => 'Sales Magang',
+                        'image' => 'testimoni-rusli.webp',
                         'paragraphs' => [
                             'Program Sales Magang mengasah kemampuan kinerja saya menjadi lebih baik dan efisien. Ditambah lingkungan dan rekan kerja yang mau saling membantu satu sama lain, serta atasan yang selalu membimbing dari yang tidak bisa menjadi bisa.',
                         ],
                     ],
                     [
                         'name' => 'Rijal Azmi',
-                        'role' => 'Sales Magang',
-                        'image' => 'testimoni-rijal.jpg',
+                        'role' => 'Sales Motoris',
+                        'image' => 'testimoni-rijal.webp',
                         'paragraphs' => [
                             'Selama mengikuti program Sales Magang, saya mendapatkan banyak ilmu dan pengalaman baru. Lingkungan kerja yang produktif dan kooperatif juga sangat membantu saya dalam mengembangkan kemampuan serta meningkatkan kepercayaan diri.',
                         ],
                     ],
                     [
                         'name' => 'Aloysius Fernando',
-                        'role' => 'Motoris',
-                        'image' => 'testimoni-aloysius.jpg',
+                        'role' => 'Sales Motoris',
+                        'image' => 'testimoni-aloysius.webp',
                         'paragraphs' => [
                             'Program ini melatih kemampuan komunikasi dan negosiasi saya secara langsung. Bertemu banyak customer setiap hari memberi pengalaman berharga sekaligus memperluas jaringan relasi saya.',
                         ],
@@ -421,7 +421,7 @@
                 'short_title' => 'Internship',
                 'title' => 'Internship',
                 'title_i18n' => 'prog_int_title',
-                'cover' => 'internship/intern-2.jpg',
+                'cover' => 'internship/intern-2.webp',
                 'prefix' => 'Program ',
                 'highlight' => 'Internship PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
@@ -429,23 +429,23 @@
                 'desc_i18n' => 'prog_int_desc',
                 'gallery' => [
                     [
-                        'image' => 'internship/intern-1.jpg',
+                        'image' => 'internship/intern-1.webp',
                         'alt' => 'Kolaborasi proyek dan diskusi peserta Internship di kantor pusat',
                     ],
                     [
-                        'image' => 'internship/intern-2.jpg',
+                        'image' => 'internship/intern-2.webp',
                         'alt' => 'Kebersamaan peserta Internship PT Sinar Sosro Gunung Slamat',
                     ],
                     [
-                        'image' => 'internship/intern-3.jpg',
+                        'image' => 'internship/intern-3.webp',
                         'alt' => 'Diskusi dan kolaborasi proyek peserta Internship di kantor pusat',
                     ],
                     [
-                        'image' => 'internship/intern-4.jpg',
+                        'image' => 'internship/intern-4.webp',
                         'alt' => 'Kegiatan lapangan dan kebersamaan peserta Internship PT Sinar Sosro Gunung Slamat',
                     ],
                     [
-                        'image' => 'internship/intern-5.jpg',
+                        'image' => 'internship/intern-5.webp',
                         'alt' => 'Kunjungan peserta Internship ke Perkebunan Cukul Pabrik Pengolahan Teh Hitam CTC',
                     ],
                 ],
@@ -455,7 +455,7 @@
                     [
                         'name' => 'Faruchrunisa Zahra',
                         'role' => 'IPB University - Intern Marketing Event and Activation',
-                        'image' => 'testimoni-faruchrunisa.jpg',
+                        'image' => 'testimoni-faruchrunisa.webp',
                         'paragraphs' => [
                             'Menjalani magang di PT Sinar Sosro Gunung Slamat menjadi pengalaman berharga untuk belajar dan berkembang. Saya belajar tentang pentingnya komunikasi, kerja sama lintas divisi, serta keberanian dalam mengambil tanggung jawab. Dukungan tim dan lingkungan kerja yang suportif, termasuk melalui sesi tea time bulanan bersama pembicara inspiratif, semakin memperluas wawasan saya. Terima kasih telah memberikan kesempatan untuk mencoba, belajar, dan bertumbuh.',
                         ],
@@ -463,15 +463,15 @@
                     [
                         'name' => 'Aulia Adam Firmansyah',
                         'role' => 'Politeknik APP - Intern Supply Chain',
-                        'image' => 'testimoni-aulia-adam.jpg',
+                        'image' => 'testimoni-aulia-adam.webp',
                         'paragraphs' => [
                             'Lingkungan kerja yang berjalan dengan data dan pengalaman profesional, serta mengedepankan komunikasi dan memberikan kesempatan belajar yang luas.',
                         ],
                     ],
                     [
                         'name' => 'Alexandra Aldrich Prajitno',
-                        'role' => 'Bina Nusantara University - HC Wilayah Intern',
-                        'image' => 'testimoni-alexandra.jpg',
+                        'role' => 'Binus University - HC Wilayah Intern',
+                        'image' => 'testimoni-alexandra.webp',
                         'paragraphs' => [
                             'Banyak sekali hal baru yang saya pelajari selama di sini. Lingkungan pekerjaan yang sangat suportif, seru, dan baik serta mentor saya yang sangat sabar dalam mengajari dan menjawab setiap pertanyaan saya saat saya merasa kesulitan. Tidak hanya itu, saya diajarkan banyak hal, tidak hanya perihal yang gampang tetapi juga pekerjaan atau perihal yang kompleks. Hal tersebut membuat saya merasa sangat terdukung dan berkembang selama menjalani internship di sini.',
                         ],
@@ -479,7 +479,7 @@
                     [
                         'name' => 'Marcella Saputra',
                         'role' => 'Universitas Tarumanagara - Intern HC',
-                        'image' => 'testimoni-marcella.jpg',
+                        'image' => 'testimoni-marcella.webp',
                         'paragraphs' => [
                             'Merupakan pengalaman yang berharga untuk saya karena pernah menjadi bagian dari keluarga SGS. Lingkungannya sangat suportif dan saya telah mendapatkan banyak pelajaran berharga selama melaksanakan magang di sini.',
                         ],
@@ -575,9 +575,9 @@
                             </div>
 
                             {{-- Ornamen Sosro di sudut kiri bawah & kanan atas --}}
-                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                 class="pointer-events-none select-none absolute -bottom-10 -left-8 w-40 sm:w-48 object-contain opacity-[0.13] -rotate-12 brightness-200">
-                            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+                            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                                 class="pointer-events-none select-none absolute -top-10 -right-8 w-36 sm:w-44 object-contain opacity-[0.11] rotate-12 brightness-200">
 
                             {{-- Aksen daun teh halus (tidak menabrak teks/angka) --}}

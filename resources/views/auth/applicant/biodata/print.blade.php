@@ -260,7 +260,7 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
     $todaySignature = $u($hari . ', ' . $fmtDate($now));
 @endphp
 
-<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.png') }}" alt="Sinar Sosro Rekso"></div><div class="pn">1</div>
+<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.webp') }}" alt="Sinar Sosro Rekso"></div><div class="pn">1</div>
 <div class="ttl">FORMULIR BIODATA CALON KARYAWAN</div><div class="hr"></div>
 @if ($showJobTitle)
 <div class="g" style="margin-top:12px;height:18px"><b style="font-size:12.5px;margin-left:11px;white-space:nowrap">Jabatan yang dilamar :&nbsp;</b>{!! $I(0, $jobTitle ?? '') !!}</div><div class="hr" style="margin-top:9px"></div>
@@ -311,7 +311,7 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
 <div style="margin-left:12px;font-size:10.5px"><b><i>* Bagi anggota keluarga yang sudah meninggal, harap tetap dicantumkan pada kolom nama dan diberi tanda (+)</i></b></div>
 </div>
 
-<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.png') }}" alt="Sinar Sosro Rekso"></div><div class="pn">2</div>
+<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.webp') }}" alt="Sinar Sosro Rekso"></div><div class="pn">2</div>
 <div style="margin:0 0 3px 6px"><b>C. 1. RIWAYAT PENDIDIKAN FORMAL</b></div>
 <table style="width:692px;margin-left:-18px"><tr><th style="width:10%">Jenjang<th style="width:32%">Nama Sekolah<th style="width:9%">Kota<th style="width:6%">Th.<br>Masuk<th style="width:6%">Th.<br>Lulus<th style="width:18%">Fakultas / Jurusan<th style="width:19%">Keterangan / IPK</tr>
 @for ($i = 0; $i < 4; $i++)
@@ -330,7 +330,7 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
 {!! $jobHtml(1) !!}<div style="height:10px"></div>{!! $jobHtml(2) !!}
 </div>
 
-<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.png') }}" alt="Sinar Sosro Rekso"></div><div class="pn">3</div>
+<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.webp') }}" alt="Sinar Sosro Rekso"></div><div class="pn">3</div>
 {!! $jobHtml(3) !!}
 <div style="margin:14px 0 6px 6px"><b>Gambarkan Struktur Organisasi Perusahaan Anda (terakhir) dan posisi Anda di dalamnya !</b></div>
 <textarea style="width:718px;margin-left:-18px;height:180px;border:1px solid #000;resize:none;display:block;padding:4px" readonly tabindex="-1"></textarea>
@@ -348,7 +348,7 @@ td div.cell-data{outline:0;min-height:14px;word-break:break-word;overflow-wrap:a
 <table class="t2" style="width:610px;margin-left:19px"><tr><th style="width:35%">Jenis Pekerjaan<th style="width:11%">No. Urut<th style="width:41%">Jenis Pekerjaan<th style="width:13%">No. Urut</tr>{!! $interestRows !!}</table>
 </div>
 
-<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.png') }}" alt="Sinar Sosro Rekso"></div><div class="pn">4</div>
+<div class="pg"><div class="fn">No Form: HC-ODR.FRM.001.00</div><div class="lg"><img src="{{ asset('assets/images/header-sosro-rekso.webp') }}" alt="Sinar Sosro Rekso"></div><div class="pn">4</div>
 <div style="margin:0 0 4px 6px"><b>E. LAIN-LAIN</b></div>
 <div class="q">1. Berapa gaji yang Anda harapkan ?{!! $I(0, $expectation?->salary_expectation ? 'Rp ' . number_format($expectation->salary_expectation, 0, ',', '.') : '') !!}</div>
 <div class="q">2. Fasilitas apa saja yang Anda harapkan ?{!! $I(0, $expectation?->facility_expectation) !!}</div>

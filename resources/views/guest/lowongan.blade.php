@@ -57,7 +57,7 @@
                 <path d="M0,480 C260,450 500,515 800,488 C1100,460 1300,505 1440,495 L1440,600 L0,600 Z" fill="url(#waveBottomLowongan)" />
             </svg>
 
-            <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
+            <img src="{{ asset('assets/images/sosro-ornament.webp') }}" alt=""
                 class="absolute -left-6 top-14 md:left-4 md:top-18 w-44 sm:w-56 md:w-68 lg:w-76 object-contain pointer-events-none select-none opacity-20 transform -rotate-12">
         </div>
 
