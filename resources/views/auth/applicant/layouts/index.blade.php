@@ -26,7 +26,7 @@
 
 <body>
 
-    <div class="min-h-screen flex flex-col max-w-[1900px] mx-auto">
+    <div class="min-h-screen flex flex-col max-w-[1900px] mx-auto overflow-x-clip">
         @include('auth.applicant.layouts.navbar')
         <main class="flex-1">
             @yield('content')

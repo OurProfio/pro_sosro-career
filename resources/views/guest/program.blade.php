@@ -83,9 +83,10 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            padding: 8px 18px;
+            min-height: 44px;
+            padding: 10px 20px;
             border-radius: 9999px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.01em;
             transition: color 220ms ease;
@@ -217,7 +218,7 @@
                 'short_title' => "Management\nTrainee",
                 'title' => 'Management Trainee',
                 'title_i18n' => 'prog_mt_title',
-                'cover' => 'cukul/cukul-diskusi-peta.jpg',
+                'cover' => 'mt/mt-1.jpg',
                 'prefix' => 'Program ',
                 'highlight' => 'Management Trainee PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
@@ -275,7 +276,7 @@
                 'short_title' => "Guru\nMagang",
                 'title' => 'Guru Magang',
                 'title_i18n' => 'prog_gm_title',
-                'cover' => 'cukul/cukul-briefing-pabrik.jpg',
+                'cover' => 'guru-magang/cover-guru-magang.jpg',
                 'prefix' => 'Program ',
                 'highlight' => 'Guru Magang PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
@@ -350,7 +351,7 @@
                 'short_title' => "Pemagangan\nSales",
                 'title' => 'Pemagangan Sales',
                 'title_i18n' => 'prog_ps_title',
-                'cover' => 'cukul/cukul-operasional-lapangan.jpg',
+                'cover' => 'pemagangan-sales/sales-1.jpg',
                 'prefix' => 'Program ',
                 'highlight' => 'Pemagangan Sales PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
@@ -375,7 +376,7 @@
                     ],
                     [
                         'image' => 'pemagangan-sales/sales-5.jpg',
-                        'alt' => 'Peserta Pemagangan Sales bersama produk di gudang distribusi',
+                        'alt' => 'Kebersamaan peserta dan tim Pemagangan Sales PT Sinar Sosro Gunung Slamat',
                     ],
                 ],
                 'testi_heading' => 'Apa Kata Pemagangan Sales Kami?',
@@ -420,7 +421,7 @@
                 'short_title' => 'Internship',
                 'title' => 'Internship',
                 'title_i18n' => 'prog_int_title',
-                'cover' => 'cukul/cukul-tim-jas-lab.jpg',
+                'cover' => 'internship/intern-2.jpg',
                 'prefix' => 'Program ',
                 'highlight' => 'Internship PT Sinar Sosro Gunung Slamat',
                 'suffix' =>
@@ -431,9 +432,22 @@
                         'image' => 'internship/intern-1.jpg',
                         'alt' => 'Kolaborasi proyek dan diskusi peserta Internship di kantor pusat',
                     ],
-                    ['image' => 'cukul/cukul-pucuk-teh.jpg', 'alt' => 'Pengenalan bahan baku pucuk teh pilihan'],
-                    ['image' => 'cukul/cukul-pemetik-lereng.jpg', 'alt' => 'Eksplorasi aktivitas perkebunan teh'],
-                    ['image' => 'cukul/cukul-pemetik-luas.jpg', 'alt' => 'Menjadi bagian dari keluarga Insan Sosro'],
+                    [
+                        'image' => 'internship/intern-2.jpg',
+                        'alt' => 'Kebersamaan peserta Internship PT Sinar Sosro Gunung Slamat',
+                    ],
+                    [
+                        'image' => 'internship/intern-3.jpg',
+                        'alt' => 'Diskusi dan kolaborasi proyek peserta Internship di kantor pusat',
+                    ],
+                    [
+                        'image' => 'internship/intern-4.jpg',
+                        'alt' => 'Kegiatan lapangan dan kebersamaan peserta Internship PT Sinar Sosro Gunung Slamat',
+                    ],
+                    [
+                        'image' => 'internship/intern-5.jpg',
+                        'alt' => 'Kunjungan peserta Internship ke Perkebunan Cukul Pabrik Pengolahan Teh Hitam CTC',
+                    ],
                 ],
                 'testi_heading' => 'Apa Kata Internship Kami?',
                 'testi_heading_i18n' => 'prog_int_testi_title',
@@ -486,7 +500,7 @@
                             aria-pressed="{{ $isActive ? 'true' : 'false' }}"
                             class="program-accordion-card group relative h-48 sm:h-full rounded-2xl overflow-hidden cursor-pointer text-left transition-[flex-grow,box-shadow,transform] duration-500 ease-out focus:outline-none {{ $isActive ? 'sm:flex-[2.6] shadow-xl ring-2 ring-[#B11116]/30' : 'sm:flex-1 shadow-md hover:shadow-lg' }}">
 
-                            <img src="{{ asset('assets/images/' . $item['cover']) }}" alt="{{ $item['title'] }}"
+                            <img src="{{ asset('assets/images/' . $item['cover']) }}?v={{ @filemtime(public_path('assets/images/' . $item['cover'])) ?: 1 }}" alt="{{ $item['title'] }}"
                                 class="program-card-img absolute inset-0 w-full h-full object-cover transition-all duration-500 {{ $isActive ? 'grayscale-0 opacity-100 scale-100' : 'grayscale opacity-50 scale-105' }}">
 
                             <div
@@ -510,13 +524,13 @@
                             </div>
 
                             <div
-                                class="program-card-expanded absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end gap-3 text-white transition-all duration-400 {{ $isActive ? 'opacity-100 translate-y-0' : 'opacity-0 pointer-events-none translate-y-3' }}">
-                                <span class="text-4xl sm:text-5xl font-extrabold leading-none drop-shadow-sm shrink-0">
+                                class="program-card-expanded absolute inset-x-0 bottom-0 p-3 sm:p-5 flex flex-col items-start justify-end gap-1 sm:flex-row sm:items-end sm:gap-3 text-white transition-all duration-400 {{ $isActive ? 'opacity-100 translate-y-0' : 'opacity-0 pointer-events-none translate-y-3' }}">
+                                <span class="text-2xl sm:text-5xl font-extrabold leading-none drop-shadow-sm shrink-0">
                                     {{ $item['number'] }}
                                 </span>
-                                <span class="w-[2px] h-10 bg-white/90 shrink-0 mb-0.5"></span>
+                                <span class="h-[2px] w-6 sm:w-[2px] sm:h-10 bg-white/90 shrink-0 mb-0.5"></span>
                                 <span
-                                    class="text-base sm:text-lg font-bold leading-tight whitespace-pre-line drop-shadow-sm">
+                                    class="text-sm sm:text-lg font-bold leading-tight whitespace-pre-line drop-shadow-sm">
                                     {{ $item['short_title'] }}
                                 </span>
                             </div>
@@ -635,7 +649,7 @@
                                 class="relative rounded-2xl bg-[#f8fafc] border border-slate-200/90 p-2 sm:p-4 overflow-hidden">
                                 {{-- Active Selection Detail Card (Top Right — hidden until hover) --}}
                                 <div id="mapActiveCard"
-                                    class="hidden opacity-0 pointer-events-none transition-opacity duration-150 relative z-20 mb-3 sm:mb-0 sm:absolute sm:top-5 sm:right-5 sm:w-72 bg-white border border-slate-200 border-l-[3px] border-l-[#B11116] rounded-lg shadow-[0_6px_20px_rgba(15,23,42,0.08)] overflow-hidden">
+                                    class="hidden opacity-0 sm:pointer-events-none transition-opacity duration-150 relative z-20 mb-3 sm:mb-0 sm:absolute sm:top-5 sm:right-5 sm:w-72 bg-white border border-slate-200 border-l-[3px] border-l-[#B11116] rounded-lg shadow-[0_6px_20px_rgba(15,23,42,0.08)] overflow-hidden">
                                     <div class="px-4 py-3.5 flex items-start gap-3">
                                         <img src="{{ asset('assets/images/tutup-botol-sosro-v2.svg') }}" alt=""
                                             class="w-11 h-14 object-contain shrink-0 -mt-0.5 select-none">
@@ -645,6 +659,10 @@
                                             <p id="mapActiveRegion" class="mt-0.5 text-xs text-slate-500 leading-snug">
                                                 Sumatera Utara</p>
                                         </div>
+                                        <button type="button" id="mapActiveClose" aria-label="Tutup detail lokasi"
+                                            class="sm:hidden shrink-0 w-10 h-10 -mr-2 -mt-1.5 flex items-center justify-center rounded-full text-slate-500 hover:text-slate-800 hover:bg-slate-100 text-xl font-bold transition cursor-pointer">
+                                            &times;
+                                        </button>
                                     </div>
                                     <div class="px-4 py-2 bg-[#faf8f8] border-t border-slate-100">
                                         <span id="mapActiveCategory" class="text-xs font-semibold text-[#B11116]">Pabrik
@@ -681,18 +699,22 @@
                                     </svg>
                                 </div>
                             </div>
+                            <div id="mapMobileChips" class="sm:hidden mt-3 flex flex-wrap gap-1.5" aria-label="Pilih lokasi pada peta"></div>
                         </div>
                     @endif
 
                     <div class="program-gallery-strip grid grid-cols-2 gap-3.5 max-w-5xl mx-auto mt-9 sm:mt-11"
                         data-gallery-group="{{ $idx }}">
                         @foreach ($item['gallery'] as $pIdx => $photo)
+                            @php
+                                $photoUrl = asset('assets/images/' . $photo['image']) . '?v=' . (@filemtime(public_path('assets/images/' . $photo['image'])) ?: 1);
+                            @endphp
                             <button type="button" data-lightbox-trigger data-lightbox-group="{{ $idx }}"
                                 data-lightbox-index="{{ $pIdx }}"
-                                data-lightbox-src="{{ asset('assets/images/' . $photo['image']) }}"
+                                data-lightbox-src="{{ $photoUrl }}"
                                 data-lightbox-alt="{{ $photo['alt'] }}" aria-label="Perbesar foto: {{ $photo['alt'] }}"
                                 class="program-gallery-item group relative aspect-square md:aspect-auto rounded-2xl overflow-hidden bg-[#B11116]/10 shadow-md hover:shadow-xl cursor-zoom-in text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
-                                <img src="{{ asset('assets/images/' . $photo['image']) }}" alt="{{ $photo['alt'] }}"
+                                <img src="{{ $photoUrl }}" alt="{{ $photo['alt'] }}"
                                     class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                                 <div
                                     class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent px-3.5 py-3 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
@@ -768,7 +790,7 @@
                                                 <div class="flex items-center gap-2">
                                                     <button type="button" data-focus-testi-prev
                                                         aria-label="Testimoni sebelumnya"
-                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        class="cursor-pointer w-11 h-11 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
                                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
                                                             stroke="currentColor" stroke-width="2.2">
                                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -777,7 +799,7 @@
                                                     </button>
                                                     <button type="button" data-focus-testi-next
                                                         aria-label="Testimoni berikutnya"
-                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        class="cursor-pointer w-11 h-11 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
                                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
                                                             stroke="currentColor" stroke-width="2.2">
                                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -835,7 +857,7 @@
                                         class="{{ $gIdx === 0 ? 'grid' : 'hidden' }} grid-cols-1 md:grid-cols-12">
                                         {{-- Foto Sekolah (Kiri 5 Kolom) --}}
                                         <div
-                                            class="md:col-span-5 relative min-h-[230px] sm:min-h-[280px] md:min-h-[340px] bg-slate-200 overflow-hidden">
+                                            class="md:col-span-5 relative min-h-[230px] sm:min-h-[280px] md:min-h-[340px] max-h-[340px] md:max-h-none bg-slate-200 overflow-hidden">
                                             <img src="{{ asset('assets/images/' . $s['school_photo']) }}"
                                                 alt="{{ $s['school_photo_alt'] }}" class="w-full h-full object-cover">
                                             <div
@@ -887,10 +909,10 @@
                                                         <p class="text-xs text-slate-500 truncate">{{ $s['role'] }}</p>
                                                     </div>
                                                 </div>
-                                                <div class="flex items-center gap-1.5 shrink-0">
+                                                <div class="flex items-center gap-2 shrink-0">
                                                     <button type="button" data-gm-testi-prev
                                                         aria-label="Sekolah sebelumnya"
-                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        class="cursor-pointer w-11 h-11 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
                                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
                                                             stroke="currentColor" stroke-width="2.2">
                                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -899,7 +921,7 @@
                                                     </button>
                                                     <button type="button" data-gm-testi-next
                                                         aria-label="Sekolah berikutnya"
-                                                        class="cursor-pointer w-9 h-9 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
+                                                        class="cursor-pointer w-11 h-11 rounded-full border border-slate-200 bg-white hover:border-[#B11116] hover:text-[#B11116] text-slate-600 flex items-center justify-center transition">
                                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
                                                             stroke="currentColor" stroke-width="2.2">
                                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -980,21 +1002,21 @@
     <div id="programGalleryLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto galeri"
         class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4 sm:p-8">
         <button type="button" id="lightboxCloseBtn" aria-label="Tutup pratinjau"
-            class="cursor-pointer absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            class="cursor-pointer z-20 absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 border border-white/25 text-white flex items-center justify-center transition">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
 
         <button type="button" id="lightboxPrevBtn" aria-label="Foto sebelumnya"
-            class="cursor-pointer absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            class="cursor-pointer z-20 absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 border border-white/25 text-white flex items-center justify-center transition">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
         </button>
 
         <button type="button" id="lightboxNextBtn" aria-label="Foto berikutnya"
-            class="cursor-pointer absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            class="cursor-pointer z-20 absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 border border-white/25 text-white flex items-center justify-center transition">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
@@ -1002,7 +1024,7 @@
 
         <div class="flex flex-col items-center max-w-[92vw] max-h-[88vh]">
             <img id="lightboxImage" src="" alt=""
-                class="max-h-[76vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl select-none">
+                class="max-h-[76vh] max-w-[min(90vw,1024px)] w-auto h-auto object-contain rounded-2xl shadow-2xl select-none">
             <div class="mt-3.5 text-center px-4">
                 <p id="lightboxCaption" class="text-white text-sm sm:text-base font-semibold"></p>
                 <p id="lightboxCounter" class="mt-0.5 text-white/65 text-xs font-medium"></p>
@@ -1164,6 +1186,18 @@
                     if (e.target === lightboxEl) closeLightbox();
                 });
 
+                let lightboxSwipeX = 0;
+                lightboxEl.addEventListener('touchstart', (e) => {
+                    lightboxSwipeX = e.changedTouches[0].clientX;
+                }, { passive: true });
+                lightboxEl.addEventListener('touchend', (e) => {
+                    const dx = e.changedTouches[0].clientX - lightboxSwipeX;
+                    if (Math.abs(dx) > 45 && currentGroupItems.length > 1) {
+                        if (dx < 0) lightboxNextBtn?.click();
+                        else lightboxPrevBtn?.click();
+                    }
+                }, { passive: true });
+
                 document.addEventListener('keydown', (e) => {
                     if (lightboxEl.classList.contains('hidden')) return;
                     if (e.key === 'Escape') closeLightbox();
@@ -1179,8 +1213,9 @@
                 if (stageTabs.length <= 1 || stagePanels.length <= 1) return;
 
                 const AUTO_MS = 8000;
-                const prefersReducedMotion = window.matchMedia && window.matchMedia(
-                    '(prefers-reduced-motion: reduce)').matches;
+                const prefersReducedMotion = (window.matchMedia && window.matchMedia(
+                    '(prefers-reduced-motion: reduce)').matches) || (window.matchMedia && window.matchMedia(
+                    '(pointer: coarse)').matches);
                 let activeIdxLocal = 0;
                 let autoTimer = null;
                 let remainingMs = AUTO_MS;
@@ -1329,8 +1364,9 @@
             const gmTestiPanels = Array.from(document.querySelectorAll('[data-gm-testi-panel]'));
             if (gmTestiStage && gmTestiTabs.length && gmTestiPanels.length) {
                 const GM_AUTO_MS = 8000;
-                const prefersReducedMotion = window.matchMedia && window.matchMedia(
-                    '(prefers-reduced-motion: reduce)').matches;
+                const prefersReducedMotion = (window.matchMedia && window.matchMedia(
+                    '(prefers-reduced-motion: reduce)').matches) || (window.matchMedia && window.matchMedia(
+                    '(pointer: coarse)').matches);
                 let gmActive = 0;
                 let gmTimer = null;
                 let gmRemaining = GM_AUTO_MS;
@@ -1655,12 +1691,26 @@
                 const switchTrackEl = document.getElementById('mapSwitchTrack');
                 const filterBtns = Array.from(document.querySelectorAll('.map-filter-btn'));
                 const activeCardEl = document.getElementById('mapActiveCard');
+                const activeCloseBtn = document.getElementById('mapActiveClose');
+                const mobileChipsEl = document.getElementById('mapMobileChips');
+                const mapSvgEl = document.getElementById('indonesiaMapSvg');
                 const activeCategoryEl = document.getElementById('mapActiveCategory');
                 const activeTitleEl = document.getElementById('mapActiveTitle');
                 const activeRegionEl = document.getElementById('mapActiveRegion');
+                const isCoarseMapPointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
                 let activeFilter = 'pabrik';
                 let activeMapId = null;
+
+                const syncMobileChipsHighlight = () => {
+                    if (!mobileChipsEl) return;
+                    mobileChipsEl.querySelectorAll('[data-mobile-chip]').forEach((chip) => {
+                        const isSel = chip.dataset.mobileChip === activeMapId;
+                        chip.className = isSel
+                            ? 'cursor-pointer min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold bg-[#B11116] text-white border border-[#B11116] shadow-xs transition'
+                            : 'cursor-pointer min-h-[38px] px-3 py-1.5 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:border-red-200 hover:text-[#B11116] transition';
+                    });
+                };
 
                 const updateActiveCard = (loc) => {
                     if (!loc) return;
@@ -1674,6 +1724,8 @@
                         activeCardEl.classList.remove('hidden', 'opacity-0');
                         activeCardEl.classList.add('opacity-100');
                     }
+
+                    syncMobileChipsHighlight();
 
                     document.querySelectorAll('[data-dir-item]').forEach((item) => {
                         const isSelected = item.dataset.dirItem === loc.id;
@@ -1689,6 +1741,7 @@
                         activeCardEl.classList.add('hidden', 'opacity-0');
                         activeCardEl.classList.remove('opacity-100');
                     }
+                    syncMobileChipsHighlight();
                     document.querySelectorAll('[data-dir-item]').forEach((item) => {
                         item.className =
                             'w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border-l-2 border-transparent text-slate-700 hover:bg-slate-50 font-medium transition select-none';
@@ -1782,11 +1835,11 @@
                         capImg.style.pointerEvents = 'none';
                         g.appendChild(capImg);
 
-                        // Area hover/klik bulat presisi tepat di lingkaran logo tutup botol (tidak membesar saat hover)
+                        // Area hover/klik bulat dengan target sentuh lebih luas di perangkat mobile
                         const hitArea = document.createElementNS(svgNS, 'circle');
                         hitArea.setAttribute('cx', px);
                         hitArea.setAttribute('cy', py);
-                        hitArea.setAttribute('r', (9.5 * pinScale).toFixed(2));
+                        hitArea.setAttribute('r', ((isCoarseMapPointer ? 16 : 9.5) * pinScale).toFixed(2));
                         hitArea.setAttribute('fill', 'transparent');
                         hitArea.style.cursor = 'pointer';
                         g.appendChild(hitArea);
@@ -1807,13 +1860,41 @@
                             hideActiveCard();
                         };
 
-                        hitArea.addEventListener('mouseenter', highlightPin);
-                        hitArea.addEventListener('click', highlightPin);
-                        hitArea.addEventListener('mouseleave', resetPin);
+                        hitArea.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            highlightPin();
+                        });
+                        if (!isCoarseMapPointer) {
+                            hitArea.addEventListener('mouseenter', highlightPin);
+                            hitArea.addEventListener('mouseleave', resetPin);
+                        }
 
                         dotsLayer.appendChild(g);
                     });
+
+                    if (mobileChipsEl) {
+                        mobileChipsEl.innerHTML = '';
+                        visible.forEach((loc) => {
+                            const chip = document.createElement('button');
+                            chip.type = 'button';
+                            chip.dataset.mobileChip = loc.id;
+                            chip.textContent = loc.name;
+                            chip.addEventListener('click', () => {
+                                activeMapId = loc.id;
+                                updateActiveCard(loc);
+                            });
+                            mobileChipsEl.appendChild(chip);
+                        });
+                        syncMobileChipsHighlight();
+                    }
                 };
+
+                activeCloseBtn?.addEventListener('click', () => hideActiveCard());
+                mapSvgEl?.addEventListener('click', (e) => {
+                    if (!dotsLayer.contains(e.target)) {
+                        hideActiveCard();
+                    }
+                });
 
                 const renderDirectory = () => {
                     ['ho', 'rtd', 'rts', 'kpw'].forEach((type) => {

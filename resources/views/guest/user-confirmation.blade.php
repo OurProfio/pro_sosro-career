@@ -11,7 +11,7 @@
 
     <div class="flex flex-col items-center justify-center px-4 py-8">
         <div
-            class="w-full sm:max-w-xl bg-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-2xl p-8 md:p-10 border border-gray-100">
+            class="w-full sm:max-w-xl bg-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-2xl p-5 sm:p-8 md:p-10 border border-gray-100">
 
             <div class="text-center mb-8">
                 <h2 class="text-3xl font-bold text-gray-800 tracking-tight">
@@ -24,11 +24,11 @@
 
             <div class="flex items-center gap-4 mb-6">
                 <img src="{{ asset('storage/' . $applicant->photo_url) }}" alt="Foto {{ $applicant->name }}"
-                    class="w-20 h-20 rounded-full object-cover border border-gray-200">
-                <div>
-                    <p class="text-xl font-bold text-gray-800">{{ $applicant->name }}</p>
-                    <p class="text-gray-600">{{ $application->job->title }}</p>
-                    <p class="text-sm text-gray-500">{{ $application->job->office->name ?? '-' }}</p>
+                    class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full object-cover border border-gray-200">
+                <div class="min-w-0">
+                    <p class="text-lg sm:text-xl font-bold text-gray-800 break-words">{{ $applicant->name }}</p>
+                    <p class="text-gray-600 break-words">{{ $application->job->title }}</p>
+                    <p class="text-sm text-gray-500 break-words">{{ $application->job->office->name ?? '-' }}</p>
                 </div>
             </div>
 
@@ -80,14 +80,14 @@
 
                     <div>
                         <span class="block font-bold text-gray-800 mb-2">Keputusan</span>
-                        <div class="flex gap-6">
-                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="decision" value="approved" class="accent-red-600"
+                        <div class="grid grid-cols-2 gap-3 sm:flex sm:gap-4">
+                            <label class="inline-flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-red-300 cursor-pointer font-medium text-sm text-slate-800">
+                                <input type="radio" name="decision" value="approved" class="accent-red-600 w-4 h-4"
                                     @checked($currentDecision === 'approved')>
                                 <span>Setuju</span>
                             </label>
-                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="decision" value="rejected" class="accent-red-600"
+                            <label class="inline-flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-red-300 cursor-pointer font-medium text-sm text-slate-800">
+                                <input type="radio" name="decision" value="rejected" class="accent-red-600 w-4 h-4"
                                     @checked($currentDecision === 'rejected')>
                                 <span>Tolak</span>
                             </label>

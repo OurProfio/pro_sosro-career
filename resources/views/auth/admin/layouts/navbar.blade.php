@@ -18,11 +18,11 @@
 
 <nav class="fixed top-0 z-50 w-full bg-neutral-primary-soft border-b border-default">
     <div class="px-3 py-3 lg:px-5 lg:pl-3">
-        <div class="flex items-center justify-between">
-            <div class="flex items-center justify-start rtl:justify-end">
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center justify-start rtl:justify-end min-w-0">
                 <button data-drawer-target="top-bar-sidebar" data-drawer-toggle="top-bar-sidebar"
                     aria-controls="top-bar-sidebar" type="button"
-                    class="sm:hidden text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm p-2 focus:outline-none">
+                    class="sm:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] -ml-1 text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm p-2 focus:outline-none shrink-0">
                     <span class="sr-only">Open sidebar</span>
                     <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
                         height="24" fill="none" viewBox="0 0 24 24">
@@ -30,15 +30,15 @@
                             d="M5 7h14M5 12h14M5 17h10" />
                     </svg>
                 </button>
-                <a href="{{ route('admin.index') }}" class="flex ms-2 md:me-24">
-                    <img src="{{ asset('assets/images/sgs-logo-color.svg') }}" class="h-8 me-3" alt="Logo Sinar Sosro Gunung Slamat" />
+                <a href="{{ route('admin.index') }}" class="flex ms-1 sm:ms-2 md:me-24 shrink-0">
+                    <img src="{{ asset('assets/images/sgs-logo-color.svg') }}" class="h-6 sm:h-8 me-2 sm:me-3" alt="Logo Sinar Sosro Gunung Slamat" />
                 </a>
             </div>
-            <div class="flex items-center">
+            <div class="flex items-center shrink-0">
                 <button data-tooltip-target="tooltip-email-limit" type="button"
-                    class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors">
-                    <x-icon name="mail" class="w-3.5 h-3.5 text-slate-500" />
-                    <span>Limit Email: 500/500</span>
+                    class="inline-flex items-center gap-1.5 sm:gap-2 min-h-[36px] px-2.5 sm:px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap">
+                    <x-icon name="mail" class="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <span class="hidden sm:inline">Limit Email: </span><span>500/500</span>
                 </button>
 
                 <div id="tooltip-email-limit" role="tooltip"
@@ -46,10 +46,10 @@
                     Limit harian pengiriman email: <span class="font-bold text-emerald-400">500/500</span> terpakai
                     <div class="tooltip-arrow" data-popper-arrow></div>
                 </div>
-                <div class="flex items-center ms-3">
+                <div class="flex items-center ms-2 sm:ms-3">
                     <div>
                         <button type="button"
-                            class="hover:cursor-pointer flex text-sm bg-gray-800 rounded-full focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
+                            class="hover:cursor-pointer inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-1 text-sm rounded-full focus:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
                             aria-expanded="false" data-dropdown-toggle="dropdown-user">
                             <span class="sr-only">Open user menu</span>
                             <span aria-hidden="true"

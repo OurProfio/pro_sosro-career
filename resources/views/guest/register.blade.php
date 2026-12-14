@@ -5,7 +5,7 @@
 @section('content')
     <div class="flex flex-col items-center justify-center px-4 py-8 min-h-full">
         <div
-            class="w-full sm:max-w-lg bg-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-2xl p-8 md:p-10 border border-gray-100">
+            class="w-full sm:max-w-lg bg-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-2xl p-5 sm:p-8 md:p-10 border border-gray-100">
 
             <div class="text-center mb-8">
                 <h2 class="text-3xl font-bold text-gray-800 tracking-tight">
@@ -85,11 +85,11 @@
                 </div>
             </form>
 
-            <div class="flex flex-col items-center space-y-3 mt-2 border-t border-gray-100">
+            <div class="flex flex-col items-center space-y-3 pt-4 mt-4 border-t border-gray-100">
                 <p class="text-sm text-gray-500">
                     Sudah terdaftar?
                     <a href="{{ route('guest.login') }}"
-                        class="text-red-600 hover:text-red-700 hover:underline font-bold ml-1 cursor-pointer">
+                        class="inline-flex items-center py-2 px-1.5 text-red-600 hover:text-red-700 hover:underline font-bold ml-0.5 cursor-pointer">
                         Masuk di sini
                     </a>
                 </p>

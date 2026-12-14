@@ -69,9 +69,9 @@
 
                     <div class="relative">
 
-                        <h3 class="text-xl font-bold text-gray-800 mb-5 flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-gray-800 mb-5 flex flex-wrap items-center justify-between gap-2">
                             <span>Langkah Persiapan</span>
-                            <span class="text-xs font-semibold text-gray-400">
+                            <span class="text-xs font-semibold text-gray-500">
                                 {{ ($isBiodataComplete ? 1 : 0) + ($isDocsComplete ? 1 : 0) }} dari 2 Langkah Selesai
                             </span>
                         </h3>
@@ -87,8 +87,8 @@
                                         </svg>
                                     </div>
 
-                                    <div class="ml-4 flex-1">
-                                        <div class="flex items-center gap-2">
+                                    <div class="ml-3.5 sm:ml-4 flex-1 min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2">
                                             <p class="text-gray-900 font-bold">
                                                 Lengkapi Profil Biodata
                                             </p>
@@ -105,7 +105,7 @@
                                         </p>
 
                                         <a href="{{ route('biodata.index') }}"
-                                            class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 mt-1 hover:underline">
+                                            class="inline-flex items-center min-h-[36px] py-1 gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 mt-1 hover:underline">
                                             <span>Lihat / perbarui profil biodata</span>
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -118,8 +118,8 @@
                                         1
                                     </div>
 
-                                    <div class="ml-4 flex-1">
-                                        <div class="flex items-center gap-2">
+                                    <div class="ml-3.5 sm:ml-4 flex-1 min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2">
                                             <p class="text-gray-800 font-bold">
                                                 Lengkapi Profil Biodata
                                             </p>
@@ -133,7 +133,7 @@
                                         </p>
 
                                         <a href="{{ route('biodata.index') }}"
-                                            class="inline-flex items-center gap-1 text-xs font-bold text-[#B11116] hover:text-red-800 mt-1 hover:underline">
+                                            class="inline-flex items-center min-h-[36px] py-1 gap-1 text-xs font-bold text-[#B11116] hover:text-red-800 mt-1 hover:underline">
                                             <span>Mulai lengkapi biodata sekarang</span>
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />

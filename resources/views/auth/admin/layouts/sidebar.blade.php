@@ -7,6 +7,17 @@
              $isSuperAdmin = $admin?->role === 'superadmin';
          @endphp
 
+         <div class="sm:hidden flex items-center justify-between px-4 py-2.5 border-b border-slate-100">
+             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Menu Admin</span>
+             <button type="button" data-drawer-hide="top-bar-sidebar" aria-controls="top-bar-sidebar"
+                 aria-label="Tutup menu sidebar"
+                 class="w-10 h-10 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
+                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                 </svg>
+             </button>
+         </div>
+
          <nav class="p-3 space-y-1" data-purpose="sidebar-menu">
              @php
                  $isDashboardActive = request()->routeIs('admin.dashboard');

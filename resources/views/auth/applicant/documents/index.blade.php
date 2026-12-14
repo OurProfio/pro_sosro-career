@@ -413,23 +413,23 @@
                                 <div class="flex flex-wrap items-center gap-2" data-row-actions>
                                     @if ($uploadedDoc)
                                         <a href="{{ route('documents.show', $uploadedDoc) }}" target="_blank" rel="noopener noreferrer"
-                                            class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition shadow-2xs">
+                                            class="inline-flex items-center min-h-[40px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition shadow-2xs">
                                             Lihat
                                         </a>
                                         @if ($canModify)
                                             <label for="doc_{{ $type }}"
-                                                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer transition shadow-2xs">
+                                                class="inline-flex items-center min-h-[40px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer transition shadow-2xs">
                                                 Ganti
                                             </label>
                                             <button type="button"
                                                 data-delete-url="{{ route('documents.destroy', $uploadedDoc) }}" data-doc-label="{{ $def['label'] }}" onclick="bukaModalHapusDokumen(this.dataset.deleteUrl, this.dataset.docLabel)"
-                                                class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#B11116] border border-red-100 text-xs font-bold cursor-pointer transition">
+                                                class="inline-flex items-center min-h-[40px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#B11116] border border-red-100 text-xs font-bold cursor-pointer transition">
                                                 Hapus
                                             </button>
                                         @endif
                                     @elseif ($canModify)
                                         <label for="doc_{{ $type }}"
-                                            class="px-3.5 py-1.5 rounded-xl {{ $def['required'] ? 'bg-[#B11116] hover:bg-red-800' : 'bg-slate-700 hover:bg-slate-900' }} text-white text-xs font-bold cursor-pointer transition shadow-2xs">
+                                            class="inline-flex items-center min-h-[40px] px-4 py-2 sm:py-1.5 rounded-xl {{ $def['required'] ? 'bg-[#B11116] hover:bg-red-800' : 'bg-slate-700 hover:bg-slate-900' }} text-white text-xs font-bold cursor-pointer transition shadow-2xs">
                                             Unggah
                                         </label>
                                     @endif
@@ -438,15 +438,15 @@
                                 @if ($canModify)
                                     <div class="hidden flex-wrap items-center gap-2" data-queued-actions>
                                         <button type="button" data-action-preview="{{ $type }}"
-                                            class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 hover:bg-amber-50 text-amber-900 text-xs font-bold cursor-pointer transition shadow-2xs">
+                                            class="inline-flex items-center min-h-[40px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-white border border-amber-200 hover:bg-amber-50 text-amber-900 text-xs font-bold cursor-pointer transition shadow-2xs">
                                             Pratinjau
                                         </button>
                                         <label for="doc_{{ $type }}"
-                                            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer transition shadow-2xs">
+                                            class="inline-flex items-center min-h-[40px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer transition shadow-2xs">
                                             Ganti
                                         </label>
                                         <button type="button" data-action-cancel="{{ $type }}"
-                                            class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#B11116] border border-red-100 text-xs font-bold cursor-pointer transition">
+                                            class="inline-flex items-center min-h-[40px] px-3.5 py-2 sm:py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#B11116] border border-red-100 text-xs font-bold cursor-pointer transition">
                                             Batal
                                         </button>
                                     </div>
@@ -470,7 +470,7 @@
                 @endforeach
 
                 @if ($canModify)
-                    <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky bottom-4 z-20">
+                    <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-3 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 sticky bottom-3 sm:bottom-4 z-20">
                         <div class="space-y-0.5">
                             <div class="flex flex-wrap items-center gap-2">
                                 <p id="imkDocSubmitSummary" class="text-xs font-bold {{ $isAllRequiredComplete ? 'text-emerald-700' : 'text-slate-800' }}">
@@ -540,14 +540,14 @@
                 <div id="imkDocPreviewModal"
                     class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-xs"
                     role="dialog" aria-modal="true" aria-labelledby="imkPreviewModalTitle">
-                    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+                    <div class="bg-white w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200">
                         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
                             <div class="min-w-0">
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pratinjau Berkas Terpilih</p>
                                 <h3 id="imkPreviewModalTitle" class="text-sm font-bold text-slate-900 truncate"></h3>
                             </div>
                             <button type="button" id="imkPreviewCloseBtn" aria-label="Tutup Pratinjau"
-                                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer transition shrink-0">
+                                class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base flex items-center justify-center cursor-pointer transition shrink-0">
                                 &times;
                             </button>
                         </div>
@@ -556,10 +556,10 @@
                 </div>
 
                 <div id="imkUndoToast"
-                    class="fixed bottom-5 right-5 z-[120] hidden items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 text-xs">
-                    <span id="imkUndoToastText" class="font-medium"></span>
+                    class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-[120] hidden items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 text-xs">
+                    <span id="imkUndoToastText" class="font-medium break-words min-w-0"></span>
                     <button type="button" id="imkUndoToastBtn"
-                        class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold cursor-pointer transition shrink-0">
+                        class="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold cursor-pointer transition shrink-0">
                         Urungkan
                     </button>
                 </div>

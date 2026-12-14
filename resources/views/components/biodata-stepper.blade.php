@@ -42,9 +42,9 @@
                     <a href="{{ $step['url'] }}"
                         data-stepper-target="{{ $step['key'] }}"
                         title="Simpan & buka langkah {{ $number }}: {{ $step['label'] }}"
-                        class="flex items-center transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116]/40 rounded-full pr-1 {{ $isPassed ? 'text-[#B11116]' : 'text-slate-600 hover:text-[#B11116]' }}">
+                        class="flex items-center transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116]/40 rounded-full min-h-[44px] pr-1 {{ $isPassed ? 'text-[#B11116]' : 'text-slate-600 hover:text-[#B11116]' }}">
                         <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold {{ $isPassed ? 'border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90' : 'border-slate-300 bg-white text-slate-600 group-hover:border-[#B11116] group-hover:text-[#B11116]' }}">
+                            class="flex items-center justify-center w-9 h-9 rounded-full border-2 sm:mr-2 shadow-sm transition-all text-xs font-bold shrink-0 {{ $isPassed ? 'border-[#B11116] bg-[#B11116] text-white group-hover:opacity-90' : 'border-slate-300 bg-white text-slate-600 group-hover:border-[#B11116] group-hover:text-[#B11116]' }}">
                             @if ($isPassed)
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
@@ -59,7 +59,7 @@
                     <span
                         class="flex items-center select-none {{ $isActive ? 'text-[#B11116] font-bold' : ($isPassed ? 'text-[#B11116] font-bold' : 'text-gray-400') }}">
                         <span
-                            class="flex items-center justify-center w-8 h-8 rounded-full border-2 mr-2 shadow-sm transition-all text-xs font-bold {{ $isActive ? 'border-[#B11116] bg-[#B11116] text-white ring-4 ring-red-100' : ($isPassed ? 'border-[#B11116] bg-[#B11116] text-white' : 'border-gray-300 bg-white text-gray-400') }}">
+                            class="flex items-center justify-center w-9 h-9 rounded-full border-2 sm:mr-2 shadow-sm transition-all text-xs font-bold shrink-0 {{ $isActive ? 'border-[#B11116] bg-[#B11116] text-white ring-4 ring-red-100' : ($isPassed ? 'border-[#B11116] bg-[#B11116] text-white' : 'border-gray-300 bg-white text-gray-400') }}">
                             @if ($isPassed)
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
@@ -80,6 +80,9 @@
             @endif
         @endforeach
     </ol>
+    <p class="sm:hidden text-center text-xs font-bold text-[#B11116] mt-2.5">
+        Langkah {{ (int) $current }} dari {{ count($steps) }}: {{ $steps[(int) $current]['label'] ?? '' }}
+    </p>
 </nav>
 
 @once

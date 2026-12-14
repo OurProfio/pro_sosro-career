@@ -24,10 +24,8 @@
 
     @include('auth.admin.layouts.navbar')
     @include('auth.admin.layouts.sidebar')
-    <div class="p-4 sm:ml-64 mt-14 max-h-screen">
-        <div class="p-4">
-          @yield('content')  
-        </div>
+    <div class="p-3 sm:p-6 sm:ml-64 mt-14 min-h-[calc(100vh-3.5rem)] overflow-x-clip">
+        @yield('content')
     </div>
 
     <x-notification />

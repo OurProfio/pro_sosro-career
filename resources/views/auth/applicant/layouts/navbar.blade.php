@@ -1,10 +1,10 @@
-<nav class="bg-[#B11116] px-6 md:px-16 py-3 text-white">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-    <a href="{{ route('guest.index') }}">
-        <img src="{{ asset('assets/images/sgs-logo-white.svg') }}?v=2" alt="Logo Sinar Sosro Gunung Slamat" class="h-11">
+<nav class="bg-[#B11116] px-4 sm:px-6 md:px-16 py-3 text-white">
+    <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+    <a href="{{ route('guest.index') }}" class="shrink-0">
+        <img src="{{ asset('assets/images/sgs-logo-white.svg') }}?v=2" alt="Logo Sinar Sosro Gunung Slamat" class="h-8 sm:h-10 md:h-11 max-w-[155px] sm:max-w-none object-contain">
     </a>
 
-    <div class="flex items-center space-x-4">
+    <div class="flex items-center gap-2 sm:gap-4">
         @if (auth()->check())
             @php
                 $user = auth()->user();
@@ -29,7 +29,7 @@
 
             <div class="relative" data-account-menu-root>
                 <button type="button" data-account-menu-toggle aria-haspopup="true" aria-expanded="false" aria-controls="account-menu"
-                    class="flex items-center space-x-3 bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/10 p-1.5 pl-4 pr-1.5 rounded-full transition-all duration-300 focus:outline-none group shadow-sm hover:cursor-pointer">
+                    class="flex items-center sm:space-x-3 bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/10 p-1 sm:p-1.5 sm:pl-4 sm:pr-1.5 rounded-full transition-all duration-300 focus:outline-none group shadow-sm hover:cursor-pointer">
 
                     <div class="text-right hidden sm:block">
                         <p class="text-[11px] font-bold text-white tracking-wide leading-none mb-1 drop-shadow-sm">
@@ -42,7 +42,7 @@
                     </div>
 
                     <div
-                        class="h-8 w-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold shadow-md border border-white/20 transition group-hover:scale-105 group-active:scale-95">
+                        class="h-9 w-9 sm:h-8 sm:w-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold shadow-md border border-white/20 transition group-hover:scale-105 group-active:scale-95">
                         {{ $avatarInitial }}
                     </div>
                 </button>

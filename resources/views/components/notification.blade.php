@@ -83,40 +83,37 @@
     <div data-scam-alert="1" x-data="{ open: true }" x-show="open" x-cloak @click.self="open = false"
         class="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-[60] px-3"
         style="background-color: rgba(0, 0, 0, 0.4); z-index: 60;">
-        <div class="bg-white max-w-lg mx-auto max-md:p-3 md:p-6 rounded-xl shadow-xl border-l-8 border-red-700 relative"
+        <div class="bg-white max-w-lg w-full mx-auto max-h-[90dvh] overflow-y-auto p-5 sm:p-6 rounded-xl shadow-xl border-l-8 border-red-700 relative"
             style="border-left: 8px solid #b91c1c;">
 
-            <button type="button" @click="open = false"
-                class="absolute right-3 top-3 text-gray-500 hover:text-gray-700 text-xl font-bold cursor-pointer">
+            <button type="button" @click="open = false" aria-label="Tutup peringatan"
+                class="absolute right-2.5 top-2.5 w-11 h-11 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-slate-100 text-2xl font-bold cursor-pointer transition">
                 &times;
             </button>
 
-            <h2 class="text-2xl font-bold text-red-700 mb-3">⚠ Waspada Penipuan!</h2>
+            <h2 class="text-xl sm:text-2xl font-bold text-red-700 mb-3 pr-10">⚠ Waspada Penipuan!</h2>
 
-            <p class="text-gray-700 leading-relaxed">
-                <strong>HATI-HATI TERHADAP PENIPUAN LOWONGAN PEKERJAAN!</strong>
-                <br><br>
-            <p class="text-justify">Waspadalah terhadap pihak yang mengatasnamakan
-                <strong>PT Sinar Sosro Gunung Slamat</strong>.
-                Kami <strong>tidak pernah</strong> meminta pelamar membayar biaya apapun selama proses rekrutmen.
-            </p>
-            <br><br>
-            Pastikan hanya mengikuti prosedur resmi melalui:
-            <br>
-            • LinkedIn: <strong>PT Sinar Sosro Gunung Slamat</strong>
-            <br>
-            • Instagram: <strong>@sosrocareer</strong>
-            <br>
-            • Tiktok: <strong>@lifeatsosro</strong>
-            <br><br>
-            Jika Anda menerima tawaran mencurigakan, segera laporkan!
-            </p>
+            <div class="text-gray-700 text-sm sm:text-base leading-relaxed space-y-3 text-left">
+                <p><strong>HATI-HATI TERHADAP PENIPUAN LOWONGAN PEKERJAAN!</strong></p>
+                <p>
+                    Waspadalah terhadap pihak yang mengatasnamakan
+                    <strong>PT Sinar Sosro Gunung Slamat</strong>.
+                    Kami <strong>tidak pernah</strong> meminta pelamar membayar biaya apapun selama proses rekrutmen.
+                </p>
+                <p>
+                    Pastikan hanya mengikuti prosedur resmi melalui:<br>
+                    • LinkedIn: <strong>PT Sinar Sosro Gunung Slamat</strong><br>
+                    • Instagram: <strong>@sosrocareer</strong><br>
+                    • Tiktok: <strong>@lifeatsosro</strong>
+                </p>
+                <p>Jika Anda menerima tawaran mencurigakan, segera laporkan!</p>
+            </div>
         </div>
     </div>
 @endif
 
 <div id="global-toast-container" aria-live="polite"
-    class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none font-sans">
+    class="fixed top-20 sm:top-5 left-3 right-3 sm:left-auto sm:right-5 z-[9999] flex flex-col gap-3 max-w-sm sm:w-[calc(100%-2.5rem)] pointer-events-none font-sans">
     @foreach ($initialToasts as $toast)
         @php
             $theme = $toastThemes[$toast['type']] ?? $toastThemes['info'];
@@ -148,7 +145,7 @@
                     <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-toast-message="{{ $toast['message'] }}">{{ $toast['message'] }}</p>
                 </div>
                 <button type="button" aria-label="Tutup notifikasi"
-                    class="hci-close-btn shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
+                    class="hci-close-btn shrink-0 w-10 h-10 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -390,7 +387,7 @@
                         <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-toast-message="${escapeHtml(rawMessage)}">${escapeHtml(renderedMessage)}</p>
                         ${actionHtml}
                     </div>
-                    <button type="button" aria-label="${escapeHtml(closeLabel)}" class="hci-close-btn shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
+                    <button type="button" aria-label="${escapeHtml(closeLabel)}" class="hci-close-btn shrink-0 w-10 h-10 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
                 </div>

@@ -459,13 +459,13 @@
                         @php
                             $uploadedByType = $applicant->documents->keyBy('document_type');
                         @endphp
-                        <div class="grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                             @foreach (\App\Models\ApplicantDocument::definitions() as $docType => $docDef)
                                 @php
                                     $hasDoc = $uploadedByType->has($docType);
                                 @endphp
-                                <div class="p-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-1 font-semibold text-slate-700">
-                                    <span class="truncate" title="{{ $docDef['label'] }}">{{ $docDef['label'] }}</span>
+                                <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-2 font-semibold text-slate-700">
+                                    <span class="min-w-0 break-words" title="{{ $docDef['label'] }}">{{ $docDef['label'] }}</span>
                                     @if ($hasDoc)
                                         <span class="text-emerald-600 font-bold shrink-0">✓ Terunggah</span>
                                     @else
