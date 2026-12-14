@@ -77,18 +77,18 @@
     $watch('eduFilter', () => filterApplicants());">
 
         <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3.5 border-b border-slate-200">
-            <div class="flex items-center gap-3.5">
-                <a class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-slate-200 shadow-2xs text-slate-600 hover:text-[#9b1b1f] hover:bg-slate-100 transition shrink-0"
+            <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
+                <a class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-slate-200 shadow-2xs text-slate-600 hover:text-[#9b1b1f] hover:bg-slate-100 transition shrink-0"
                     href="{{ route('job.index') }}" title="Kembali ke Manajemen Lowongan">
                     <x-icon name="arrow_back" class="text-[20px]" />
                 </a>
-                <div class="space-y-0.5">
-                    <nav class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+                <div class="space-y-0.5 min-w-0">
+                    <nav class="flex flex-wrap items-center gap-1.5 text-xs text-slate-400 font-medium">
                         <a href="{{ route('admin.dashboard') }}" class="hover:text-[#9b1b1f] transition">Portal Karir</a>
                         <x-icon name="chevron_right" class="text-xs" />
                         <a href="{{ route('job.index') }}" class="hover:text-[#9b1b1f] transition">Manajemen Lowongan</a>
                         <x-icon name="chevron_right" class="text-xs" />
-                        <span class="text-[#9b1b1f] font-semibold">{{ $job->title }}</span>
+                        <span class="text-[#9b1b1f] font-semibold break-words">{{ $job->title }}</span>
                     </nav>
                     <h1 class="text-xl font-semibold text-slate-900 tracking-tight">Detail Lowongan Pekerjaan</h1>
                 </div>
@@ -199,7 +199,7 @@
                 </div>
 
                 <div
-                    class="flex items-center lg:flex-col lg:items-end justify-between border-t lg:border-t-0 pt-4 lg:pt-0 border-slate-100 gap-2 shrink-0">
+                    class="flex flex-wrap items-center lg:flex-col lg:items-end justify-between border-t lg:border-t-0 pt-4 lg:pt-0 border-slate-100 gap-2">
                     <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Masa Pendaftaran</span>
                     @if ($job->status === 'pending')
                         <div
@@ -421,7 +421,7 @@
                     <p class="text-xs text-slate-600">
                         Link psikotes: <b class="text-slate-900">{{ $availablePsikotesLinkCount }}</b> tersedia · <b class="text-slate-900">{{ $usedPsikotesLinkCount }}</b> terpakai
                     </p>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <button type="button" @click="uploadPsikotesModalOpen = true"
                             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 font-semibold text-xs transition duration-150 cursor-pointer">
                             <x-icon name="upload_file" class="text-base" />
@@ -702,9 +702,9 @@
                                     <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                         @if ($applicant)
                                             <div
-                                                class="inline-flex items-center justify-center gap-1 bg-slate-50 p-1 rounded-lg border border-slate-200/80">
+                                                class="inline-flex items-center justify-center gap-1.5 bg-slate-50 p-1 rounded-lg border border-slate-200/80">
                                                 <a href="{{ route('applicant.show', $applicant) }}"
-                                                    class="p-1.5 text-slate-500 hover:text-[#A6192E] hover:bg-white rounded-md transition cursor-pointer"
+                                                    class="p-2.5 sm:p-2 text-slate-500 hover:text-[#A6192E] hover:bg-white rounded-md transition cursor-pointer"
                                                     title="Lihat Profil Pelamar">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                                         stroke-width="2" viewBox="0 0 24 24">
@@ -715,7 +715,7 @@
                                                     </svg>
                                                 </a>
                                                 <a href="{{ route('applicant.print', $applicant) }}" target="_blank" rel="noopener noreferrer"
-                                                    class="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-white rounded-md transition cursor-pointer"
+                                                    class="p-2.5 sm:p-2 text-slate-500 hover:text-slate-900 hover:bg-white rounded-md transition cursor-pointer"
                                                     title="Cetak Berkas CV">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                                         stroke-width="2" viewBox="0 0 24 24">
@@ -769,7 +769,7 @@
                     role="dialog" aria-modal="true" aria-labelledby="upload-psikotes-title"
                     @keydown.escape.window="uploadPsikotesModalOpen = false">
                     <div x-show="uploadPsikotesModalOpen"
-                        class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+                        class="bg-white w-full max-w-md max-h-[90dvh] rounded-2xl shadow-2xl border border-slate-200 overflow-y-auto">
                         <form method="POST" action="{{ route('job.psikotesLinks.import', $job) }}"
                             enctype="multipart/form-data">
                             @csrf
@@ -820,7 +820,7 @@
                     role="dialog" aria-modal="true" aria-labelledby="invite-psikotes-title"
                     @keydown.escape.window="invitePsikotesModalOpen = false">
                     <div x-show="invitePsikotesModalOpen"
-                        class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+                        class="bg-white w-full max-w-md max-h-[90dvh] rounded-2xl shadow-2xl border border-slate-200 overflow-y-auto">
                         <form method="POST" action="{{ route('job.psikotesInvitations.store', $job) }}">
                             @csrf
                             <template x-for="id in selectedApplicationIds" :key="id">
@@ -882,10 +882,10 @@
                     x-transition:leave-end="opacity-0 scale-95"
                     class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden">
 
-                    <div class="px-8 py-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
-                        <div class="flex items-center gap-3.5">
+                    <div class="px-4 sm:px-8 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-white shrink-0">
+                        <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
                             <div
-                                class="w-10 h-10 rounded-xl bg-red-50 border border-red-100/70 flex items-center justify-center text-[#A6192E] shadow-2xs">
+                                class="w-10 h-10 rounded-xl bg-red-50 border border-red-100/70 flex items-center justify-center text-[#A6192E] shadow-2xs shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -893,9 +893,9 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 7.125 16.875 4.5" />
                                 </svg>
                             </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h3 class="text-lg font-semibold text-slate-900 leading-tight" id="modal-edit-title">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-tight" id="modal-edit-title">
                                         Edit Data Lowongan</h3>
                                 </div>
                                 <p class="text-xs text-slate-500 mt-0.5">Perbarui informasi dan rincian lowongan kerja ini.
@@ -903,7 +903,7 @@
                             </div>
                         </div>
                         <button type="button" @click="openEditModal = false" aria-label="Tutup Modal"
-                            class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer">
+                            class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition cursor-pointer shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -915,7 +915,7 @@
                         class="flex flex-col flex-1 min-h-0 overflow-hidden">
                         @csrf
                         @method('PUT')
-                        <div class="flex-1 overflow-y-auto px-8 py-6 space-y-6">
+                        <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-5 sm:py-6 space-y-6">
                             <div class="space-y-4">
                                 <div class="flex items-center gap-2 pb-1 border-b border-slate-100">
                                     <span class="w-2 h-2 rounded-full bg-[#A6192E]"></span>
@@ -1160,13 +1160,13 @@
                         </div>
 
                         <div
-                            class="px-8 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0">
+                            class="px-4 sm:px-8 py-4 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 shrink-0">
                             <button type="button" @click="openEditModal = false"
-                                class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition duration-150 cursor-pointer">
+                                class="w-full sm:w-auto min-h-[42px] px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition duration-150 cursor-pointer">
                                 Batal
                             </button>
                             <button type="submit"
-                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#A6192E] hover:bg-[#7f1d1d] text-white font-semibold text-xs shadow-sm shadow-red-950/20 hover:shadow-md transition duration-150 ease-in-out cursor-pointer">
+                                class="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#A6192E] hover:bg-[#7f1d1d] text-white font-semibold text-xs shadow-sm shadow-red-950/20 hover:shadow-md transition duration-150 ease-in-out cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1189,7 +1189,7 @@
                     x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                     x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
                     x-transition:leave-end="opacity-0 scale-95"
-                    class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+                    class="bg-white w-full max-w-md max-h-[90dvh] rounded-2xl shadow-2xl border border-slate-200 overflow-y-auto">
 
                     <div class="p-6 text-center">
                         <div

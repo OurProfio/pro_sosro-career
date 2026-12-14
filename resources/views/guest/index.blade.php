@@ -60,8 +60,7 @@
             box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(177, 17, 22, 0.10);
         }
 
-        .program-flip-card:hover .program-flip-inner,
-        .program-flip-card.is-flipped .program-flip-inner {
+        .program-flip-card:hover .program-flip-inner {
             transform: rotateY(180deg);
             -webkit-transform: rotateY(180deg);
             box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18), 0 8px 20px rgba(177, 17, 22, 0.16);
@@ -189,8 +188,7 @@
             transform: scale(1);
         }
 
-        .program-flip-card:hover .program-flip-overlay,
-        .program-flip-card.is-flipped .program-flip-overlay {
+        .program-flip-card:hover .program-flip-overlay {
             opacity: 0 !important;
             pointer-events: none !important;
         }
@@ -280,17 +278,17 @@
     </style>
 
     <section id="beranda"
-        class="relative z-30 w-full min-h-[560px] sm:min-h-[600px] md:min-h-[640px] lg:min-h-[680px] bg-[#B11116] overflow-visible flex flex-col justify-between pt-24 pb-8 md:pt-28 md:pb-10">
+        class="relative z-30 w-full min-h-[780px] sm:min-h-[700px] md:min-h-[640px] lg:min-h-[680px] bg-[#B11116] overflow-visible flex flex-col justify-between pt-24 pb-8 md:pt-28 md:pb-10">
 
         <div class="absolute inset-0 w-full h-full overflow-hidden" id="jumbotronSlider">
 
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-100 z-10"
                 data-slide="0">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <img src="{{ asset('assets/images/cukul/cukul-kebun-sunrise.jpg') }}"
-                        alt="Perkebunan Teh Sinar Sosro Gunung Slamat"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-r from-[#73080c]/70 via-[#B11116]/25 to-black/15"></div>
+                    <img src="{{ asset('assets/images/hero-slide-1-team.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-slide-1-team.jpg')) ?: 1 }}"
+                        alt="Kolaborasi Tim PT Sinar Sosro Gunung Slamat"
+                        class="absolute top-0 right-0 w-full lg:w-[74%] h-full lg:h-[90%] object-cover object-[center_58%]">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#73080c]/88 via-[#B11116]/70 to-[#73080c]/60 lg:bg-gradient-to-r lg:from-[#73080c]/70 lg:via-[#B11116]/25 lg:to-black/15"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -328,8 +326,8 @@
                         class="absolute -left-6 top-14 md:left-4 md:top-18 w-44 sm:w-56 md:w-68 lg:w-76 object-contain pointer-events-none select-none opacity-20 transform -rotate-12">
                 </div>
 
-                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-center">
-                    <div class="max-w-md lg:max-w-2xl text-left py-8 md:py-12">
+                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-start pt-24 pb-80 md:items-center md:pt-0 md:pb-16">
+                    <div class="max-w-md lg:max-w-2xl text-left py-4 md:py-12">
                         <h1 data-i18n-key="hero_title"
                             class="font-display-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] text-white font-semibold leading-[1.08] tracking-tight drop-shadow-md">
                             Bekerja Bersama<br>Sebagai Satu Tim
@@ -347,10 +345,10 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                 data-slide="1">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <img src="{{ asset('assets/images/hero-slide-2-kebun-teh.jpg') }}?v=2"
+                    <img src="{{ asset('assets/images/hero-slide-2-kebun-teh.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-slide-2-kebun-teh.jpg')) ?: 1 }}"
                         alt="Panorama Perkebunan Teh Sinar Sosro Gunung Slamat"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-l from-[#690609]/70 via-[#B11116]/25 to-black/15"></div>
+                        class="absolute top-0 left-0 w-full lg:w-[62%] h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#690609]/88 via-[#B11116]/70 to-[#690609]/60 lg:bg-gradient-to-l lg:from-[#690609]/70 lg:via-[#B11116]/25 lg:to-black/15"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -377,8 +375,8 @@
                         class="absolute right-4 top-10 md:right-16 md:top-14 w-40 sm:w-52 md:w-64 object-contain pointer-events-none select-none opacity-25 transform rotate-6">
                 </div>
 
-                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-center justify-end">
-                    <div class="max-w-md lg:max-w-2xl text-left py-8 md:py-12">
+                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-start pt-24 pb-80 md:items-center md:pt-0 md:pb-16 justify-start md:justify-end">
+                    <div class="max-w-md lg:max-w-2xl text-left py-4 md:py-12">
                         <h2 data-i18n-key="hero_title_2"
                             class="font-display-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] text-white font-semibold leading-[1.08] tracking-tight drop-shadow-md">
                             Jadilah Bagian dari<br>Sesuatu yang Lebih Besar
@@ -396,10 +394,10 @@
             <div class="slide-item absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none z-0"
                 data-slide="2">
                 <div class="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-                    <img src="{{ asset('assets/images/cukul/cukul-drone-kebun.jpg') }}"
-                        alt="Keluarga Besar PT Sinar Sosro Gunung Slamat"
-                        class="absolute inset-0 w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-r from-[#7a060a]/75 via-[#B11116]/30 to-black/25"></div>
+                    <img src="{{ asset('assets/images/hero-pabrik-cukul.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-pabrik-cukul.jpg')) ?: 1 }}"
+                        alt="Pabrik Perkebunan Cukul PT Sinar Sosro Gunung Slamat"
+                        class="absolute top-0 right-0 w-full lg:w-[64%] h-full lg:h-[90%] object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#7a060a]/88 via-[#B11116]/72 to-[#7a060a]/65 lg:bg-gradient-to-r lg:from-[#7a060a]/75 lg:via-[#B11116]/30 lg:to-black/25"></div>
 
                     <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none"
                         fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -439,8 +437,8 @@
                         class="absolute left-1/3 -top-10 w-36 sm:w-44 md:w-52 object-contain pointer-events-none select-none opacity-15 transform -rotate-45 hidden lg:block">
                 </div>
 
-                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-center py-6 md:py-8">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+                <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full h-full flex items-start pt-20 pb-84 md:items-center md:py-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center w-full">
                         <div class="lg:col-span-6 text-left">
                             <h2 data-i18n-key="hero_title_3"
                                 class="font-display-title text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] text-white font-semibold leading-[1.1] tracking-tight drop-shadow-md">
@@ -459,9 +457,10 @@
                                 <div
                                     class="relative aspect-video rounded-3xl overflow-hidden shadow-2xl shadow-black/45 border-2 border-white bg-black group transition-all duration-300 hover:shadow-red-950/45 hover:scale-[1.01]">
                                     <iframe id="slideHeroVideoIframe" class="w-full h-full object-cover" loading="lazy"
-                                        src="https://www.youtube-nocookie.com/embed/LXb3EKWsInQ?enablejsapi=1&mute=1&loop=1&playlist=LXb3EKWsInQ&controls=1&rel=0&modestbranding=1"
+                                        src="https://www.youtube.com/embed/e7Nu2X_7NjQ?si=_mqjSo5AN_Hsws5V&enablejsapi=1&mute=1&loop=1&playlist=e7Nu2X_7NjQ&controls=1&rel=0&modestbranding=1"
                                         title="Sosro Story Video" frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
                                         allowfullscreen>
                                     </iframe>
                                 </div>
@@ -509,12 +508,12 @@
                     <label for="jobSearch" class="sr-only">Cari lowongan</label>
                     <input id="jobSearch" type="search" placeholder="Cari lowongan..."
                         data-i18n-key="search_placeholder"
-                        class="w-full bg-transparent pr-2 text-xs sm:text-sm text-slate-800 placeholder:text-[#c77a87] focus:outline-none font-semibold border-0 focus:ring-0 [&::-webkit-search-cancel-button]:hidden" />
+                        class="w-full bg-transparent pr-2 text-base sm:text-sm text-slate-800 placeholder:text-[#7f3d48] focus:outline-none font-semibold border-0 focus:ring-0 [&::-webkit-search-cancel-button]:hidden" />
 
                     <button type="button" id="btnClearSearch" aria-label="Hapus kata kunci pencarian"
                         title="Hapus teks pencarian"
-                        class="hidden cursor-pointer p-1 rounded-full text-slate-400 hover:text-red-700 hover:bg-red-50 transition active:scale-90">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        class="hidden cursor-pointer w-9 h-9 flex items-center justify-center shrink-0 rounded-full text-slate-500 hover:text-red-700 hover:bg-red-50 transition active:scale-90">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                 d="M6 18L18 6M6 6l12 12" />
                         </svg>
@@ -544,7 +543,7 @@
 
                 <div class="custom-dropdown relative w-full md:w-auto" data-target="filterLocation">
                     <button type="button"
-                        class="dropdown-trigger h-11 sm:h-12 w-full md:w-auto cursor-pointer rounded-full bg-white pl-5 pr-4 text-xs sm:text-sm font-semibold text-[#c77a87] shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 flex items-center justify-between gap-3 border border-transparent hover:border-red-100 focus:outline-none focus:ring-2 focus:ring-[#B11116]/30">
+                        class="dropdown-trigger h-11 sm:h-12 w-full md:w-auto cursor-pointer rounded-full bg-white pl-5 pr-4 text-sm font-semibold text-[#7f3d48] shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 flex items-center justify-between gap-3 border border-transparent hover:border-red-100 focus:outline-none focus:ring-2 focus:ring-[#B11116]/30">
                         <span class="dropdown-label truncate" data-default="Semua Wilayah">Semua Wilayah</span>
                         <svg class="dropdown-chevron w-4 h-4 shrink-0 text-[#a30f28] transition-transform duration-200"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -555,7 +554,7 @@
                         class="dropdown-menu hidden absolute left-0 top-full mt-2 w-full md:w-60 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-red-100/90 py-1.5 z-50 transform origin-top transition-all duration-200">
                         <div class="dropdown-options max-h-60 overflow-y-auto px-1.5 space-y-0.5">
                             <button type="button" data-value=""
-                                class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
+                                class="dropdown-option w-full min-h-[44px] text-left px-3.5 py-3 sm:py-2.5 rounded-xl text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
                                 <span>Semua Wilayah</span>
                                 <svg class="option-check w-4 h-4 text-[#B11116]" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
@@ -566,7 +565,7 @@
                             @foreach ($regions as $region)
                                 @php $count = $regionCounts[$region] ?? 0; @endphp
                                 <button type="button" data-value="{{ $region }}"
-                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
+                                    class="dropdown-option w-full min-h-[44px] text-left px-3.5 py-3 sm:py-2.5 rounded-xl text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
                                     <span class="truncate">{{ $region }}</span>
                                     <span class="inline-flex items-center gap-1.5 shrink-0">
                                         <span class="inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] leading-none {{ $count > 0 ? 'bg-red-50 text-[#B11116] font-semibold' : 'bg-slate-100 text-slate-400 font-medium' }}">{{ $count }}</span>
@@ -585,7 +584,7 @@
 
                 <div class="custom-dropdown relative w-full md:w-auto" data-target="filterCategory">
                     <button type="button"
-                        class="dropdown-trigger h-11 sm:h-12 w-full md:w-auto cursor-pointer rounded-full bg-white pl-5 pr-4 text-xs sm:text-sm font-semibold text-[#c77a87] shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 flex items-center justify-between gap-3 border border-transparent hover:border-red-100 focus:outline-none focus:ring-2 focus:ring-[#B11116]/30">
+                        class="dropdown-trigger h-11 sm:h-12 w-full md:w-auto cursor-pointer rounded-full bg-white pl-5 pr-4 text-sm font-semibold text-[#7f3d48] shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 flex items-center justify-between gap-3 border border-transparent hover:border-red-100 focus:outline-none focus:ring-2 focus:ring-[#B11116]/30">
                         <span class="dropdown-label truncate" data-default="Semua Kategori">Semua Kategori</span>
                         <svg class="dropdown-chevron w-4 h-4 shrink-0 text-[#a30f28] transition-transform duration-200"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -596,7 +595,7 @@
                         class="dropdown-menu hidden absolute left-0 top-full mt-2 w-full md:w-60 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-red-100/90 py-1.5 z-50 transform origin-top transition-all duration-200">
                         <div class="dropdown-options max-h-56 overflow-y-auto px-1.5 space-y-0.5">
                             <button type="button" data-value=""
-                                class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
+                                class="dropdown-option w-full min-h-[44px] text-left px-3.5 py-3 sm:py-2.5 rounded-xl text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
                                 <span>Semua Kategori</span>
                                 <svg class="option-check w-4 h-4 text-[#B11116]" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
@@ -607,7 +606,7 @@
                             @foreach ($categories as $catValue => $catLabel)
                                 @php $count = $categoryCounts[$catValue] ?? 0; @endphp
                                 <button type="button" data-value="{{ $catValue }}"
-                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
+                                    class="dropdown-option w-full min-h-[44px] text-left px-3.5 py-3 sm:py-2.5 rounded-xl text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
                                     <span class="truncate">{{ $catLabel }}</span>
                                     <span class="inline-flex items-center gap-1.5 shrink-0">
                                         <span class="inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] leading-none {{ $count > 0 ? 'bg-red-50 text-[#B11116] font-semibold' : 'bg-slate-100 text-slate-400 font-medium' }}">{{ $count }}</span>
@@ -626,7 +625,7 @@
 
                 <div class="custom-dropdown relative w-full md:w-auto" data-target="filterBidang">
                     <button type="button"
-                        class="dropdown-trigger h-11 sm:h-12 w-full md:w-auto cursor-pointer rounded-full bg-white pl-5 pr-4 text-xs sm:text-sm font-semibold text-[#c77a87] shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 flex items-center justify-between gap-3 border border-transparent hover:border-red-100 focus:outline-none focus:ring-2 focus:ring-[#B11116]/30">
+                        class="dropdown-trigger h-11 sm:h-12 w-full md:w-auto cursor-pointer rounded-full bg-white pl-5 pr-4 text-sm font-semibold text-[#7f3d48] shadow-lg shadow-black/10 hover:shadow-xl transition-all duration-200 flex items-center justify-between gap-3 border border-transparent hover:border-red-100 focus:outline-none focus:ring-2 focus:ring-[#B11116]/30">
                         <span class="dropdown-label truncate" data-default="Semua Bidang">Semua Bidang</span>
                         <svg class="dropdown-chevron w-4 h-4 shrink-0 text-[#a30f28] transition-transform duration-200"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -637,7 +636,7 @@
                         class="dropdown-menu hidden absolute left-0 top-full mt-2 w-full md:w-64 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-red-100/90 py-1.5 z-50 transform origin-top transition-all duration-200">
                         <div class="dropdown-options max-h-56 overflow-y-auto px-1.5 space-y-0.5">
                             <button type="button" data-value=""
-                                class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
+                                class="dropdown-option w-full min-h-[44px] text-left px-3.5 py-3 sm:py-2.5 rounded-xl text-sm font-medium text-[#B11116] bg-red-50/70 hover:bg-red-50 flex items-center justify-between transition cursor-pointer">
                                 <span>Semua Bidang</span>
                                 <svg class="option-check w-4 h-4 text-[#B11116]" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
@@ -648,7 +647,7 @@
                             @foreach ($occupations as $occ)
                                 @php $count = $occupationCounts[$occ] ?? 0; @endphp
                                 <button type="button" data-value="{{ $occ }}"
-                                    class="dropdown-option w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
+                                    class="dropdown-option w-full min-h-[44px] text-left px-3.5 py-3 sm:py-2.5 rounded-xl text-sm font-medium {{ $count > 0 ? 'text-slate-700' : 'text-slate-400' }} hover:text-[#B11116] hover:bg-red-50/80 flex items-center justify-between gap-2 transition cursor-pointer">
                                     <span class="truncate">{{ $occ }}</span>
                                     <span class="inline-flex items-center gap-1.5 shrink-0">
                                         <span class="inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] leading-none {{ $count > 0 ? 'bg-red-50 text-[#B11116] font-semibold' : 'bg-slate-100 text-slate-400 font-medium' }}">{{ $count }}</span>
@@ -740,14 +739,14 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9 items-stretch">
 
-                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
+                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px]"
                     data-program="1">
                     <div
                         class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
 
                         <div
                             class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
-                            <img src="{{ asset('assets/images/cukul/cukul-diskusi-peta.jpg') }}"
+                            <img src="{{ asset('assets/images/mt/mt-1.jpg') }}?v={{ @filemtime(public_path('assets/images/mt/mt-1.jpg')) ?: 1 }}"
                                 alt="Management Trainee PT Sinar Sosro Gunung Slamat"
                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -842,14 +841,14 @@
                     </div>
                 </div>
 
-                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
+                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px]"
                     data-program="2">
                     <div
                         class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
 
                         <div
                             class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
-                            <img src="{{ asset('assets/images/cukul/cukul-tim-jas-lab.jpg') }}"
+                            <img src="{{ asset('assets/images/internship/intern-3.jpg') }}?v={{ @filemtime(public_path('assets/images/internship/intern-3.jpg')) ?: 1 }}"
                                 alt="Program Magang PT Sinar Sosro Gunung Slamat"
                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -944,14 +943,14 @@
                     </div>
                 </div>
 
-                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px] cursor-pointer"
+                <div class="program-flip-card group [perspective:1200px] h-[480px] sm:h-[500px]"
                     data-program="3">
                     <div
                         class="program-flip-inner relative w-full h-full rounded-[30px] transition-transform duration-700 [transform-style:preserve-3d]">
 
                         <div
                             class="program-flip-front absolute inset-0 w-full h-full rounded-[30px] overflow-hidden bg-white border border-red-100/90 flex flex-col justify-end [backface-visibility:hidden] select-none">
-                            <img src="{{ asset('assets/images/cukul/cukul-operasional-lapangan.jpg') }}"
+                            <img src="{{ asset('assets/images/mt/mt-3.jpg') }}?v={{ @filemtime(public_path('assets/images/mt/mt-3.jpg')) ?: 1 }}"
                                 alt="Program Professional PT Sinar Sosro Gunung Slamat"
                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none">
 
@@ -1056,6 +1055,7 @@
             class="relative z-10 w-full pt-56 sm:pt-64 md:pt-76 lg:pt-84 pb-0 overflow-hidden bg-transparent">
 
             <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+                <div class="md:hidden absolute inset-x-0 top-40 bottom-0 bg-[#B11116]"></div>
                 <img src="{{ asset('assets/images/rekrutmen-wave-figma.png') }}" alt=""
                     class="absolute top-0 -left-[1%] w-[102%] h-[103%] max-w-none object-fill -scale-y-100">
                 <div class="absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-white via-white/70 to-transparent"></div>
@@ -1169,7 +1169,7 @@
                         <div
                             class="absolute -top-10 left-1/2 -translate-x-1/2 w-36 sm:w-40 h-20 rounded-t-[26px] bg-white px-2 pt-1.5 pb-0.5 flex items-center justify-center">
                             <img src="{{ asset('assets/images/nilai-3h-baru.png') }}?v=2" alt="Humble Humility Humanity"
-                                class="w-full h-full object-contain">
+                                class="max-h-[57px] w-auto object-contain">
                         </div>
                         <div class="min-h-[112px] flex items-center justify-center mt-2 mb-4">
                             <h3 data-no-translate="1" style="font-weight: 800;"
@@ -1374,14 +1374,14 @@
                     <div class="grid grid-cols-2 gap-5 sm:gap-6 flex-1">
                         <div
                             class="group aspect-[4/3] lg:aspect-auto lg:min-h-[190px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/cukul/cukul-penimbangan-teh.jpg') }}"
-                                alt="Aktivitas penimbangan teh bersama tim lapangan" loading="lazy"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-1.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-1.jpg')) ?: 1 }}"
+                                alt="Sesi diskusi dan pelatihan tim PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                         <div
                             class="group aspect-[4/3] lg:aspect-auto lg:min-h-[190px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/cukul/cukul-briefing-pabrik.jpg') }}"
-                                alt="Briefing dan koordinasi tim pabrik" loading="lazy"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-2.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-2.jpg')) ?: 1 }}"
+                                alt="Sesi pemaparan materi dan pelatihan karyawan PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                     </div>
@@ -1413,14 +1413,15 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 flex-1">
                         <div
                             class="group aspect-[16/10] lg:aspect-auto lg:min-h-[210px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/cukul/cukul-diskusi-gazebo.jpg') }}"
-                                alt="Kolaborasi hangat di lingkungan kerja PT Sinar Sosro Gunung Slamat" loading="lazy"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-3.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-3.jpg')) ?: 1 }}"
+                                alt="Aktivasi acara brand TEBS PT Sinar Sosro Gunung Slamat" loading="lazy"
+                                style="object-position: center 35%;"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                         <div
                             class="group aspect-[16/10] lg:aspect-auto lg:min-h-[210px] rounded-2xl overflow-hidden bg-white border border-red-100/80 shadow-[0_14px_34px_rgba(177,17,22,0.12)]">
-                            <img src="{{ asset('assets/images/cukul/cukul-diskusi-peta.jpg') }}"
-                                alt="Diskusi strategis tim lapangan PT Sinar Sosro Gunung Slamat" loading="lazy"
+                            <img src="{{ asset('assets/images/beranda-galeri-bawah-4.jpg') }}?v={{ @filemtime(public_path('assets/images/beranda-galeri-bawah-4.jpg')) ?: 1 }}"
+                                alt="Booth aktivasi Tehbotol Sosro di acara publik PT Sinar Sosro Gunung Slamat" loading="lazy"
                                 class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">
                         </div>
                     </div>
@@ -1461,7 +1462,7 @@
                 </svg>
             </button>
 
-            <div class="mx-6 sm:mx-10 md:mx-12 relative">
+            <div class="mx-9 sm:mx-10 md:mx-12 relative">
                 <div
                     class="absolute -bottom-3 -right-3 inset-x-4 top-4 rounded-[32px] bg-gradient-to-br from-[#B11116]/20 via-red-200/55 to-rose-200/65 -z-10 transform rotate-1">
                 </div>
@@ -1485,7 +1486,7 @@
                                     <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
-                                <img src="{{ asset('assets/images/karyawan-1.png') }}"
+                                <img src="{{ asset('assets/images/karyawan-1.webp') }}"
                                     alt="April Riya Enziliana - Product Portfolio" draggable="false"
                                     class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
@@ -1526,7 +1527,7 @@
                                     <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
-                                <img src="{{ asset('assets/images/karyawan-2.png') }}"
+                                <img src="{{ asset('assets/images/karyawan-2.webp') }}"
                                     alt="Adeline Chrisatmaja - Accounting" draggable="false"
                                     class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
@@ -1565,7 +1566,7 @@
                                     <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
-                                <img src="{{ asset('assets/images/karyawan-3.png') }}"
+                                <img src="{{ asset('assets/images/karyawan-3.webp') }}"
                                     alt="Gio Fandi - Food Service" draggable="false"
                                     class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
@@ -1605,7 +1606,7 @@
                                     <img src="{{ asset('assets/images/sosro-ornament.png') }}" alt=""
                                         class="absolute -right-4 -bottom-4 w-28 object-contain opacity-25 transform -rotate-12 pointer-events-none">
                                 </div>
-                                <img src="{{ asset('assets/images/karyawan-4.png') }}"
+                                <img src="{{ asset('assets/images/karyawan-4.webp') }}"
                                     alt="Derian Felix - Brand Marketing" draggable="false"
                                     class="absolute bottom-0 w-36 sm:w-40 md:w-48 lg:w-52 h-auto object-contain drop-shadow-[0_12px_20px_rgba(45,4,7,0.28)] pointer-events-none">
                             </div>
@@ -2165,7 +2166,7 @@
         class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all"
         role="dialog" aria-modal="true">
         <div
-            class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+            class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 transform transition-all">
             <div class="p-6 text-center">
                 <div
                     class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mx-auto mb-4 shadow-sm">
@@ -2177,18 +2178,18 @@
                 <h3 class="text-base font-semibold text-slate-900">
                     Masuk ke Akun Diperlukan
                 </h3>
-                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">
                     Anda harus masuk (login) ke akun Anda terlebih dahulu untuk dapat melamar posisi <span
                         id="modalLoginJobTitle" class="font-semibold text-slate-800"></span>.
                 </p>
             </div>
-            <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-2.5">
+            <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
                 <button type="button" onclick="tutupModalBelumLogin()"
-                    class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition cursor-pointer">
+                    class="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-sm transition cursor-pointer">
                     Batal
                 </button>
                 <a href="{{ route('guest.login') }}?required=1"
-                    class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-xs shadow-sm transition cursor-pointer">
+                    class="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
                     Masuk Sekarang
                 </a>
             </div>
@@ -2199,7 +2200,7 @@
         class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all"
         role="dialog" aria-modal="true">
         <div
-            class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+            class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 transform transition-all">
             <div class="p-6 text-center">
                 <div
                     class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mx-auto mb-4 shadow-sm">
@@ -2212,18 +2213,18 @@
                 <h3 class="text-base font-semibold text-slate-900">
                     Lengkapi Biodata Anda
                 </h3>
-                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">
                     Anda harus melengkapi data biodata pelamar terlebih dahulu sebelum dapat melamar posisi <span
                         id="modalBiodataJobTitle" class="font-semibold text-slate-800"></span>.
                 </p>
             </div>
-            <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-2.5">
+            <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
                 <button type="button" onclick="tutupModalBelumBiodata()"
-                    class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition cursor-pointer">
+                    class="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-sm transition cursor-pointer">
                     Batal
                 </button>
                 <a href="{{ route('biodata.create') }}?required=1"
-                    class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-xs shadow-sm transition cursor-pointer">
+                    class="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
                     Isi Biodata Sekarang
                 </a>
             </div>
@@ -2234,7 +2235,7 @@
         class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all"
         role="dialog" aria-modal="true">
         <div
-            class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+            class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 transform transition-all">
             <div class="p-6 text-center">
                 <div
                     class="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center text-[#B11116] mx-auto mb-4 shadow-sm">
@@ -2247,18 +2248,18 @@
                 <h3 class="text-base font-semibold text-slate-900">
                     Kirim Lamaran Pekerjaan?
                 </h3>
-                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">
                     Apakah Anda yakin ingin mengirimkan lamaran untuk posisi <span id="modalLamarJobTitle"
                         class="font-semibold text-slate-800"></span>?
                 </p>
             </div>
-            <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-2.5">
+            <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
                 <button type="button" onclick="tutupModalLamar()"
-                    class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition cursor-pointer">
+                    class="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-sm transition cursor-pointer">
                     Batal
                 </button>
                 <button type="button" id="btnSubmitLamar"
-                    class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-xs shadow-sm transition cursor-pointer">
+                    class="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
                     Ya, Kirim Lamaran
                 </button>
             </div>
@@ -2269,7 +2270,7 @@
         class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all"
         role="dialog" aria-modal="true">
         <div
-            class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+            class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 transform transition-all">
             <div class="p-6 text-center">
                 <div
                     class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mx-auto mb-4 shadow-sm">
@@ -2282,7 +2283,7 @@
                 <h3 class="text-base font-semibold text-slate-900">
                     Akses Dibatasi
                 </h3>
-                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">
                     Anda sedang masuk sebagai <span class="font-semibold text-slate-800">Administrator</span>. Akun
                     Administrator tidak dapat melamar lowongan pekerjaan. Silakan gunakan akun Pelamar untuk melamar
                     lowongan.
@@ -2290,7 +2291,7 @@
             </div>
             <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end">
                 <button type="button" onclick="tutupModalAkunAdmin()"
-                    class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition cursor-pointer">
+                    class="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition cursor-pointer">
                     Mengerti
                 </button>
             </div>
@@ -2819,17 +2820,6 @@
                 // Fallback untuk browser tanpa IntersectionObserver
                 programSection.classList.add('in-view');
             }
-
-            // Dukungan klik / sentuh pada perangkat mobile & desktop
-            flipCards.forEach(card => {
-                card.addEventListener('click', function(e) {
-                    // Jika klik tombol link atau anchor, biarkan link berjalan normal
-                    if (e.target.closest('a')) return;
-
-                    // Toggle status flip
-                    this.classList.toggle('is-flipped');
-                });
-            });
         })();
 
         (function initBerandaPortalCoverflow() {
@@ -2910,6 +2900,20 @@
                 });
             });
 
+            let portalSwipeStartX = 0;
+            root.addEventListener('touchstart', (e) => {
+                portalSwipeStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            root.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - portalSwipeStartX;
+                if (Math.abs(dx) > 40) {
+                    activeIdx = dx < 0
+                        ? (activeIdx + 1) % cards.length
+                        : (activeIdx - 1 + cards.length) % cards.length;
+                    render();
+                }
+            }, { passive: true });
+
             render();
         })();
     </script>
@@ -2927,9 +2931,10 @@
             </button>
             <div class="aspect-video w-full flex items-center justify-center bg-black text-white relative">
                 <iframe id="modalHeroVideoIframe" class="w-full h-full object-cover" src=""
-                    data-src="https://www.youtube-nocookie.com/embed/LXb3EKWsInQ?autoplay=1&controls=1&rel=0&modestbranding=1"
+                    data-src="https://www.youtube.com/embed/e7Nu2X_7NjQ?si=_mqjSo5AN_Hsws5V&autoplay=1&controls=1&rel=0&modestbranding=1"
                     title="Sosro Story Theater Video" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen>
                 </iframe>
             </div>

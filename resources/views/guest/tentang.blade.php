@@ -126,17 +126,18 @@
                         <div class="hidden sm:block absolute top-3 right-0 -bottom-1 left-9 rounded-3xl border border-white/25 bg-white/5 transform rotate-2 pointer-events-none"></div>
 
                         <div class="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/40 border-2 border-white/30 bg-black/30 group z-10">
-                            <img src="{{ asset('assets/images/cukul/cukul-kebun-panorama.jpg') }}"
-                                alt="Perkebunan Teh Sinar Sosro Gunung Slamat"
+                            <img src="{{ asset('assets/images/hero-pabrik-cukul.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-pabrik-cukul.jpg')) ?: 1 }}"
+                                alt="Pabrik Perkebunan Cukul PT Sinar Sosro Gunung Slamat"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
                         </div>
 
-                        <div class="hidden sm:block relative -mt-20 -ml-2 w-48 md:w-56 aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border-2 border-white/90 bg-slate-900 z-20 transform -rotate-2 transition-transform duration-500 hover:rotate-0">
-                            <img src="{{ asset('assets/images/cukul/cukul-tim-jas-lab.jpg') }}"
-                                alt="Tim Pengembangan & Kualitas Sinar Sosro Gunung Slamat"
+                        <div class="hidden sm:block relative -mt-20 -ml-2 w-48 md:w-56 rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border-2 border-white/90 bg-slate-900 z-20 transform -rotate-2 transition-transform duration-500 hover:rotate-0" style="aspect-ratio: 10 / 9;">
+                            <img src="{{ asset('assets/images/hero-tentang-tim.jpg') }}?v={{ @filemtime(public_path('assets/images/hero-tentang-tim.jpg')) ?: 1 }}"
+                                alt="Kebersamaan Insan PT Sinar Sosro Gunung Slamat"
+                                style="object-position: center 68%;"
                                 class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
                         </div>
                     </div>
                 </div>
@@ -216,7 +217,7 @@
                     </h2>
                 </div>
 
-                <div id="jenjangStairStage" class="relative pt-24 sm:pt-32 md:pt-36">
+                <div id="jenjangStairStage" class="relative pt-36 md:pt-36">
                     <div id="karakterKarierWrapper"
                         class="absolute z-30 pointer-events-none select-none w-16 sm:w-20 md:w-24 will-change-transform"
                         style="left: 0; top: 0;">
@@ -252,20 +253,20 @@
                                 <path d="M128 115 C140 120 150 132 157 148 L138 158 L122 132 Z" fill="#e5e5e5" />
                             </g>
 
-                            <g id="karakterBackLeg" style="transform-origin: 104px 238px; will-change: transform;">
-                                <polygon points="35,412 52,422 43,435 26,424" fill="#e8b895" />
-                                <path d="M84 236 L122 242 L106 334 L47 423 L27 411 L78 320 Z" fill="#292524" />
-                                <path d="M82 322 Q94 326 104 333" fill="none" stroke="#1d1a19" stroke-width="2" />
+                            <g id="karakterBackLeg" style="transform-origin: 110px 236px; will-change: transform;">
+                                <polygon points="78,438 99,438 98,452 77,451" fill="#e8b895" />
+                                <path d="M84 236 L124 238 L113 338 L101 441 L74 441 L82 336 Z" fill="#292524" />
+                                <path d="M82 336 Q97 339 112 337" fill="none" stroke="#1d1a19" stroke-width="2" />
                                 <g id="left-shoe">
-                                    <path d="M3 437 L53 477 C59 480 63 476 62 472 L5 432 Z" fill="#b88e68" />
-                                    <path d="M18 420 L27 424 L42 433 L58 465 C62 470 61 474 55 473 L5 433 C4 429 10 422 18 420 Z" fill="#f2dec4" />
-                                    <path d="M13 423 L21 428 L10 437 L5 433 C5 429 9 425 13 423 Z" fill="#b88e68" />
-                                    <path d="M38 441 L45 438 L52 453 L45 456 Z" fill="#c81e3a" />
-                                    <line x1="40" y1="444" x2="46" y2="442" stroke="#f7e8d4" stroke-width="1.5" />
-                                    <line x1="42" y1="448" x2="48" y2="446" stroke="#f7e8d4" stroke-width="1.5" />
-                                    <line x1="44" y1="452" x2="50" y2="450" stroke="#f7e8d4" stroke-width="1.5" />
-                                    <circle cx="19" cy="435" r="5.5" fill="#c81e3a" />
-                                    <circle cx="19" cy="435" r="2.2" fill="none" stroke="#f2dec4" stroke-width="1" />
+                                    <path d="M72 472 L139 472 C141 476 138 479 133 479 L72 479 Z" fill="#b88e68" />
+                                    <path d="M73 448 L85 448 L98 446 L135 462 C140 465 141 471 136 472 L72 472 Z" fill="#f2dec4" />
+                                    <path d="M73 453 L80 453 L80 472 L72 472 Z" fill="#b88e68" />
+                                    <path d="M97 446 L116 453 L113 459 L94 452 Z" fill="#c81e3a" />
+                                    <line x1="100" y1="448" x2="98" y2="453" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <line x1="105" y1="450" x2="103" y2="455" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <line x1="110" y1="452" x2="108" y2="457" stroke="#f7e8d4" stroke-width="1.5" />
+                                    <circle cx="80" cy="462" r="5.5" fill="#c81e3a" />
+                                    <circle cx="80" cy="462" r="2.2" fill="none" stroke="#f2dec4" stroke-width="1" />
                                 </g>
                             </g>
 
@@ -328,7 +329,7 @@
                     <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4 items-end">
                         <div id="stepEntryLevel" class="relative flex flex-col justify-end">
                             <div data-jenjang-step="1"
-                                class="w-full h-22 sm:h-28 md:h-32 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-[#c8181e] to-[#a10d12] border-t-4 border-[#e5484f] shadow-md flex items-center justify-center px-3 text-center">
+                                class="w-full h-22 sm:h-28 md:h-32 rounded-t-xl sm:rounded-t-2xl bg-gradient-to-b from-[#c8181e] to-[#a10d12] border-t-4 border-[#e5484f] shadow-md flex items-center justify-center px-1.5 sm:px-3 text-center">
                                 <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
                                     Entry Level
                                 </span>
@@ -341,11 +342,11 @@
                                 <div data-jenjang-step="3" class="h-8 sm:h-10 md:h-12 rounded-tl-lg bg-[#bd1419] border-t-4 border-[#e03e44]"></div>
                                 <div data-jenjang-step="4" class="h-12 sm:h-15 md:h-18 rounded-t-lg bg-[#bd1419] border-t-4 border-[#e03e44]"></div>
                             </div>
-                            <div class="w-full h-30 sm:h-38 md:h-44 -mt-[1px] bg-gradient-to-b from-[#bd1419] to-[#980c11] flex flex-col items-center justify-center px-3 text-center">
+                            <div class="w-full h-30 sm:h-38 md:h-44 -mt-[1px] bg-gradient-to-b from-[#bd1419] to-[#980c11] flex flex-col items-center justify-center px-1.5 sm:px-3 text-center">
                                 <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
                                     Mid Level
                                 </span>
-                                <span class="mt-1 text-[10px] sm:text-xs text-white/75 font-medium">
+                                <span class="mt-1 text-[11px] sm:text-xs text-white/85 font-medium leading-tight break-words">
                                     3 tingkat pengembangan
                                 </span>
                             </div>
@@ -357,11 +358,11 @@
                                 <div data-jenjang-step="6" class="h-8 sm:h-10 md:h-12 rounded-tl-lg bg-[#9e1820] border-t-4 border-[#cc333d]"></div>
                                 <div data-jenjang-step="7" class="h-12 sm:h-15 md:h-18 rounded-t-lg bg-[#9e1820] border-t-4 border-[#cc333d]"></div>
                             </div>
-                            <div class="w-full h-46 sm:h-58 md:h-68 -mt-[1px] bg-gradient-to-b from-[#9e1820] to-[#7c0e15] flex flex-col items-center justify-center px-3 text-center">
+                            <div class="w-full h-46 sm:h-58 md:h-68 -mt-[1px] bg-gradient-to-b from-[#9e1820] to-[#7c0e15] flex flex-col items-center justify-center px-1.5 sm:px-3 text-center">
                                 <span class="text-white font-bold text-xs sm:text-base md:text-xl tracking-tight leading-tight">
                                     Senior Level
                                 </span>
-                                <span class="mt-1 text-[10px] sm:text-xs text-white/75 font-medium">
+                                <span class="mt-1 text-[11px] sm:text-xs text-white/85 font-medium leading-tight break-words">
                                     3 tingkat kepemimpinan
                                 </span>
                             </div>
@@ -371,7 +372,7 @@
             </div>
 
             <p data-i18n-key="career_path_desc"
-                class="mt-8 sm:mt-10 text-slate-800 text-sm sm:text-base md:text-lg leading-relaxed font-normal text-justify sm:text-left">
+                class="mt-8 sm:mt-10 text-slate-800 text-sm sm:text-base md:text-lg leading-relaxed font-normal text-left">
                 PT Sinar Sosro Gunung Slamat berkomitmen mengembangkan karier setiap karyawan melalui program-program internal yang dirancang untuk meningkatkan kompetensi dan kesiapan talenta dalam menghadapi jenjang karier berikutnya dengan lebih percaya diri.
             </p>
 
@@ -394,7 +395,7 @@
                 </div>
 
                 <div class="lg:col-span-7">
-                    <p class="text-sm sm:text-[15.5px] text-slate-600 leading-[1.8] text-justify">
+                    <p class="text-sm sm:text-[15.5px] text-slate-600 leading-[1.8] text-left">
                         Didirikan pada tanggal 1 Desember 2024, PT Sinar Sosro Gunung Slamat merupakan hasil merger dari PT Sinar Sosro (berdiri sejak tahun 1974 sebagai produsen teh siap minum dalam kemasan botol beling pertama di dunia) dan PT Gunung Slamat (berdiri sejak tahun 1953 sebagai produsen teh siap saji).
                     </p>
                 </div>
@@ -404,7 +405,7 @@
             <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
                 {{-- Kartu 1: Profil Perusahaan (/about) --}}
                 <a href="https://www.sinarsosrogunungslamat.id/about" target="_blank" rel="noopener noreferrer"
-                    class="group relative rounded-[26px] overflow-hidden min-h-[220px] sm:min-h-[240px] flex flex-col justify-between p-5 sm:p-7 shadow-[0_16px_42px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/5 hover:ring-2 hover:ring-[#B11116]/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
+                    class="group relative rounded-[26px] overflow-hidden min-h-[220px] sm:min-h-[240px] sm:max-h-[280px] flex flex-col justify-between p-5 sm:p-7 shadow-[0_16px_42px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/5 hover:ring-2 hover:ring-[#B11116]/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
                     <img src="{{ asset('assets/images/profil-sgs-signage.jpg') }}" alt="Profil PT Sinar Sosro Gunung Slamat"
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/20 transition-opacity duration-300 group-hover:via-slate-950/58"></div>
@@ -431,7 +432,7 @@
 
                 {{-- Kartu 2: Produk Kami (/brands) --}}
                 <a href="https://www.sinarsosrogunungslamat.id/brands" target="_blank" rel="noopener noreferrer"
-                    class="group relative rounded-[26px] overflow-hidden min-h-[220px] sm:min-h-[240px] flex flex-col justify-between p-5 sm:p-7 shadow-[0_16px_42px_rgba(177,17,22,0.14)] ring-1 ring-slate-900/5 hover:ring-2 hover:ring-[#B11116]/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
+                    class="group relative rounded-[26px] overflow-hidden min-h-[220px] sm:min-h-[240px] sm:max-h-[280px] flex flex-col justify-between p-5 sm:p-7 shadow-[0_16px_42px_rgba(177,17,22,0.14)] ring-1 ring-slate-900/5 hover:ring-2 hover:ring-[#B11116]/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B11116] focus-visible:ring-offset-2">
                     <img src="{{ asset('assets/images/produk sosro.webp') }}" alt="Produk PT Sinar Sosro Gunung Slamat"
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#58070a]/96 via-[#7a0a0f]/58 to-slate-950/20 transition-opacity duration-300 group-hover:via-[#7a0a0f]/65"></div>
@@ -563,6 +564,7 @@
         class="relative w-full bg-white text-white pt-48 sm:pt-56 md:pt-68 pb-16 sm:pb-20 md:pb-24 overflow-hidden">
 
         <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
+            <div class="sm:hidden absolute inset-x-0 top-36 bottom-0 bg-[#B11116]"></div>
             <img src="{{ asset('assets/images/rekrutmen-wave-figma.png') }}" alt=""
                 class="absolute top-0 -left-[1%] w-[102%] h-[155%] sm:h-[165%] md:h-[175%] max-w-none object-fill -scale-y-100">
             <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#B11116] via-[#B11116]/75 to-transparent"></div>
@@ -570,7 +572,7 @@
 
         <div class="relative z-10 max-w-5xl mx-auto px-6 md:px-10">
 
-            <div class="flex items-center justify-between gap-4 sm:gap-6 mb-12 sm:mb-14">
+            <div class="flex items-center justify-between gap-4 sm:gap-6 mb-6 sm:mb-14">
                 <div class="shrink-0">
                     <h2 data-i18n-key="recruitment_kicker" style="font-weight: 800;"
                         class="font-display-title text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-none">
@@ -584,7 +586,7 @@
 
                 <div class="h-[1.5px] bg-white/80 flex-1"></div>
 
-                <div class="shrink-0 text-right">
+                <div class="hidden sm:block shrink-0 text-right">
                     <button type="button" data-recruitment-target="0"
                         class="recruitment-track-label cursor-pointer text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight leading-tight text-white transition-opacity duration-300">
                         Pro-Hire
@@ -596,23 +598,34 @@
                 </div>
             </div>
 
+            <div class="sm:hidden flex items-center gap-1.5 p-1 rounded-full bg-white/15 border border-white/25 mb-8">
+                <button type="button" data-recruitment-target="0" data-recruitment-pill="0"
+                    class="flex-1 min-h-[44px] px-3 rounded-full text-xs font-bold transition bg-white text-[#B11116] shadow-xs cursor-pointer">
+                    Pro-Hire
+                </button>
+                <button type="button" data-recruitment-target="1" data-recruitment-pill="1"
+                    class="flex-1 min-h-[44px] px-3 rounded-full text-xs font-bold transition text-white/90 hover:bg-white/10 cursor-pointer">
+                    Management Trainee
+                </button>
+            </div>
+
             <div class="relative" id="recruitmentSlider">
 
                 <button type="button" id="recruitmentPrevBtn" aria-label="Tahapan Sebelumnya"
-                    class="opacity-0 pointer-events-none cursor-pointer absolute left-0 sm:left-2 md:left-4 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full text-white hover:bg-white/15 transition-all duration-300 active:scale-90">
+                    class="hidden sm:flex opacity-0 pointer-events-none cursor-pointer absolute left-0 sm:left-2 md:left-4 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full text-white hover:bg-white/15 transition-all duration-300 active:scale-90">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
 
                 <button type="button" id="recruitmentNextBtn" aria-label="Tahapan Berikutnya"
-                    class="opacity-100 cursor-pointer absolute right-0 sm:right-2 md:right-4 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full text-white hover:bg-white/15 transition-all duration-300 active:scale-90">
+                    class="hidden sm:flex opacity-100 cursor-pointer absolute right-0 sm:right-2 md:right-4 top-1/2 -translate-y-1/2 z-30 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full text-white hover:bg-white/15 transition-all duration-300 active:scale-90">
                     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
                     </svg>
                 </button>
 
-                <div class="max-w-3xl mx-auto px-8 sm:px-14">
+                <div class="max-w-3xl mx-auto px-1 sm:px-14">
                     @foreach ($recruitmentSlides as $slideIndex => $slide)
                         <div class="recruitment-slide {{ $slideIndex === 0 ? 'block opacity-100' : 'hidden opacity-0' }} transition-all duration-300 ease-out"
                             data-recruitment-slide="{{ $slideIndex }}">
@@ -681,9 +694,11 @@
             const slides = document.querySelectorAll('.recruitment-slide');
             const dots = document.querySelectorAll('.recruitment-dot');
             const labels = document.querySelectorAll('.recruitment-track-label');
+            const pills = document.querySelectorAll('[data-recruitment-pill]');
             const prevBtn = document.getElementById('recruitmentPrevBtn');
             const nextBtn = document.getElementById('recruitmentNextBtn');
 
+            const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
             let currentIdx = 0;
             const autoAdvanceDelayMs = 10000;
             let autoAdvanceTimer = null;
@@ -717,6 +732,15 @@
                     label.classList.toggle('hidden', idx !== currentIdx);
                 });
 
+                pills.forEach((pill, idx) => {
+                    const active = idx === currentIdx;
+                    pill.classList.toggle('bg-white', active);
+                    pill.classList.toggle('text-[#B11116]', active);
+                    pill.classList.toggle('shadow-xs', active);
+                    pill.classList.toggle('text-white/90', !active);
+                    pill.classList.toggle('hover:bg-white/10', !active);
+                });
+
                 // Update dots
                 dots.forEach((dot, idx) => {
                     if (idx === currentIdx) {
@@ -745,6 +769,7 @@
 
             function startAutoAdvance() {
                 stopAutoAdvance();
+                if (isCoarsePointer) return;
                 autoAdvanceTimer = setInterval(() => {
                     const nextIdx = (currentIdx + 1) % slides.length;
                     showSlide(nextIdx);
@@ -778,11 +803,11 @@
                 });
             });
 
-            // Klik label jalur di kanan atas untuk berganti jalur langsung
-            labels.forEach((label) => {
-                label.addEventListener('click', () => {
-                    const nextIdx = currentIdx === 0 ? 1 : 0;
-                    goToSlideManual(nextIdx);
+            // Klik label jalur di kanan atas atau pill mobile untuk berganti jalur langsung
+            [...labels, ...pills].forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-recruitment-target'));
+                    goToSlideManual(Number.isFinite(idx) ? idx : (currentIdx === 0 ? 1 : 0));
                 });
             });
 
@@ -819,14 +844,14 @@
 
                 if (!section || !stage || !wrapper) return;
 
-                const pathSteps = [1, 2, 3, 4, 5, 6, 7]
+                const pathSteps = [2, 3, 4, 5, 6, 7]
                     .map((n) => stage.querySelector(`[data-jenjang-step="${n}"]`))
                     .filter(Boolean);
                 if (pathSteps.length < 2) return;
 
                 const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 let currentProgress = 0;
-                let hasStarted = false;
+                let targetProgress = 0;
                 let rafId = null;
 
                 function getPoint(stepEl) {
@@ -850,95 +875,102 @@
                     const from = getPoint(pathSteps[segIdx]);
                     const to = getPoint(pathSteps[segIdx + 1]);
                     const stepArc = Math.sin(ease * Math.PI);
-                    const strideWave = Math.sin(ease * Math.PI * 2);
+                    const stepParity = (segIdx % 2 === 0) ? 1 : -1;
 
-                    const hop = stepArc * 12;
+                    const hop = stepArc * 10;
                     const x = from.x + (to.x - from.x) * ease;
                     const y = from.y + (to.y - from.y) * ease - hop;
 
                     wrapper.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
 
                     if (upperBody) {
-                        const lean = stepArc * 6.5;
-                        const bobY = -stepArc * 6;
+                        const lean = 4.5 * stepArc;
+                        const bobY = -4 * stepArc;
                         upperBody.style.transform = `translate3d(0, ${bobY.toFixed(2)}px, 0) rotate(${lean.toFixed(2)}deg)`;
                     }
 
                     if (frontLeg && backLeg) {
-                        const frontLiftY = -Math.max(0, Math.sin(ease * Math.PI)) * 28;
-                        const frontRot = (-14 * stepArc) + (6 * strideWave);
-                        const backLiftY = -Math.max(0, Math.sin((ease - 0.35) * Math.PI)) * 18;
-                        const backRot = (14 * stepArc) - (8 * strideWave);
+                        let frontRot;
+                        let frontLiftY;
+                        let backRot;
+                        let backLiftY;
+
+                        if (stepParity === 1) {
+                            frontRot = -15 * stepArc;
+                            frontLiftY = -9 * stepArc;
+                            backRot = 14 * stepArc;
+                            backLiftY = -3 * stepArc;
+                        } else {
+                            backRot = -26 * stepArc;
+                            backLiftY = -9 * stepArc;
+                            frontRot = 18 * stepArc;
+                            frontLiftY = -3 * stepArc;
+                        }
 
                         frontLeg.style.transform = `translate3d(0, ${frontLiftY.toFixed(2)}px, 0) rotate(${frontRot.toFixed(2)}deg)`;
                         backLeg.style.transform = `translate3d(0, ${backLiftY.toFixed(2)}px, 0) rotate(${backRot.toFixed(2)}deg)`;
                     }
 
                     if (leftArm && rightArm) {
-                        const leftArmRot = (14 * stepArc) + (8 * strideWave);
-                        const rightArmRot = (-16 * stepArc) - (7 * strideWave);
+                        const leftArmRot = stepParity * 16 * stepArc;
+                        const rightArmRot = -stepParity * 16 * stepArc;
                         leftArm.style.transform = `rotate(${leftArmRot.toFixed(2)}deg)`;
                         rightArm.style.transform = `rotate(${rightArmRot.toFixed(2)}deg)`;
                     }
 
                     if (lanyard) {
-                        const sway = -stepArc * 5 + strideWave * 3.5;
+                        const sway = -stepArc * 4;
                         lanyard.style.transform = `rotate(${sway.toFixed(2)}deg)`;
                     }
 
                     if (shadow) {
-                        const sx = 1 - (stepArc * 0.18);
-                        const op = 0.24 - (stepArc * 0.1);
+                        const sx = 1 - (stepArc * 0.14);
+                        const op = 0.24 - (stepArc * 0.08);
                         shadow.style.transform = `scaleX(${sx.toFixed(2)})`;
                         shadow.style.opacity = op.toFixed(2);
                     }
                 }
 
-                function startClimbFromZero() {
-                    if (hasStarted) return;
-                    hasStarted = true;
+                function getScrollTargetProgress() {
+                    const rect = section.getBoundingClientRect();
+                    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+                    const startY = vh * 0.82;
+                    const endY = vh * 0.12 - rect.height * 0.25;
+                    const span = Math.max(260, startY - endY);
+                    return Math.max(0, Math.min(1, (startY - rect.top) / span));
+                }
 
-                    if (reducedMotion) {
-                        currentProgress = 1;
-                        placeAtProgress(1);
+                function tickScrollChase() {
+                    const diff = targetProgress - currentProgress;
+                    if (Math.abs(diff) < 0.0005) {
+                        currentProgress = targetProgress;
+                        placeAtProgress(currentProgress);
+                        rafId = null;
                         return;
                     }
-
-                    const duration = 4200;
-                    const startTime = performance.now();
-
-                    function tick(now) {
-                        const elapsed = now - startTime;
-                        const t = Math.max(0, Math.min(1, elapsed / duration));
-                        currentProgress = t;
-                        placeAtProgress(currentProgress);
-                        if (t < 1) {
-                            rafId = requestAnimationFrame(tick);
-                        }
-                    }
-
-                    rafId = requestAnimationFrame(tick);
-                }
-
-                placeAtProgress(0);
-
-                if ('IntersectionObserver' in window) {
-                    const observer = new IntersectionObserver((entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                startClimbFromZero();
-                                observer.unobserve(section);
-                            }
-                        });
-                    }, { threshold: 0.35 });
-                    observer.observe(section);
-                } else {
-                    startClimbFromZero();
-                }
-
-                window.addEventListener('resize', () => {
+                    currentProgress += diff * 0.065;
                     placeAtProgress(currentProgress);
-                }, { passive: true });
+                    rafId = requestAnimationFrame(tickScrollChase);
+                }
+
+                function syncOnScroll() {
+                    targetProgress = getScrollTargetProgress();
+                    if (reducedMotion) {
+                        currentProgress = targetProgress;
+                        placeAtProgress(currentProgress);
+                        return;
+                    }
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(tickScrollChase);
+                    }
+                }
+
+                currentProgress = getScrollTargetProgress();
+                targetProgress = currentProgress;
+                placeAtProgress(currentProgress);
+
+                window.addEventListener('scroll', syncOnScroll, { passive: true });
+                window.addEventListener('resize', syncOnScroll, { passive: true });
             })();
         });
     </script>

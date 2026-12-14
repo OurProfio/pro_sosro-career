@@ -122,8 +122,8 @@
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <section class="xl:col-span-8 bg-white rounded-xl border border-slate-200/90 shadow-xs flex flex-col overflow-hidden">
-                <div class="p-5 sm:px-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-center gap-2.5">
+                <div class="p-4 sm:px-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2.5">
                         <h2 class="text-base sm:text-lg font-bold text-slate-900">
                             {{ $isSuperAdmin ? 'Lamaran Masuk Terbaru (Semua Cabang)' : 'Lamaran Terbaru di Cabang Ini' }}
                         </h2>
@@ -236,7 +236,7 @@
                                         <td class="py-3.5 px-6 text-center">
                                             @if ($application->applicant)
                                                 <a href="{{ route('applicant.show', $application->applicant) }}"
-                                                    class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-red-50 hover:bg-[#A6192E] text-[#A6192E] hover:text-white border border-red-200/70 hover:border-[#A6192E] text-xs font-bold transition-colors">
+                                                    class="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg bg-red-50 hover:bg-[#A6192E] text-[#A6192E] hover:text-white border border-red-200/70 hover:border-[#A6192E] text-xs font-bold transition-colors">
                                                     Lihat Detail
                                                 </a>
                                             @else
@@ -271,14 +271,14 @@
             </section>
 
             <section class="xl:col-span-4 bg-white rounded-xl border border-slate-200/90 shadow-xs flex flex-col p-5 sm:p-6">
-                <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-8 h-8 rounded-lg bg-red-50 text-[#A6192E] border border-red-100 flex items-center justify-center shrink-0">
                             <x-icon name="timer" class="text-[20px]" />
                         </div>
-                        <h2 class="text-base font-bold text-slate-900 truncate">Lowongan Segera Berakhir</h2>
+                        <h2 class="text-base font-bold text-slate-900">Lowongan Segera Berakhir</h2>
                     </div>
-                    <span class="whitespace-nowrap shrink-0 min-w-max px-2.5 py-1 rounded-md bg-red-50 text-[#A6192E] border border-red-200/70 text-[11px] font-bold">
+                    <span class="whitespace-nowrap shrink-0 px-2.5 py-1 rounded-md bg-red-50 text-[#A6192E] border border-red-200/70 text-[11px] font-bold">
                         Tutup &le; 7 Hari
                     </span>
                 </div>

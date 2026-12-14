@@ -302,11 +302,11 @@
                                 </td>
                                 <td class="py-4 px-6 text-center whitespace-nowrap">
                                     <div
-                                        class="inline-flex items-center justify-center gap-1 bg-slate-50 p-1 rounded-lg border border-slate-200/80">
+                                        class="inline-flex items-center justify-center gap-1.5 bg-slate-50 p-1 rounded-lg border border-slate-200/80">
                                         @if (auth()->user()->admin?->role === 'superadmin' && $job->status === 'pending')
                                             <button type="button"
                                                 @click="openApprove('{{ $job->id }}', '{{ addslashes($job->title) }}')"
-                                                class="p-1.5 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-md transition cursor-pointer"
+                                                class="p-2.5 sm:p-2 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-md transition cursor-pointer"
                                                 title="Setujui (ACC) Lowongan">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                                     stroke-width="2" viewBox="0 0 24 24">
@@ -317,7 +317,7 @@
                                         @endif
                                         <a href="{{ route('job.show', $job) }}"
                                             target="_blank" rel="noopener noreferrer"
-                                            class="p-1.5 text-slate-500 hover:text-[#A6192E] hover:bg-white rounded-md transition cursor-pointer"
+                                            class="p-2.5 sm:p-2 text-slate-500 hover:text-[#A6192E] hover:bg-white rounded-md transition cursor-pointer"
                                             title="Lihat Detail Lowongan (Buka di Tab Baru)">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
                                                 viewBox="0 0 24 24">
@@ -386,10 +386,10 @@
                     x-transition:leave-end="opacity-0 scale-95"
                     class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden">
 
-                    <div class="px-8 py-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
-                        <div class="flex items-center gap-3.5">
+                    <div class="px-4 sm:px-8 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-white shrink-0">
+                        <div class="flex items-center gap-3 min-w-0">
                             <div
-                                class="w-10 h-10 rounded-xl bg-red-50 border border-red-100/70 flex items-center justify-center text-[#A6192E] shadow-sm">
+                                class="w-10 h-10 shrink-0 rounded-xl bg-red-50 border border-red-100/70 flex items-center justify-center text-[#A6192E] shadow-sm">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -397,9 +397,9 @@
                                     </path>
                                 </svg>
                             </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <h3 class="text-lg font-semibold text-slate-900 leading-tight" id="modal-title">Tambah
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-tight" id="modal-title">Tambah
                                         Lowongan Baru</h3>
                                     <span
                                         class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-[#A6192E] border border-red-100/70">HR
@@ -410,7 +410,7 @@
                             </div>
                         </div>
                         <button type="button" @click="openCreateModal = false" aria-label="Tutup Modal"
-                            class="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition">
+                            class="w-10 h-10 shrink-0 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
                                 <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -421,7 +421,7 @@
                     <form action="{{ route('job.store') }}" method="POST"
                         class="flex flex-col flex-1 min-h-0 overflow-hidden">
                         @csrf
-                        <div class="flex-1 overflow-y-auto px-8 py-6 space-y-6">
+                        <div class="flex-1 overflow-y-auto px-4 sm:px-8 py-5 sm:py-6 space-y-6">
                             <div class="space-y-4">
                                 <div class="flex items-center gap-2 pb-1 border-b border-slate-100">
                                     <span class="w-2 h-2 rounded-full bg-[#A6192E]"></span>
@@ -676,13 +676,13 @@
                         </div>
 
                         <div
-                            class="px-8 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0">
+                            class="px-4 sm:px-8 py-4 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 shrink-0">
                             <button type="button" @click="openCreateModal = false"
-                                class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition duration-150 cursor-pointer">
+                                class="min-h-[42px] px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition duration-150 cursor-pointer">
                                 Batal
                             </button>
                             <button type="submit"
-                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#A6192E] hover:bg-[#7f1d1d] text-white font-semibold text-xs shadow-sm shadow-red-950/20 hover:shadow-md transition duration-150 ease-in-out cursor-pointer">
+                                class="inline-flex items-center justify-center gap-2 min-h-[42px] px-6 py-2.5 rounded-xl bg-[#A6192E] hover:bg-[#7f1d1d] text-white font-semibold text-xs shadow-sm shadow-red-950/20 hover:shadow-md transition duration-150 ease-in-out cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -705,7 +705,7 @@
                     x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                     x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
                     x-transition:leave-end="opacity-0 scale-95"
-                    class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+                    class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200">
 
                     <div class="p-6 text-center">
                         <div

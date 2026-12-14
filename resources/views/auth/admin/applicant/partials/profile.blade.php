@@ -646,9 +646,9 @@
 
             @if ($applicant->families->count())
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs">
+                    <table class="w-full min-w-[640px] text-left text-xs">
                         <thead>
-                            <tr class="text-[9px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50">
+                            <tr class="text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50 whitespace-nowrap">
                                 <th class="py-1.5 px-2 rounded-l">Hubungan</th>
                                 <th class="py-1.5 px-2">Nama</th>
                                 <th class="py-1.5 px-2">Tgl Lahir</th>

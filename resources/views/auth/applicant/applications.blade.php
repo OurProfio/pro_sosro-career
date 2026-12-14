@@ -109,25 +109,25 @@
                                 {{ $app->job->title }}
                             </h3>
 
-                            <div class="flex items-center gap-4 text-xs text-gray-500 font-medium">
-                                <span class="flex items-center gap-1">
-                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor"
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 font-medium">
+                                <span class="flex items-center gap-1 min-w-0">
+                                    <svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                                     </svg>
-                                    {{ $app->job->office?->name ?? '-' }}
+                                    <span class="break-words">{{ $app->job->office?->name ?? '-' }}</span>
                                 </span>
-                                <span>•</span>
-                                <span class="flex items-center gap-1">
-                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor"
+                                <span class="hidden sm:inline">•</span>
+                                <span class="flex items-center gap-1 min-w-0">
+                                    <svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
-                                    {{ $app->job->location }}
+                                    <span class="break-words">{{ $app->job->location }}</span>
                                 </span>
                             </div>
                         </div>
@@ -166,7 +166,7 @@
 
                             @if ($isDocumentStage)
                                 <a href="{{ route('documents.index') }}"
-                                    class="px-4 py-1.5 bg-[#B11116] hover:bg-red-800 text-white text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 shadow-xs active:scale-95">
+                                    class="min-h-[40px] px-4 py-2 bg-[#B11116] hover:bg-red-800 text-white text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 shadow-xs active:scale-95">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -175,7 +175,7 @@
                                 </a>
                             @elseif ($status === 'accepted')
                                 <a href="{{ route('documents.index') }}"
-                                    class="px-3.5 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 shadow-2xs">
+                                    class="min-h-[40px] px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 shadow-2xs">
                                     Lihat Berkas
                                 </a>
                             @endif
@@ -183,7 +183,7 @@
                             @if ($canCancel)
                                 <button type="button"
                                     data-cancel-url="{{ route('applications.cancel', $app->id) }}" data-job-title="{{ $app->job->title ?? 'posisi ini' }}" onclick="bukaModalCancel(this.dataset.cancelUrl, this.dataset.jobTitle)"
-                                    class="px-3.5 py-1.5 bg-white border border-gray-200 hover:border-red-300 hover:bg-red-50 text-gray-500 hover:text-[#B11116] text-xs font-semibold rounded-xl transition-all inline-flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
+                                    class="min-h-[40px] px-3.5 py-2 bg-white border border-gray-200 hover:border-red-300 hover:bg-red-50 text-gray-600 hover:text-[#B11116] text-xs font-semibold rounded-xl transition-all inline-flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
                                     title="Batalkan Lamaran Ini">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -196,9 +196,9 @@
                 @endforeach
             </div>
 
-            <div class="mt-8 flex justify-between items-center border-t border-gray-100 pt-6">
+            <div class="mt-8 flex flex-col sm:flex-row sm:justify-between items-stretch sm:items-center gap-3 border-t border-gray-100 pt-6">
                 <a href="{{ route('applicant.dashboard') }}"
-                    class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl transition-all inline-flex items-center gap-2 cursor-pointer">
+                    class="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs sm:text-sm rounded-xl transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -207,7 +207,7 @@
                 </a>
 
                 <a href="{{ route('guest.lowongan') }}"
-                    class="px-6 py-2.5 bg-[#B11116] hover:bg-red-800 text-white font-bold text-xs rounded-xl shadow-md transition-all inline-flex items-center gap-2 cursor-pointer active:scale-95">
+                    class="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#B11116] hover:bg-red-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95">
                     Cari Lowongan Lainnya
                 </a>
             </div>
@@ -215,7 +215,7 @@
     </div>
 
     <div id="modalCancelApp" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all" role="dialog" aria-modal="true">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+        <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 transform transition-all">
             <div class="p-6 text-center">
                 <div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 flex items-center justify-center text-[#B11116] mx-auto mb-4 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -225,17 +225,17 @@
                 <h3 class="text-base font-semibold text-slate-900">
                     Batalkan Lamaran Pekerjaan?
                 </h3>
-                <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                <p class="text-sm text-slate-500 mt-2 leading-relaxed">
                     Apakah Anda yakin ingin membatalkan lamaran untuk posisi <span id="modalCancelJobTitle" class="font-semibold text-slate-800"></span>? Tindakan ini <span class="font-semibold text-[#B11116]">tidak dapat dibatalkan</span> kembali.
                 </p>
             </div>
-            <form id="formCancelApp" method="POST" class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-2.5">
+            <form id="formCancelApp" method="POST" class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
                 @csrf
                 @method('PATCH')
-                <button type="button" onclick="tutupModalCancel()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-xs transition cursor-pointer">
+                <button type="button" onclick="tutupModalCancel()" class="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-800 font-semibold text-sm transition cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-xs shadow-sm transition cursor-pointer">
+                <button type="submit" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#B11116] hover:bg-[#940e13] text-white font-semibold text-sm shadow-sm transition cursor-pointer">
                     Ya, Batalkan Lamaran
                 </button>
             </form>
@@ -253,6 +253,7 @@
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
             }
         }
 
@@ -261,7 +262,17 @@
             if (modal) {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
+                document.body.style.overflow = '';
             }
         }
+
+        document.getElementById('modalCancelApp')?.addEventListener('click', (e) => {
+            if (e.target.id === 'modalCancelApp') tutupModalCancel();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('modalCancelApp')?.classList.contains('hidden')) {
+                tutupModalCancel();
+            }
+        });
     </script>
 @endsection

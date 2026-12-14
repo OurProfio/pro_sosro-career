@@ -9,12 +9,12 @@
 
 <header id="main-header"
     class="{{ $isTransparentNav ? 'fixed top-0 inset-x-0 z-50 max-w-[1900px] mx-auto transition-all duration-300 bg-transparent' : 'sticky top-0 z-50 w-full bg-[#B11116] shadow-md' }}">
-    <nav class="px-6 md:px-16 py-3.5 text-white">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <nav class="px-4 sm:px-6 md:px-16 py-3 md:py-3.5 text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
             <a href="{{ route('guest.index') }}"
-                class="flex items-center gap-2 group transition-transform active:scale-95">
+                class="flex items-center gap-2 shrink-0 group transition-transform active:scale-95">
                 <img src="{{ asset('assets/images/sgs-logo-white.svg') }}?v=2" alt="Logo Sinar Sosro Gunung Slamat"
-                    class="h-10 md:h-11 object-contain drop-shadow-sm">
+                    class="h-7 sm:h-9 md:h-11 max-w-[135px] sm:max-w-none object-contain drop-shadow-sm">
             </a>
 
             <div class="hidden lg:flex items-center gap-8 text-sm font-semibold tracking-wide">
@@ -40,11 +40,11 @@
                 </a>
             </div>
 
-            <div class="flex items-center space-x-4">
+            <div class="flex items-center gap-2 sm:gap-3.5">
                 <div class="relative" data-lang-menu-root>
                     <button type="button" data-lang-menu-toggle aria-haspopup="true" aria-expanded="false"
                         id="lang-menu-btn"
-                        class="inline-flex items-center gap-2 px-3 py-1.5 md:px-3.5 md:py-2 rounded-full transition-all duration-300 text-sm font-semibold text-white hover:cursor-pointer {{ $isTransparentNav ? 'bg-transparent border border-white/20 hover:border-white/40' : 'bg-black/20 hover:bg-black/30 border border-white/20' }}">
+                        class="inline-flex items-center gap-1.5 sm:gap-2 min-h-[40px] px-2.5 sm:px-3.5 py-1.5 md:py-2 rounded-full transition-all duration-300 text-sm font-semibold text-white hover:cursor-pointer {{ $isTransparentNav ? 'bg-transparent border border-white/20 hover:border-white/40' : 'bg-black/20 hover:bg-black/30 border border-white/20' }}">
                         <span id="current-lang-flag"
                             class="inline-block w-5 h-3.5 rounded-[2px] overflow-hidden shadow-xs border border-white/30 bg-white shrink-0">
                             <span class="block h-1.75 bg-red-600"></span>
@@ -116,7 +116,7 @@
                     <div class="relative" data-account-menu-root>
                         <button type="button" data-account-menu-toggle aria-haspopup="true" aria-expanded="false"
                             aria-controls="account-menu"
-                            class="flex items-center space-x-3 bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/10 p-1.5 pl-4 pr-1.5 rounded-full transition-all duration-300 focus:outline-none group shadow-sm hover:cursor-pointer">
+                            class="flex items-center sm:space-x-3 bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/10 p-1 sm:p-1.5 sm:pl-4 sm:pr-1.5 rounded-full transition-all duration-300 focus:outline-none group shadow-sm hover:cursor-pointer">
 
                             <div class="text-right hidden sm:block">
                                 <p
@@ -130,7 +130,7 @@
                             </div>
 
                             <div
-                                class="h-8 w-8 rounded-full bg-red-600 text-white flex items-center justify-center font-semibold shadow-md border border-white/20 transition group-hover:scale-105 group-active:scale-95">
+                                class="h-9 w-9 sm:h-8 sm:w-8 rounded-full bg-red-600 text-white flex items-center justify-center font-semibold shadow-md border border-white/20 transition group-hover:scale-105 group-active:scale-95">
                                 {{ $avatarInitial }}
                             </div>
                         </button>
@@ -200,19 +200,56 @@
                         {{-- Di halaman login admin, tombol tidak ditampilkan agar bersih dan fokus --}}
                     @elseif (request()->routeIs('guest.login'))
                         <a href="{{ route('guest.register') }}" data-i18n-key="btn_register"
-                            class="px-6 py-2 bg-white text-red-700 font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95">
+                            class="inline-flex items-center justify-center min-h-[40px] px-3.5 sm:px-6 py-2 bg-white text-red-700 text-xs sm:text-sm font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95 whitespace-nowrap">
                             Daftar
                         </a>
                     @else
                         <a href="{{ route('guest.login') }}" data-i18n-key="btn_login"
-                            class="px-6 py-2 bg-white text-red-700 font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95">
+                            class="inline-flex items-center justify-center min-h-[40px] px-3.5 sm:px-6 py-2 bg-white text-red-700 text-xs sm:text-sm font-semibold rounded-full hover:bg-gray-100 transition shadow-md hover:shadow-lg transform active:scale-95 whitespace-nowrap">
                             Masuk
                         </a>
                     @endif
                 @endif
+
+                <button type="button" id="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer"
+                    aria-label="Menu Navigasi"
+                    class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition active:scale-95 cursor-pointer shrink-0">
+                    <svg id="mobile-nav-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="mobile-nav-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
         </div>
     </nav>
+
+    <div id="mobile-nav-drawer" hidden
+        class="lg:hidden bg-[#9c0e13] border-t border-white/15 px-4 py-3 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-col gap-1">
+            <a href="{{ route('guest.index') }}#beranda" data-i18n-key="nav_home"
+                class="min-h-[44px] flex items-center px-4 rounded-xl text-sm font-semibold transition {{ $isHome ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10 hover:text-white' }}">
+                Beranda
+            </a>
+            <a href="{{ route('guest.tentang') }}" data-i18n-key="nav_about"
+                class="min-h-[44px] flex items-center px-4 rounded-xl text-sm font-semibold transition {{ $isTentang ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10 hover:text-white' }}">
+                Tentang
+            </a>
+            <a href="{{ route('guest.program') }}" data-i18n-key="nav_program"
+                class="min-h-[44px] flex items-center px-4 rounded-xl text-sm font-semibold transition {{ $isProgram ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10 hover:text-white' }}">
+                Program
+            </a>
+            <a href="{{ route('guest.lowongan') }}" data-i18n-key="nav_vacancies"
+                class="min-h-[44px] flex items-center px-4 rounded-xl text-sm font-semibold transition {{ $isLowongan ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10 hover:text-white' }}">
+                Lowongan
+            </a>
+            <a href="{{ route('guest.kontak') }}" data-i18n-key="nav_contact"
+                class="min-h-[44px] flex items-center px-4 rounded-xl text-sm font-semibold transition {{ $isKontak ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10 hover:text-white' }}">
+                Kontak
+            </a>
+        </div>
+    </div>
 </header>
 
 <script>
@@ -459,8 +496,13 @@
     const phraseMapEn = {
         // Navbar account dropdown
         'Pelamar': 'Applicant',
-        'Dashboard Admin': 'Admin Dashboard',
-        'Dashboard Pelamar': 'Applicant Dashboard',
+        @if (auth()->check())
+            @if (($admin ?? null) || auth()->user()->role === 'admin')
+                'Dashboard Admin': 'Admin Dashboard',
+            @else
+                'Dashboard Pelamar': 'Applicant Dashboard',
+            @endif
+        @endif
         'Keluar': 'Sign Out',
 
         // Beranda Hero Slide 3 badge
@@ -895,34 +937,74 @@
     document.addEventListener('DOMContentLoaded', function() {
         const header = document.getElementById('main-header');
         const langBtn = document.getElementById('lang-menu-btn');
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+        const mobileNavIconOpen = document.getElementById('mobile-nav-icon-open');
+        const mobileNavIconClose = document.getElementById('mobile-nav-icon-close');
         const isTransparentNav = {{ $isTransparentNav ? 'true' : 'false' }};
 
-        if (header && isTransparentNav) {
-            const handleScroll = () => {
-                const scrollY = window.scrollY || window.pageYOffset;
-                if (scrollY > 50) {
-                    header.classList.remove('bg-transparent');
-                    header.classList.add('bg-[#B11116]', 'shadow-md', 'backdrop-blur-md');
+        const handleScroll = () => {
+            if (!header || !isTransparentNav) return;
+            const scrollY = window.scrollY || window.pageYOffset;
+            const isDrawerOpen = mobileNavDrawer && !mobileNavDrawer.hidden;
+            if (scrollY > 50 || isDrawerOpen) {
+                header.classList.remove('bg-transparent');
+                header.classList.add('bg-[#B11116]', 'shadow-md', 'backdrop-blur-md');
 
-                    if (langBtn) {
-                        langBtn.classList.remove('bg-transparent', 'border-transparent');
-                        langBtn.classList.add('bg-black/20', 'border-white/20');
-                    }
-                } else {
-                    header.classList.remove('bg-[#B11116]', 'shadow-md', 'backdrop-blur-md');
-                    header.classList.add('bg-transparent');
-
-                    if (langBtn) {
-                        langBtn.classList.remove('bg-black/20', 'border-white/20');
-                        langBtn.classList.add('bg-transparent', 'border-transparent');
-                    }
+                if (langBtn) {
+                    langBtn.classList.remove('bg-transparent', 'border-transparent');
+                    langBtn.classList.add('bg-black/20', 'border-white/20');
                 }
-            };
+            } else {
+                header.classList.remove('bg-[#B11116]', 'shadow-md', 'backdrop-blur-md');
+                header.classList.add('bg-transparent');
 
+                if (langBtn) {
+                    langBtn.classList.remove('bg-black/20', 'border-white/20');
+                    langBtn.classList.add('bg-transparent', 'border-transparent');
+                }
+            }
+        };
+
+        if (header && isTransparentNav) {
             window.addEventListener('scroll', handleScroll, {
                 passive: true
             });
             handleScroll();
+        }
+
+        if (mobileNavToggle && mobileNavDrawer) {
+            const setMobileDrawerOpen = (isOpen) => {
+                mobileNavDrawer.hidden = !isOpen;
+                mobileNavToggle.setAttribute('aria-expanded', String(isOpen));
+                if (mobileNavIconOpen && mobileNavIconClose) {
+                    mobileNavIconOpen.classList.toggle('hidden', isOpen);
+                    mobileNavIconClose.classList.toggle('hidden', !isOpen);
+                }
+                handleScroll();
+            };
+
+            mobileNavToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setMobileDrawerOpen(mobileNavDrawer.hidden);
+            });
+
+            mobileNavDrawer.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => setMobileDrawerOpen(false));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!mobileNavDrawer.hidden && header && !header.contains(e.target)) {
+                    setMobileDrawerOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !mobileNavDrawer.hidden) {
+                    setMobileDrawerOpen(false);
+                    mobileNavToggle.focus();
+                }
+            });
         }
 
         const savedLang = localStorage.getItem('preferred_lang') || 'id';

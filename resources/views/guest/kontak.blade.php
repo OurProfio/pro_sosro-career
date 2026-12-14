@@ -107,12 +107,14 @@
                                 </span>
                                 <div>
                                     <p class="font-semibold text-white/75 text-[11px] uppercase tracking-wider">Email</p>
-                                    <a href="mailto:recruitment.hrd@sosro.com" class="block font-semibold text-white hover:underline mt-0.5">
-                                        recruitment.hrd@sosro.com
-                                    </a>
-                                    <a href="mailto:recruitment.ho@sosro.com" class="block font-semibold text-white/90 hover:underline">
-                                        recruitment.ho@sosro.com
-                                    </a>
+                                    <div class="flex flex-col gap-1 mt-1">
+                                        <a href="mailto:recruitment.hrd@sosro.com" class="inline-block py-1 font-semibold text-white hover:underline break-all">
+                                            recruitment.hrd@sosro.com
+                                        </a>
+                                        <a href="mailto:recruitment.ho@sosro.com" class="inline-block py-1 font-semibold text-white/90 hover:underline break-all">
+                                            recruitment.ho@sosro.com
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
 
@@ -215,37 +217,37 @@
             </h2>
 
             <div
-                class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_18px_50px_rgba(15,23,42,0.12)] p-6 sm:p-8">
+                class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-100 shadow-[0_18px_50px_rgba(15,23,42,0.12)] p-5 sm:p-8">
                 <form action="{{ route('guest.kontak.store') }}" method="POST" class="space-y-4 sm:space-y-5">
                     @csrf
 
                     <div>
-                        <label for="contactName" class="sr-only">Nama Lengkap</label>
+                        <label for="contactName" class="block text-xs font-semibold text-slate-600 mb-1.5">Nama Lengkap</label>
                         <input id="contactName" name="name" type="text"
                             value="{{ old('name', auth()->user()?->applicant?->name ?? auth()->user()?->admin?->name ?? '') }}"
-                            required placeholder="Nama Lengkap"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition">
+                            required placeholder="Masukkan nama lengkap Anda"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition">
                         @error('name')
                             <x-input-error :message="$message" />
                         @enderror
                     </div>
 
                     <div>
-                        <label for="contactEmail" class="sr-only">Email</label>
+                        <label for="contactEmail" class="block text-xs font-semibold text-slate-600 mb-1.5">Email</label>
                         <input id="contactEmail" name="email" type="email"
-                            value="{{ old('email', auth()->user()?->email ?? '') }}" required placeholder="Email"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition">
+                            value="{{ old('email', auth()->user()?->email ?? '') }}" required placeholder="nama@email.com"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition">
                         @error('email')
                             <x-input-error :message="$message" />
                         @enderror
                     </div>
 
                     <div>
-                        <label for="contactRegion" class="sr-only">Tujuan Wilayah</label>
+                        <label for="contactRegion" class="block text-xs font-semibold text-slate-600 mb-1.5">Tujuan Wilayah</label>
                         <div class="relative">
                             <select id="contactRegion" name="region" required
-                                class="w-full appearance-none rounded-lg border border-slate-300 bg-white pl-4 pr-11 py-3 text-sm text-slate-800 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition cursor-pointer">
-                                <option value="" disabled {{ old('region') ? '' : 'selected' }}>Tujuan Wilayah</option>
+                                class="w-full appearance-none rounded-lg border border-slate-300 bg-white pl-4 pr-11 py-3 text-base sm:text-sm text-slate-800 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition cursor-pointer">
+                                <option value="" disabled {{ old('region') ? '' : 'selected' }}>Pilih Tujuan Wilayah</option>
                                 @foreach ($regions as $region)
                                     <option value="{{ $region }}" {{ old('region') === $region ? 'selected' : '' }}>
                                         {{ $region }}
@@ -264,10 +266,10 @@
                     </div>
 
                     <div>
-                        <label for="contactMessage" class="sr-only">Pesan</label>
+                        <label for="contactMessage" class="block text-xs font-semibold text-slate-600 mb-1.5">Pesan</label>
                         <textarea id="contactMessage" name="message" rows="5" required
-                            placeholder="Pesan"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition resize-y">{{ old('message') }}</textarea>
+                            placeholder="Tulis pertanyaan atau pesan Anda di sini..."
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base sm:text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#B11116] focus:outline-none focus:ring-2 focus:ring-[#B11116]/20 transition resize-y">{{ old('message') }}</textarea>
                         @error('message')
                             <x-input-error :message="$message" />
                         @enderror
@@ -277,7 +279,7 @@
 
                     <div class="pt-2 text-center">
                         <button type="submit" data-i18n-key="kontak_submit_btn"
-                            class="inline-flex items-center justify-center px-8 py-2.5 rounded-full bg-[#B11116] hover:bg-[#930d12] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-95">
+                            class="inline-flex w-full sm:w-auto min-h-[46px] items-center justify-center px-8 py-3 rounded-full bg-[#B11116] hover:bg-[#930d12] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer active:scale-95">
                             Kirim Pesan
                         </button>
                     </div>

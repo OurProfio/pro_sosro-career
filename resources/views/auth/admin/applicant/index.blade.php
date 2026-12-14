@@ -18,7 +18,7 @@
                     <x-icon name="chevron_right" class="text-xs" />
                     <span class="text-[#9b1b1f] font-bold">Database Pelamar</span>
                 </nav>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <h1 class="text-xl font-bold tracking-tight text-slate-900">Database Pelamar Kerja</h1>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-[#A6192E] border border-red-100/70">
                         Internal Rekrutmen
@@ -48,37 +48,37 @@
             <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-100">
                 <button type="button" @click="activeTab = 'all'"
                     :class="activeTab === 'all' ? 'bg-[#A6192E] text-white' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-sm transition-all whitespace-nowrap cursor-pointer">
+                    class="inline-flex items-center min-h-[38px] gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold shadow-sm transition-all whitespace-nowrap cursor-pointer">
                     <span>Semua Pelamar</span>
-                    <span :class="activeTab === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.2 rounded-full text-[10px]">{{ $totalCount }}</span>
+                    <span :class="activeTab === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.5 rounded-full text-[10px]">{{ $totalCount }}</span>
                 </button>
 
                 <button type="button" @click="activeTab = 'sosro'"
                     :class="activeTab === 'sosro' ? 'bg-[#A6192E] text-white' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
+                    class="inline-flex items-center min-h-[38px] gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
                     <span>Eks Karyawan Sosro</span>
-                    <span :class="activeTab === 'sosro' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.2 rounded-full text-[10px]">{{ $eksSosroCount }}</span>
+                    <span :class="activeTab === 'sosro' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.5 rounded-full text-[10px]">{{ $eksSosroCount }}</span>
                 </button>
 
                 <button type="button" @click="activeTab = 'fresh'"
                     :class="activeTab === 'fresh' ? 'bg-[#A6192E] text-white' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
+                    class="inline-flex items-center min-h-[38px] gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
                     <span>Fresh Graduate</span>
-                    <span :class="activeTab === 'fresh' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.2 rounded-full text-[10px]">{{ $freshGradCount }}</span>
+                    <span :class="activeTab === 'fresh' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.5 rounded-full text-[10px]">{{ $freshGradCount }}</span>
                 </button>
 
                 <button type="button" @click="activeTab = 'experienced'"
                     :class="activeTab === 'experienced' ? 'bg-[#A6192E] text-white' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
+                    class="inline-flex items-center min-h-[38px] gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
                     <span>Berpengalaman</span>
-                    <span :class="activeTab === 'experienced' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.2 rounded-full text-[10px]">{{ $experiencedCount }}</span>
+                    <span :class="activeTab === 'experienced' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'" class="px-1.5 py-0.5 rounded-full text-[10px]">{{ $experiencedCount }}</span>
                 </button>
 
                 <button type="button" @click="activeTab = 'shortlist'"
                     :class="activeTab === 'shortlist' ? 'bg-[#A6192E] text-white' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
+                    class="inline-flex items-center min-h-[38px] gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer">
                     <span>Shortlist / Lolos Review</span>
-                    <span :class="activeTab === 'shortlist' ? 'bg-white/20 text-white' : 'bg-rose-50 text-[#A6192E]'" class="px-1.5 py-0.2 rounded-full text-[10px] font-semibold">{{ $shortlistCount }}</span>
+                    <span :class="activeTab === 'shortlist' ? 'bg-white/20 text-white' : 'bg-rose-50 text-[#A6192E]'" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold">{{ $shortlistCount }}</span>
                 </button>
             </div>
 
@@ -129,12 +129,12 @@
 
                 <div class="md:col-span-1">
                     <button type="button" @click="sortDesc = !sortDesc"
-                        class="w-full py-2.5 px-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-700 font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                        class="w-full min-h-[42px] py-2.5 px-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-700 font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                         title="Urutkan Hasil">
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
                         </svg>
-                        <span class="hidden lg:inline text-[11px]" x-text="sortDesc ? 'Terbaru' : 'Terlama'">Terbaru</span>
+                        <span class="text-xs sm:text-[11px] font-semibold sm:hidden lg:inline" x-text="sortDesc ? 'Terbaru' : 'Terlama'">Terbaru</span>
                     </button>
                 </div>
             </div>
@@ -319,9 +319,9 @@
                                 </td>
 
                                 <td class="py-4 pr-6 pl-4 text-center whitespace-nowrap">
-                                    <div class="inline-flex items-center justify-center gap-1 bg-slate-50 p-1 rounded-lg border border-slate-200/80">
+                                    <div class="inline-flex items-center justify-center gap-1.5 bg-slate-50 p-1 rounded-lg border border-slate-200/80">
                                         <a href="{{ route('applicant.show', $applicant) }}"
-                                            class="p-1.5 text-slate-500 hover:text-[#A6192E] hover:bg-white rounded-md transition cursor-pointer"
+                                            class="p-2.5 sm:p-2 text-slate-500 hover:text-[#A6192E] hover:bg-white rounded-md transition cursor-pointer"
                                             title="Lihat Profil Pelamar">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -329,7 +329,7 @@
                                             </svg>
                                         </a>
                                         <a href="{{ route('applicant.print', $applicant) }}" target="_blank" rel="noopener noreferrer"
-                                            class="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-white rounded-md transition cursor-pointer"
+                                            class="p-2.5 sm:p-2 text-slate-500 hover:text-slate-900 hover:bg-white rounded-md transition cursor-pointer"
                                             title="Cetak Berkas CV">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
